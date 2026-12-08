@@ -10,7 +10,7 @@ hilA-LAMP + 试纸条 + 免仪器加热的沙门氏菌现场快检方案 Wiki（
 
 | 路径 | 说明 |
 | --- | --- |
-| `index.html` | 全部页面：首页 / 背景与问题 / 三大原理 / 干实验 / 湿实验 / 性能与对比 / 缺陷与展望 / 产品与说明书 / Human Practices / 团队。单文件自包含，CSS、JS、SVG 全部内联 |
+| `index.html` | 全部 6 个页面：首页（含项目背景与三大原理）/ 干实验（含扩增策略与灵敏度、性能与对比）/ 湿实验 / 产品与说明书 / Human Practices（含缺陷与后续验证计划）/ 团队与致谢。单文件自包含，CSS、JS、SVG 全部内联 |
 | `assets/` | 8 张图版：NCBI BLAST / Primer-BLAST 原始截图 7 张 + 说明书操作流程图 1 张 |
 | `.nojekyll` | 让 GitHub Pages 原样托管静态文件，不走 Jekyll 处理 |
 
