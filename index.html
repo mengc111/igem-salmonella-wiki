@@ -77,11 +77,8 @@ p:last-child{margin-bottom:0}
   position:relative;overflow:hidden;padding:5.5rem 0 4rem;color:var(--ink);background:var(--cream);
 }
 .page-hero::before{
-  content:"";position:absolute;z-index:0;right:-18%;top:-28%;width:88%;height:160%;pointer-events:none;
-  background:
-    radial-gradient(60% 55% at 42% 45%, rgba(148,163,191,.85) 0%, rgba(148,163,191,.42) 50%, rgba(148,163,191,0) 100%),
-    radial-gradient(45% 40% at 85% 72%, rgba(106,144,180,.40) 0%, rgba(106,144,180,.16) 55%, rgba(106,144,180,0) 100%);
-  filter:blur(46px);
+  content:"";position:absolute;z-index:0;inset:0;pointer-events:none;
+  background:url(assets/ref-bg.jpg) center/cover no-repeat;
 }
 .page-hero .wrap{position:relative;z-index:1}
 .page-hero .eyebrow{color:var(--teal);font-family:var(--sans);font-size:.8rem;letter-spacing:.3em}
@@ -220,11 +217,8 @@ td.nowrap,th.nowrap{white-space:nowrap}
   position:relative;min-height:420px;padding:5.2rem 0 4.4rem;overflow:hidden;color:var(--ink);background:var(--cream);
 }
 .home-banner::before{
-  content:"";position:absolute;z-index:0;right:-16%;top:-30%;width:90%;height:165%;pointer-events:none;
-  background:
-    radial-gradient(62% 56% at 40% 44%, rgba(148,163,191,.88) 0%, rgba(148,163,191,.45) 50%, rgba(148,163,191,0) 100%),
-    radial-gradient(46% 42% at 84% 74%, rgba(106,144,180,.42) 0%, rgba(106,144,180,.17) 55%, rgba(106,144,180,0) 100%);
-  filter:blur(50px);
+  content:"";position:absolute;z-index:0;inset:0;pointer-events:none;
+  background:url(assets/ref-bg.jpg) center/cover no-repeat;
 }
 .home-banner .wrap{position:relative;z-index:1}
 .home-banner .eyebrow{color:var(--teal);font-family:var(--sans);font-size:.8rem;letter-spacing:.3em}
@@ -458,7 +452,7 @@ table .row-us td strong{color:var(--deep)}
       <div class="button-row">
         <a class="button-link light" href="#/" data-jump="p-1"><span>三大原理</span></a>
         <a class="button-link ghost" href="#/product"><span>产品与说明书</span></a>
-        <a class="button-link ghost" href="#/drylab" data-jump="dl-11"><span>生信证据</span></a>
+        <a class="button-link ghost" href="#/drylab" data-jump="dl-7"><span>生信证据</span></a>
       </div>
     </div>
     <svg class="banner-art" viewBox="0 0 600 420" fill="none" aria-hidden="true">
@@ -1006,9 +1000,8 @@ table .row-us td strong{color:var(--deep)}
         <div class="explore-group">
           <h3><i>03</i><span>证据与产品</span></h3>
           <ul>
-            <li><a href="#/drylab" data-jump="dl-5"><span>与现有技术对比</span><span>六个维度逐个对</span></a></li>
-            <li><a href="#/drylab" data-jump="dl-6"><span>成本与批量阶梯</span><span>9.6 元中位与量产目标</span></a></li>
-            <li><a href="#/drylab" data-jump="dl-7"><span>生态位与 REASSURED</span><span>八项自评，短板如实标</span></a></li>
+            <li><a href="#/drylab" data-jump="dl-3"><span>特异性证据</span><span>BLAST 与交叉反应排查</span></a></li>
+            <li><a href="#/drylab" data-jump="dl-7"><span>附录 A · 生信图版</span><span>七张原始结果页</span></a></li>
             <li><a href="#/product" data-jump="pr-5"><span>产品与说明书</span><span>十件清单、四步操作、三态判读</span></a></li>
           </ul>
         </div>
@@ -1062,13 +1055,9 @@ table .row-us td strong{color:var(--deep)}
           <a data-scroll="dl-2"><i>02</i><span>引物与两套扩增子</span></a>
           <a data-scroll="dl-3"><i>03</i><span>特异性证据</span></a>
           <a data-scroll="dl-4"><i>04</i><span>扩增策略与灵敏度</span></a>
-          <a data-scroll="dl-5"><i>05</i><span>与现有技术对比</span></a>
-          <a data-scroll="dl-6"><i>06</i><span>成本与批量阶梯</span></a>
-          <a data-scroll="dl-7"><i>07</i><span>生态位与 REASSURED</span></a>
-          <a data-scroll="dl-8"><i>08</i><span>三条边界</span></a>
-          <a data-scroll="dl-9"><i>09</i><span>干实验缺陷</span></a>
-          <a data-scroll="dl-10"><i>10</i><span>移动端判读算法</span></a>
-          <a data-scroll="dl-11"><i>11</i><span>附录 A · 生信验证图版</span></a>
+          <a data-scroll="dl-5"><i>05</i><span>干实验缺陷</span></a>
+          <a data-scroll="dl-6"><i>06</i><span>移动端判读算法</span></a>
+          <a data-scroll="dl-7"><i>07</i><span>附录 A · 生信验证图版</span></a>
         </nav>
 
         <div class="content-section">
@@ -1336,239 +1325,7 @@ table .row-us td strong{color:var(--deep)}
         </div>
 
         <div class="content-section">
-          <h2 id="dl-5">5. 与现有技术对比</h2>
-          <p>从时间、设备、判读、成本、冷链、现场适用六个维度逐个对，用一条主线讲完。</p>
-          <div class="table-wrap">
-            <table class="wide">
-              <thead>
-                <tr>
-                  <th class="nowrap">方法</th>
-                  <th class="nowrap">时间</th>
-                  <th>设备</th>
-                  <th>判读</th>
-                  <th class="nowrap">成本</th>
-                  <th>冷链</th>
-                  <th>现场适用与定位</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="nowrap"><strong>GB 4789.4 培养法</strong></td>
-                  <td class="nowrap">3–5 天</td>
-                  <td>培养箱、实验室、稳定电力</td>
-                  <td>菌落形态 + 生化鉴定</td>
-                  <td class="nowrap">—</td>
-                  <td>培养基要冷藏</td>
-                  <td>确诊级金标准</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>qPCR / 便携 PCR</strong></td>
-                  <td class="nowrap">2–3 小时 + 送样</td>
-                  <td>热循环仪或荧光仪、移液枪、电力</td>
-                  <td>荧光曲线，必须电脑读</td>
-                  <td class="nowrap">20–80 元 + 仪器折旧</td>
-                  <td>酶与引物多需 −20 ℃</td>
-                  <td>确诊级</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>胶体金抗原试纸</strong></td>
-                  <td class="nowrap">15–20 分钟</td>
-                  <td>不用设备</td>
-                  <td>肉眼读线</td>
-                  <td class="nowrap">数元到十几元</td>
-                  <td>常温保存</td>
-                  <td>简易粗筛；抗原法无信号放大，菌量低容易漏</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>前沿 RPA / CRISPR</strong></td>
-                  <td class="nowrap">20–40 分钟</td>
-                  <td>多数要简易加热或读数装置</td>
-                  <td>需读数装置</td>
-                  <td class="nowrap">成本偏高</td>
-                  <td>酶与向导 RNA 多需冷链</td>
-                  <td>现场稳健性还没规模验证</td>
-                </tr>
-                <tr class="row-us">
-                  <td class="nowrap"><strong>本项目（设计目标）</strong></td>
-                  <td class="nowrap">43 分钟</td>
-                  <td>不需要仪器；生石灰发热包 + 相变材料保温</td>
-                  <td>T/C 双线三态肉眼判读，可加手机半定量</td>
-                  <td class="nowrap">约 7–13 元</td>
-                  <td>冻干试剂常温</td>
-                  <td>现场初筛；阳性送复核</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="note">
-            <p class="eyebrow">判读维度是与 qPCR 的关键差别</p>
-            <p>培养法看菌落形态加生化鉴定，qPCR 看荧光曲线且必须电脑读，胶体金和本项目都是肉眼读线；本项目是 <strong>T／C 双线三态判读</strong>，还可以加一层手机半定量。这一条在答辩时最容易被追问「凭什么说现场可用」，答案就在这里。</p>
-          </div>
-          <p class="source">竞品参数为公开标准与行业通例量级估计，非本团队逐项实测。</p>
-        </div>
-
-        <div class="content-section">
-          <h2 id="dl-6">6. 成本构成与批量阶梯</h2>
-          <p>按中位值约 <strong>9.6 元</strong>一份拆开：</p>
-          <div class="costbar" role="img" aria-label="单份成本构成：Bst 酶 31%、试纸条 20%、dNTP 与缓冲与冻干 14%、双标引物 10%、发热包与相变与保温 8%、其余 17%">
-            <span class="s1" style="width:31%">31%</span>
-            <span class="s2" style="width:20%">20%</span>
-            <span class="s3" style="width:14%">14%</span>
-            <span class="s4" style="width:10%">10%</span>
-            <span class="s5" style="width:8%">8%</span>
-            <span class="s6" style="width:17%">17%</span>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th class="nowrap">构成</th>
-                  <th class="nowrap">单份区间</th>
-                  <th class="nowrap">占比</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Bst DNA 聚合酶</strong></td>
-                  <td class="nowrap">2.3–3.8 元</td>
-                  <td class="nowrap">31%</td>
-                </tr>
-                <tr>
-                  <td><strong>LFD 试纸条</strong></td>
-                  <td class="nowrap">1.3–2.8 元</td>
-                  <td class="nowrap">20%</td>
-                </tr>
-                <tr>
-                  <td><strong>dNTP、缓冲液与冻干加工</strong></td>
-                  <td class="nowrap">1.0–1.7 元</td>
-                  <td class="nowrap">14%</td>
-                </tr>
-                <tr>
-                  <td><strong>FAM / Biotin 双标引物组</strong></td>
-                  <td class="nowrap">0.8–1.3 元</td>
-                  <td class="nowrap">10%</td>
-                </tr>
-                <tr>
-                  <td><strong>发热包 + 相变材料 + 保温</strong></td>
-                  <td class="nowrap">0.5–1.1 元</td>
-                  <td class="nowrap">8%</td>
-                </tr>
-                <tr>
-                  <td><strong>其余裂解、耗材、判读、回收</strong></td>
-                  <td class="nowrap">1.1–2.3 元</td>
-                  <td class="nowrap">17%</td>
-                </tr>
-                <tr class="row-us">
-                  <td><strong>合计（中位估算）</strong></td>
-                  <td class="nowrap"><strong>约 9.6 元</strong></td>
-                  <td class="nowrap">100%</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <h3>批量阶梯</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th class="nowrap">批量</th>
-                  <th class="nowrap">单份成本</th>
-                  <th>说明</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td class="nowrap"><strong>10 份</strong></td><td class="nowrap">20–28 元</td><td>小批量试制</td></tr>
-                <tr><td class="nowrap"><strong>100 份</strong></td><td class="nowrap">13–17 元</td><td>—</td></tr>
-                <tr><td class="nowrap"><strong>1,000 份</strong></td><td class="nowrap">9–12 元</td><td>—</td></tr>
-                <tr><td class="nowrap"><strong>10,000 份</strong></td><td class="nowrap">7–9 元</td><td>—</td></tr>
-                <tr class="row-us"><td class="nowrap"><strong>量产目标</strong></td><td class="nowrap"><strong>≤ 6 元</strong></td><td>阶梯下降主要来自酶和试纸条的采购量</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="note warn">
-            <p class="eyebrow">口径</p>
-            <p>以上全部是<strong>估算，不是报价</strong>。单份 9.6 元说给评审听，量产的 6 元说给落地听，两个数别混着用。</p>
-          </div>
-        </div>
-
-        <div class="content-section">
-          <h2 id="dl-7">7. 生态位与 REASSURED 自评</h2>
-          <p>REASSURED 八项自评的结果是：可负担达标；特异、用户友好、无仪器是部分达标；快速稳健算边缘；可送达待验证；实时连接和采样便捷未达标。<strong>短板如实标，不拉满。</strong></p>
-          <div class="score-grid">
-            <div class="score-card">
-              <b>可负担</b>
-              <span>单份约 9.6 元（中位估算），批量阶梯下降到 7–9 元，量产目标 ≤ 6 元。</span>
-              <em class="st-ok">达标</em>
-            </div>
-            <div class="score-card">
-              <b>特异</b>
-              <span>四层生信证据支持特异潜力；湿实验 panel（52/37）尚未实测。</span>
-              <em class="st-part">部分达标</em>
-            </div>
-            <div class="score-card">
-              <b>用户友好</b>
-              <span>四步流程 + 一页图示卡；但无 IC 线，弱线需复核，判读窗口固定。</span>
-              <em class="st-part">部分达标</em>
-            </div>
-            <div class="score-card">
-              <b>无仪器</b>
-              <span>不需要热循环仪、荧光仪、移液枪；仍需保温装置，手机判读为可选。</span>
-              <em class="st-part">部分达标</em>
-            </div>
-            <div class="score-card">
-              <b>快速稳健</b>
-              <span>43 分钟达标；稳健性（冻干、温度窗口、近缘菌 panel）未验证。</span>
-              <em class="st-edge">边缘</em>
-            </div>
-            <div class="score-card">
-              <b>可送达</b>
-              <span>冻干储运与常温货架期、加速稳定性均未测。</span>
-              <em class="st-todo">待验证</em>
-            </div>
-            <div class="score-card">
-              <b>实时连接</b>
-              <span>无联网直报；阳性上报与追溯靠台账与上级实验室流程。</span>
-              <em class="st-no">未达标</em>
-            </div>
-            <div class="score-card">
-              <b>采样便捷</b>
-              <span>仍需粪便或肛拭子采样，未做采样便利性改造。</span>
-              <em class="st-no">未达标</em>
-            </div>
-          </div>
-          <div class="note">
-            <p class="eyebrow">生态位</p>
-            <p>生态位停在<strong>「低门槛 + 筛查级性能」</strong>，纵轴不高于培养法和 qPCR。这句要主动说，避免被认为我们在替代金标准。</p>
-          </div>
-          <div class="note warn">
-            <p class="eyebrow">一处缺口</p>
-            <p>原自评列出八项，<strong>未包含「灵敏（Sensitive）」</strong>；灵敏度目前只有文献值（1.5×10² CFU/mL）与设计目标（20 copies/反应），见本页「扩增策略与灵敏度」。</p>
-          </div>
-        </div>
-
-        <div class="content-section">
-          <h2 id="dl-8">8. 三条边界</h2>
-          <div class="card-grid">
-            <div class="info-card">
-              <i>边界 01</i>
-              <h3>不把文献值说成实测</h3>
-              <p>88%／100%、LoD、94/94 都是文献值或 in silico 结果，不是本方案实测。</p>
-            </div>
-            <div class="info-card">
-              <i>边界 02</i>
-              <h3>不把初筛说成确诊</h3>
-              <p>筛查不等于确诊，阳性必须送上级实验室做 PCR 或培养法复核。</p>
-            </div>
-            <div class="info-card">
-              <i>边界 03</i>
-              <h3>不提前宣称达标</h3>
-              <p>D1–D4、加速稳定性、近缘菌 panel、手机阈值标定，在拿到数据前一律标「待实测」。</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="content-section">
-          <h2 id="dl-9">9. 干实验缺陷</h2>
+          <h2 id="dl-5">5. 干实验缺陷</h2>
           <p>生信干净不等于实验干净。下面按「证明力不足、覆盖不足、方法边界、数据缺口」的顺序列七条。</p>
           <ol class="route">
             <li>
@@ -1607,7 +1364,7 @@ table .row-us td strong{color:var(--deep)}
         </div>
 
         <div class="content-section">
-          <h2 id="dl-10">10. 移动端判读算法</h2>
+          <h2 id="dl-6">6. 移动端判读算法</h2>
           <p>算法只做一件事：把肉眼判断不了的「线有多深」变成一个可复核的比值，并且不改变判读档位。</p>
           <div class="flow">
             <div class="flow-step">
@@ -1642,7 +1399,7 @@ table .row-us td strong{color:var(--deep)}
         </div>
 
         <div class="content-section">
-          <h2 id="dl-11">11. 附录 A · 生信验证图版</h2>
+          <h2 id="dl-7">7. 附录 A · 生信验证图版</h2>
           <p>本附录收录 7 张原始比对截图，全部取自 NCBI BLAST 与 Primer-BLAST 的结果页，未经裁剪与修饰。图号按「外引物组合、单条引物、内引物核心区」的验证次序编为 A-1 至 A-7。</p>
           <div class="note warn">
             <p class="eyebrow">读图三点注意</p>
@@ -2380,7 +2137,7 @@ table .row-us td strong{color:var(--deep)}
             <div class="mini-stat"><b>≤6<small>元</small></b><span>量产目标</span></div>
             <div class="mini-stat"><b>1/8<small>项达标</small></b><span>REASSURED 八项里只有「可负担」达标</span></div>
           </div>
-          <p>成本构成与批量阶梯见「干实验」页：阶梯下降主要来自酶和试纸条的采购量。<strong>这套工具的经济性成立在「批量 + 筛查定位」，不在「单份卖得便宜」。</strong>单份 9.6 元说给评审听，量产的 6 元说给落地听，两个数别混着用。</p>
+          <p>批量阶梯下降主要来自酶和试纸条的采购量。<strong>这套工具的经济性成立在「批量 + 筛查定位」，不在「单份卖得便宜」。</strong>单份 9.6 元说给评审听，量产的 6 元说给落地听，两个数别混着用。</p>
           <h3>商业化的前提不是成本，是定位</h3>
           <div class="card-grid">
             <div class="info-card">
