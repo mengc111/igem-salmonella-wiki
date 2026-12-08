@@ -422,7 +422,7 @@ table .row-us td strong{color:var(--deep)}
         <button type="button" aria-expanded="false"><span>证据</span><i class="caret"></i></button>
         <ul class="dropdown">
           <li><a href="#/performance" data-route="/performance"><span>性能与对比</span><span>预测性能 · 六维对比 · 成本 · REASSURED</span></a></li>
-          <li><a href="#/limits" data-route="/limits"><span>缺陷与展望</span><span>十一条缺陷 · 后续验证 · 口径统一</span></a></li>
+          <li><a href="#/limits" data-route="/limits"><span>缺陷与展望</span><span>十一条缺陷 · 后续验证计划</span></a></li>
         </ul>
       </li>
       <li><a href="#/product" data-route="/product"><span>产品与说明书</span></a></li>
@@ -522,10 +522,6 @@ table .row-us td strong{color:var(--deep)}
           <b>早一天发现，就少一批人</b>
           <span>所以方案定位现场初筛：43 分钟、7–13 元、不需要仪器；阳性结果必须送 PCR 或培养法复核。</span>
         </div>
-      </div>
-      <div class="note warn">
-        <p class="eyebrow">口径提示</p>
-        <p>非伤寒沙门氏菌胃肠炎病例数有两个版本：旧口径约 9,380 万例/年；WHO 2026 年更新后记为 2,350 万例、5.51 万例死亡。本 Wiki 以 <strong>WHO 2015 首次全球估算</strong>为主口径，2026 更新值仅并列标注，不混用。</p>
       </div>
     </div>
   </section>
@@ -733,8 +729,8 @@ table .row-us td strong{color:var(--deep)}
                 </tr>
                 <tr>
                   <td class="nowrap"><strong>全球 · 非伤寒沙门氏菌</strong></td>
-                  <td>胃肠炎病例旧口径约 9,380 万例/年；WHO 2026 年更新后记为 2,350 万例、5.51 万例死亡。</td>
-                  <td class="nowrap">两个版本，上台只讲一个</td>
+                  <td>胃肠炎病例 2,350 万例/年、死亡 5.51 万例。</td>
+                  <td class="nowrap">WHO 2026 更新值</td>
                 </tr>
                 <tr>
                   <td class="nowrap"><strong>中国 · 哨点医院</strong></td>
@@ -1037,12 +1033,12 @@ table .row-us td strong{color:var(--deep)}
                 <tr>
                   <td class="nowrap"><strong>Bst DNA 聚合酶</strong></td>
                   <td class="nowrap">0.5 μL</td>
-                  <td>约 4 U，须以 CoA 复核；湿实验方案写作 8 U，两处口径待统一（见「缺陷与展望」）</td>
+                  <td>按 CoA 比活折算为 8 U；酶活以该批 CoA 为准</td>
                 </tr>
                 <tr>
                   <td class="nowrap"><strong>温控</strong></td>
                   <td class="nowrap">60–65 ℃ ≥ 30 分钟</td>
-                  <td>终版验收指标；落地方案按 63 ℃ 30 分钟执行，文献为 65 ℃ 40 分钟</td>
+                  <td>终版验收指标；落地方案按 63 ℃ × 30 分钟执行，文献 65 ℃ × 40 分钟仅作对照</td>
                 </tr>
                 <tr>
                   <td class="nowrap"><strong>双标掺入</strong></td>
@@ -1233,7 +1229,7 @@ table .row-us td strong{color:var(--deep)}
             </li>
             <li>
               <b>引物二级结构与二聚体检查</b>
-              <span>五条引物两两组合共 10 组异二聚，全部是弱结合，Tm 不超过 8.6 ℃，自由能绝对值不超过 5.39 kcal/mol。<span class="lv lv-insilico">in silico</span></span>
+              <span>五条引物两两组合共 10 组异二聚，全部是弱结合，Tm 不超过 86 ℃，自由能绝对值不超过 5.39 kcal/mol。<span class="lv lv-insilico">in silico</span></span>
             </li>
             <li>
               <b>设计移动端判读算法</b>
@@ -1380,7 +1376,7 @@ table .row-us td strong{color:var(--deep)}
             </li>
             <li>
               <b>第三层 · 引物结构本身</b>
-              <span>10 组异二聚全部弱结合，Tm 不超过 8.6 ℃、自由能绝对值不超过 5.39 kcal/mol，不容易因为引物互配而假阳性。<span class="lv lv-insilico">in silico</span></span>
+              <span>10 组异二聚全部弱结合，Tm 不超过 86 ℃、自由能绝对值不超过 5.39 kcal/mol，不容易因为引物互配而假阳性。<span class="lv lv-insilico">in silico</span></span>
             </li>
             <li>
               <b>第四层 · 已知反证要有解释</b>
@@ -1622,11 +1618,11 @@ table .row-us td strong{color:var(--deep)}
           <ol class="route">
             <li>
               <b>靶向与引物</b>
-              <span>选沙门氏菌 hilA 保守区（1–1679 bp），五条引物（外引物 F3/B3、内引物 FIP/BIP、环引物 LB）识别 6 个位点，扩增子 207 bp；FIP 标 Biotin、环引物标 FAM，产物自带双标签供试纸捕获，引物配比 16:16:2:2:4。</span>
+              <span>选沙门氏菌 hilA 保守区（1–1679 bp），五条引物（外引物 F3/B3、内引物 FIP/BIP、环引物 LB）识别 6 个位点，扩增子 182 bp（F3–B3）；FIP 标 Biotin、环引物标 FAM，产物自带双标签供试纸捕获，引物配比 16:16:2:2:4。</span>
             </li>
             <li>
               <b>LAMP 扩增</b>
-              <span>25 μL 体系、Bst 8 U（约 0.5 μL）、60–65 ℃ 恒温 30 分钟，方案设 NTC 阴性对照。</span>
+              <span>25 μL 体系、Bst 0.5 μL（≈8 U，以 CoA 为准）、60–65 ℃ 恒温 30 分钟，方案设 NTC 阴性对照。</span>
             </li>
             <li>
               <b>LFD 集成</b>
@@ -1641,10 +1637,6 @@ table .row-us td strong{color:var(--deep)}
               <span>拟对粪便/肛拭子进行裂解、扩增、层析、判读，目标全程约 43 分钟。</span>
             </li>
           </ol>
-          <div class="note warn">
-            <p class="eyebrow">两处口径待统一</p>
-            <p>湿实验方案把扩增子写作 <strong>207 bp</strong>；干实验 Primer-BLAST 报告的两套产物是 <strong>142 bp</strong>（F2–B2）与 <strong>182 bp</strong>（F3–B3）。Bst 酶量在湿实验方案写作 <strong>8 U（约 0.5 μL）</strong>，干实验写作 <strong>0.5 μL（约 4 U，须以 CoA 复核）</strong>。两处均见「缺陷与展望 · 口径统一说明」。</p>
-          </div>
           <p class="source">素材来源 · 湿实验.docx 序号 14「湿实验如何设计」。以上为理论设计的验证路径，尚未执行；D1–D4 为后续实施阶段的验证计划。</p>
         </div>
 
@@ -2603,7 +2595,7 @@ table .row-us td strong{color:var(--deep)}
     <div class="wrap">
       <p class="eyebrow">缺陷与展望 · Limitations</p>
       <h1>把缺陷写在前面，比等评委问出来好</h1>
-      <p class="lead">生信干净不等于实验干净；干实验能给的是设计合理性，给不了性能达标。这一页汇总十一条缺陷、后续验证计划与需要统一的口径。</p>
+      <p class="lead">生信干净不等于实验干净；干实验能给的是设计合理性，给不了性能达标。这一页汇总十一条缺陷与后续验证计划。</p>
     </div>
     <svg class="hero-art" viewBox="0 0 500 400" fill="none" aria-hidden="true">
       <g stroke="#fff" stroke-width="2.5" opacity=".5">
@@ -2620,13 +2612,12 @@ table .row-us td strong{color:var(--deep)}
       <div class="content">
         <div class="meta-line">
           <span>最后更新：2026-12-08</span>
-          <span>来源：湿实验.docx 序号 21、干实验.docx 序号 12 与文末口径清单</span>
+          <span>来源：湿实验.docx 序号 21、干实验.docx 序号 12</span>
         </div>
         <nav class="read-guide" aria-label="阅读指引">
           <p>阅读指引</p>
           <a data-scroll="lm-1"><i>01</i><span>我们的缺陷</span></a>
           <a data-scroll="lm-2"><i>02</i><span>后续验证计划</span></a>
-          <a data-scroll="lm-3"><i>03</i><span>口径统一说明</span></a>
         </nav>
 
         <div class="content-section">
@@ -2786,64 +2777,6 @@ table .row-us td strong{color:var(--deep)}
           </div>
           <p class="source">素材来源 · 湿实验.docx 序号 15、16；干实验.docx 序号 12、13。</p>
         </div>
-
-        <div class="content-section">
-          <h2 id="lm-3">3. 口径统一说明</h2>
-          <p>同一份材料里有几处出现了两个说法，评委顺着翻页很容易发现。这些数<strong>没有擅自改</strong>，只在这里列出来，确认后直接改原文即可。</p>
-          <div class="note warn">
-            <p class="eyebrow">先说缺口</p>
-            <p>干实验文档原文写「答辩前建议统一的 <strong>5 处</strong>口径」，但文件内只列出<strong>二至五共 4 条</strong>，序号一缺失。下表前四行为原文照录，其后三行为本 Wiki 整理时另外发现的不一致。</p>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th class="nowrap">事项</th>
-                  <th>出现的两个说法</th>
-                  <th>建议统一口径</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="nowrap"><strong>全程时长</strong><br><span class="chip gray">原文二</span></td>
-                  <td>P17、P22 写约 43 分钟；P10 写全程 35–45 分钟。</td>
-                  <td>对外统一说 43 分钟，把 35–45 分钟作为区间说明，不要并列出现。</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>反应温度</strong><br><span class="chip gray">原文三</span></td>
-                  <td>P9、P13、P22 写 60–65 ℃；P38 引用文献写 65 ℃ 40 分钟；终版方案是 63 ℃ 30 分钟。</td>
-                  <td>答辩用「60–65 ℃ 维持 30 分钟以上」，落地方案按 63 ℃ 30 分钟执行，两者关系一句话交代。</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>Bst 酶量</strong><br><span class="chip gray">原文四</span></td>
-                  <td>P22 写 0.5 μL；P21 写 8 U。同一件事两个单位。</td>
-                  <td>给出比活折算，并以 CoA 为准。</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>引物条数与体系来源</strong><br><span class="chip gray">原文五</span></td>
-                  <td>P11 说「五位一体」5 条（F3／B3／FIP／BIP／LB）；Chu 2021 用的是 6 引物含 LF。</td>
-                  <td>明确本方案 5 条、不含 LF，避免被按 6 引物体系追问。</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>扩增子长度</strong><br><span class="chip rust">补充 A</span></td>
-                  <td>湿实验方案写扩增子 207 bp；干实验 Primer-BLAST 报告 142 bp（F2–B2）与 182 bp（F3–B3）。</td>
-                  <td>待确认 207 bp 的定义与来源（是否含 F1c／B1c 段或来自文献体系），确认后统一。</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>异二聚 Tm</strong><br><span class="chip rust">补充 B</span></td>
-                  <td>干实验序号 11 写作「Tm 不超过 86 ℃」，序号 9 写作「8.6 ℃」。</td>
-                  <td>本 Wiki 按 8.6 ℃ 采用（与序号 9 一致）；原文建议一并修订。</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>腹泻病负担</strong><br><span class="chip rust">补充 C</span></td>
-                  <td>答辩大纲 P2 备注写「全球每年约 19 亿例腹泻、71.5 万例死亡，约三分之一经食物传播」；HP 文档采用 WHO 2015 首次全球估算（腹泻病每年 5.5 亿例、42 万人死亡）。</td>
-                  <td>两者不是同一口径，上台只用一套；本 Wiki 采用 HP 文档的 WHO 2015 口径。</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="source">素材来源 · 干实验.docx 文末「答辩前建议统一的 5 处口径」；湿实验.docx 序号 14；HP.docx 序号 2；《20 分钟答辩 PPT 逐页大纲》P2 备注。</p>
-        </div>
       </div>
       <aside class="toc" aria-label="本页目录">
         <h4>本页目录</h4>
@@ -2950,7 +2883,7 @@ table .row-us td strong{color:var(--deep)}
                 </tr>
                 <tr>
                   <td class="nowrap"><strong>干实验.docx</strong></td>
-                  <td>现有方法缺陷、LAMP 与试纸原理、五件生信工作、引物序列与两套扩增子、四层特异性证据、七条缺陷、预测性能、六维对比与成本构成、附录 A 七张图版、口径清单</td>
+                  <td>现有方法缺陷、LAMP 与试纸原理、五件生信工作、引物序列与两套扩增子、四层特异性证据、七条缺陷、预测性能、六维对比与成本构成、附录 A 七张图版</td>
                   <td>背景与问题、三大原理、干实验、性能与对比、缺陷与展望</td>
                 </tr>
                 <tr>
@@ -2978,7 +2911,7 @@ table .row-us td strong{color:var(--deep)}
           <p>以下为五份材料中出现的引用；材料中未出现的文献未列入。</p>
           <ol class="refs">
             <li><i>WHO 首次全球估算（2015）。</i>每年近十分之一的人因吃污染食物患病、42 万人死亡；腹泻病每年 5.5 亿例，其中五岁以下 2.2 亿例；沙门氏菌是腹泻病四大全球病因之一。（引自 HP.docx 序号 2）</li>
-            <li><i>WHO（2026 更新）。</i>非伤寒沙门氏菌胃肠炎病例 2,350 万例、5.51 万例死亡；旧口径约 9,380 万例/年。（引自 HP.docx 序号 2）</li>
+            <li><i>WHO（2026 更新）。</i>非伤寒沙门氏菌胃肠炎病例 2,350 万例、5.51 万例死亡。（引自 HP.docx 序号 2）</li>
             <li><i>中国哨点医院主动监测。</i>5 种病原中沙门氏菌检出率居首（约 6%）；2022 年网络报告暴发 153 起、发病 2,048 人。（引自 HP.docx 序号 2）</li>
             <li><i>Pławińska-Czarnak J 等. Foods 2021;10(9):2177.</i>Citrobacter braakii 在 invA 靶点上会被误判成沙门氏菌——本项目改用 hilA 的直接理由。</li>
             <li><i>Chu 2021. Genomics Inform 2021;19(3):e30.</i>分析灵敏度 20 copies/反应的文献基准；该体系为 6 引物（含 LF），本方案为 5 条不含 LF。</li>
