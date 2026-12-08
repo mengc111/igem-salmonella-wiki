@@ -9,7 +9,7 @@
 <style>
 /* ===== 设计令牌：#001729 / #003858 / #6A90B4 / #94A3BF / #D2DBED ===== */
 :root{
-  --ink:#001729; --muted:#4d6b8c; --paper:#f4f7fc; --cream:#d2dbed;
+  --ink:#001729; --muted:#35506e; --paper:#f4f7fc; --cream:#d2dbed;
   --teal:#003858; --deep:#001729; --line:#cdd6e6;
   --steel:#6a90b4; --peri:#94a3bf;
   --sans:"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
@@ -26,6 +26,11 @@ body{
   -webkit-font-smoothing:antialiased;overflow-x:clip;
 }
 img{max-width:100%;display:block}
+/* ===== 全站背景：参考图笔触铺满整页（固定视口层 + 浅色蒙版保证正文可读） ===== */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.3) 50%,rgba(255,255,255,.36) 100%),url(assets/ref-bg.jpg) center/cover no-repeat;
+}
 a{color:inherit}
 .wrap{width:100%;max-width:1296px;margin:0 auto;padding:0 1.5rem}
 .eyebrow{
@@ -74,11 +79,11 @@ p:last-child{margin-bottom:0}
 .view.active{display:block;animation:page-in .5s cubic-bezier(.22,.75,.25,1) both}
 @keyframes page-in{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
 .page-hero{
-  position:relative;overflow:hidden;padding:5.5rem 0 4rem;color:var(--ink);background:var(--cream);
+  position:relative;overflow:hidden;padding:5.5rem 0 4rem;color:var(--ink);
 }
 .page-hero::before{
   content:"";position:absolute;z-index:0;inset:0;pointer-events:none;
-  background:url(assets/ref-bg.jpg) center/cover no-repeat;
+  background:linear-gradient(100deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.08) 60%,rgba(255,255,255,0) 100%);
 }
 .page-hero .wrap{position:relative;z-index:1}
 .page-hero .eyebrow{color:var(--teal);font-family:var(--sans);font-size:.8rem;letter-spacing:.3em}
@@ -214,11 +219,11 @@ td.nowrap,th.nowrap{white-space:nowrap}
 
 /* 首页 */
 .home-banner{
-  position:relative;min-height:420px;padding:5.2rem 0 4.4rem;overflow:hidden;color:var(--ink);background:var(--cream);
+  position:relative;min-height:420px;padding:5.2rem 0 4.4rem;overflow:hidden;color:var(--ink);
 }
 .home-banner::before{
   content:"";position:absolute;z-index:0;inset:0;pointer-events:none;
-  background:url(assets/ref-bg.jpg) center/cover no-repeat;
+  background:linear-gradient(100deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.08) 60%,rgba(255,255,255,0) 100%);
 }
 .home-banner .wrap{position:relative;z-index:1}
 .home-banner .eyebrow{color:var(--teal);font-family:var(--sans);font-size:.8rem;letter-spacing:.3em}
