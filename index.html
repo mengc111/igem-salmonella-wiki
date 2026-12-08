@@ -7,10 +7,11 @@
 <meta name="description" content="免提取 · 恒温扩增 · 试纸可视化：43 分钟、不用电、不开盖的沙门氏菌现场初筛方案（SYPHU iGEM 2026 面试模拟考核课题）。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123d43'/%3E%3Crect x='9' y='6' width='14' height='20' rx='3' fill='%23fbfaf6'/%3E%3Crect x='12' y='12' width='8' height='2.4' rx='1.2' fill='%23b96d55'/%3E%3Crect x='12' y='17' width='8' height='2.4' rx='1.2' fill='%231c7770'/%3E%3C/svg%3E">
 <style>
-/* ===== 设计令牌：沿用参考站（Tsinghua iGEM 2026）的纸感配色 ===== */
+/* ===== 设计令牌：Sentira 色系（#001729 / #003858 / #6A90B4 / #94A3BF / #D2DBED，灰粉点缀 #C6AFBF） ===== */
 :root{
-  --ink:#182027; --muted:#66727f; --paper:#fbfaf6; --cream:#f2e6de;
-  --rust:#b96d55; --teal:#1c7770; --deep:#123d43; --line:#d8ddd7;
+  --ink:#001729; --muted:#4d6b8c; --paper:#f4f7fc; --cream:#d2dbed;
+  --rust:#8e6e85; --teal:#003858; --deep:#001729; --line:#cdd6e6;
+  --steel:#6a90b4; --peri:#94a3bf; --mauve:#c6afbf;
   --sans:"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
   --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
@@ -39,7 +40,7 @@ p:last-child{margin-bottom:0}
 /* ===== 顶部导航（sticky，不使用 fixed） ===== */
 .site-nav{
   position:sticky;top:0;z-index:60;min-height:var(--nav-h);
-  background:#fbfaf6f0;border-bottom:1px solid rgba(24,32,39,.12);
+  background:#f4f7fcf0;border-bottom:1px solid rgba(0,23,41,.12);
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
 }
 .nav-inner{display:flex;align-items:center;gap:1.5rem;min-height:var(--nav-h)}
@@ -54,13 +55,13 @@ p:last-child{margin-bottom:0}
   display:inline-flex;align-items:center;gap:.3rem;padding:.55rem .8rem;border:0;background:none;
   font:inherit;font-size:.9rem;font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer;border-radius:.6rem;
 }
-.nav-links a:hover,.nav-links button:hover{background:#1820270d}
-.nav-links a[aria-current="page"]{color:var(--teal);background:#1c777014}
+.nav-links a:hover,.nav-links button:hover{background:#0017290d}
+.nav-links a[aria-current="page"]{color:var(--teal);background:#6a90b41f}
 .caret{width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.55}
 .dropdown{
   position:absolute;top:calc(100% + .2rem);left:0;min-width:210px;padding:.5rem;
   background:#fff;border:1px solid var(--line);border-radius:.9rem;
-  box-shadow:0 18px 40px #1820271f;list-style:none;margin:0;display:none;
+  box-shadow:0 18px 40px #0017291f;list-style:none;margin:0;display:none;
 }
 .dropdown a{display:flex;flex-direction:column;gap:.1rem;width:100%;padding:.6rem .75rem;border-radius:.55rem}
 .dropdown a span{color:var(--muted);font-size:.74rem;font-weight:500}
@@ -74,9 +75,11 @@ p:last-child{margin-bottom:0}
 @keyframes page-in{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
 .page-hero{
   position:relative;overflow:hidden;padding:6rem 0 4rem;color:#fff;
-  background:linear-gradient(122deg,var(--deep),var(--teal));
+  background:
+    radial-gradient(70% 90% at 92% 110%, rgba(198,175,191,.22) 0%, rgba(198,175,191,0) 70%),
+    linear-gradient(122deg,var(--deep),var(--teal));
 }
-.page-hero .eyebrow{color:#d3e4c9}
+.page-hero .eyebrow{color:#c6afbf}
 .page-hero h1{max-width:900px;font-size:clamp(2.5rem,6vw,4.8rem);letter-spacing:-.03em;line-height:1.04}
 .page-hero .lead{max-width:680px;margin:1.3rem 0 0;color:#ffffffd0;font-size:1.12rem}
 .hero-mark{position:absolute;right:-4%;bottom:-6%;width:min(560px,46%);opacity:.16;pointer-events:none;filter:grayscale(1) invert(1)}
@@ -87,15 +90,15 @@ p:last-child{margin-bottom:0}
 .read-guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem;margin:0 0 3rem;padding:1.1rem;border:1px solid var(--line);border-radius:1rem;background:#ffffffb3}
 .read-guide p{grid-column:1/-1;margin:0 0 .2rem;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rust);font-family:var(--mono)}
 .read-guide a{display:flex;gap:.6rem;align-items:baseline;padding:.45rem .6rem;border-radius:.5rem;text-decoration:none;font-size:.92rem;font-weight:600}
-.read-guide a:hover{background:#1820270d;color:var(--teal)}
+.read-guide a:hover{background:#0017290d;color:var(--teal)}
 .read-guide a i{font-style:normal;color:var(--rust);font-family:var(--mono);font-size:.75rem;font-weight:700}
 .toc{position:sticky;top:calc(var(--nav-h) + 24px);padding:1.2rem;border:1px solid var(--line);border-radius:1rem;background:#ffffffb3}
 .toc h4{margin:0 0 .8rem;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rust);font-family:var(--mono)}
 .toc ol{margin:0;padding:0;list-style:none;display:grid;gap:.15rem;max-height:62vh;overflow:auto}
 .toc a{display:block;padding:.35rem .5rem;border-radius:.45rem;color:var(--muted);font-size:.86rem;font-weight:600;text-decoration:none;line-height:1.4}
-.toc a:hover{background:#1820270d;color:var(--ink)}
+.toc a:hover{background:#0017290d;color:var(--ink)}
 .toc a.lv3{padding-left:1.3rem;font-weight:500;font-size:.82rem}
-.toc a.on{color:var(--teal);background:#1c777014}
+.toc a.on{color:var(--teal);background:#6a90b41f}
 .toc .pct{margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:.74rem}
 
 /* ===== 内容块 ===== */
@@ -113,7 +116,7 @@ p:last-child{margin-bottom:0}
   border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:.92rem;text-decoration:none;
   transition:transform .2s ease,background .2s ease;
 }
-.button-link:hover{transform:translateY(-3px);background:var(--rust)}
+.button-link:hover{transform:translateY(-3px);background:var(--steel)}
 .button-link.ghost{background:transparent;color:#fff;border:1px solid #ffffff80}
 .button-link.ghost:hover{background:#ffffff1f}
 .button-link.light{background:#fff;color:var(--ink)}
@@ -135,7 +138,7 @@ p:last-child{margin-bottom:0}
 .chain-step b{display:block;margin:.8rem 0 .5rem;font-size:1.12rem;font-weight:750;letter-spacing:-.03em;line-height:1.35}
 .chain-step span{display:block;color:var(--muted);font-size:.9rem;line-height:1.6}
 .chain-step.solution{background:var(--deep);color:#fff}
-.chain-step.solution i{color:#d3e4c9}
+.chain-step.solution i{color:#c6afbf}
 .chain-step.solution span{color:#ffffffbf}
 .chain-step.metric{background:var(--cream)}
 .chain-step.metric span{color:var(--ink)}
@@ -147,21 +150,21 @@ p:last-child{margin-bottom:0}
 .flow-step b{display:block;margin:1rem 0 .5rem;font-size:1.25rem;font-weight:800;letter-spacing:-.03em}
 .flow-step span{display:block;color:var(--muted);font-size:.9rem;line-height:1.6}
 .flow-step em{display:inline-block;margin-top:.9rem;padding:.2rem .6rem;border-radius:999px;background:#fff;font-style:normal;font-family:var(--mono);font-size:.72rem;font-weight:700;color:var(--deep)}
-.timeline{display:flex;align-items:center;gap:.5rem;margin:1.2rem 0 0;padding:1rem 1.2rem;border-radius:1rem;background:#1c777012;color:var(--deep);font-size:.9rem;font-weight:600}
+.timeline{display:flex;align-items:center;gap:.5rem;margin:1.2rem 0 0;padding:1rem 1.2rem;border-radius:1rem;background:#6a90b41f;color:var(--deep);font-size:.9rem;font-weight:600}
 .timeline b{font-family:var(--mono)}
 
 /* 卡片 */
 .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:2rem 0 0}
 .info-card{height:100%;padding:1.65rem;border:1px solid var(--line);border-radius:1rem;background:#ffffffb3;transition:transform .25s ease,box-shadow .25s ease}
-.info-card:hover{transform:translateY(-6px);box-shadow:0 16px 35px #18202717}
+.info-card:hover{transform:translateY(-6px);box-shadow:0 16px 35px #00172917}
 .info-card i{font-style:normal;color:var(--rust);font-family:var(--mono);font-size:.8rem;font-weight:700}
 .info-card h3{margin:1.1rem 0 .6rem;font-size:1.35rem;font-weight:750;letter-spacing:-.04em}
 .info-card p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.7}
 .info-card a{color:var(--teal);font-weight:700;text-decoration:none}
-.info-card a:hover{color:var(--rust);text-decoration:underline}
+.info-card a:hover{color:var(--steel);text-decoration:underline}
 .feature-panel{padding:2.5rem;border-radius:1.25rem;background:var(--cream)}
 .feature-panel.dark{background:var(--deep);color:#fff}
-.feature-panel.dark .eyebrow{color:#d3e4c9}
+.feature-panel.dark .eyebrow{color:#c6afbf}
 .feature-panel.dark p{color:#ffffffbf}
 .feature-panel h2{font-size:clamp(1.8rem,3.4vw,3rem);letter-spacing:-.05em;margin-bottom:1rem}
 .feature-panel p{max-width:640px;color:var(--muted);line-height:1.8}
@@ -171,19 +174,19 @@ p:last-child{margin-bottom:0}
 .table-wrap{overflow-x:auto;margin:1.6rem 0 0;border:1px solid var(--line);border-radius:1rem;background:#fff}
 table{width:100%;min-width:640px;border-collapse:collapse}
 th,td{padding:1rem 1.15rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:.94rem;line-height:1.6}
-th{background:#edf1eb;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+th{background:#e2e9f5;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
 td{color:var(--muted)}
 td strong{color:var(--ink)}
 tr:last-child td{border-bottom:0}
-tbody tr:hover td{background:#fbfaf6}
+tbody tr:hover td{background:#f4f7fc}
 td.nowrap,th.nowrap{white-space:nowrap}
 
 /* 证据等级徽标 */
 .lv{display:inline-block;padding:.12rem .55rem;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.04em;white-space:nowrap;border:1px solid}
-.lv-lit{color:var(--teal);border-color:#1c777055;background:#1c777012}
-.lv-insilico{color:var(--deep);border-color:#123d4355;background:#123d4312}
-.lv-target{color:var(--rust);border-color:#b96d5555;background:#b96d5514}
-.lv-todo{color:var(--muted);border-color:#66727f66;background:#66727f12;border-style:dashed}
+.lv-lit{color:#003858;border-color:#00385855;background:#00385812}
+.lv-insilico{color:#001729;border-color:#00172955;background:#00172912}
+.lv-target{color:#8e6e85;border-color:#8e6e8555;background:#8e6e8514}
+.lv-todo{color:#4d6b8c;border-color:#4d6b8c66;background:#4d6b8c12;border-style:dashed}
 
 /* 图与图注 */
 .figure-media{margin:1.8rem 0 0;overflow:hidden;border:1px solid var(--line);border-radius:1rem;background:#fff}
@@ -193,8 +196,8 @@ td.nowrap,th.nowrap{white-space:nowrap}
 .figure-media.narrow{max-width:760px}
 
 /* 提示条 */
-.note{margin:1.6rem 0 0;padding:1.1rem 1.25rem;border-left:3px solid var(--teal);background:#1c777012;border-radius:0 .8rem .8rem 0}
-.note.warn{border-left-color:var(--rust);background:#b96d5514}
+.note{margin:1.6rem 0 0;padding:1.1rem 1.25rem;border-left:3px solid var(--steel);background:#6a90b41f;border-radius:0 .8rem .8rem 0}
+.note.warn{border-left-color:var(--rust);background:#8e6e8514}
 .note p{color:var(--ink);font-size:.96rem;line-height:1.7;max-width:none}
 .note p+p{margin-top:.6rem}
 .note .eyebrow{margin-bottom:.5rem}
@@ -203,9 +206,11 @@ td.nowrap,th.nowrap{white-space:nowrap}
 /* 首页 */
 .home-banner{
   position:relative;min-height:360px;padding:4.8rem 0 4.2rem;overflow:hidden;color:#fff;
-  background:linear-gradient(120deg,var(--deep),var(--teal));
+  background:
+    radial-gradient(60% 85% at 95% 105%, rgba(198,175,191,.24) 0%, rgba(198,175,191,0) 70%),
+    linear-gradient(120deg,var(--deep),var(--teal));
 }
-.home-banner .eyebrow{color:#d3e4c9}
+.home-banner .eyebrow{color:#c6afbf}
 .home-banner h1{position:relative;z-index:1;font-size:clamp(3rem,8.6vw,7rem);font-weight:800;letter-spacing:-.04em;line-height:.96}
 .home-banner p.lead{position:relative;z-index:1;max-width:540px;margin:1.6rem 0 0;color:#ffffffcf;font-size:1.08rem;line-height:1.7}
 .home-banner-mark{position:absolute;right:-2%;bottom:4%;width:min(680px,52%);opacity:.5;filter:grayscale(1) invert(1);mix-blend-mode:screen;pointer-events:none}
@@ -219,30 +224,30 @@ td.nowrap,th.nowrap{white-space:nowrap}
 .explore-group h3 i{font-style:normal;color:var(--rust);font-family:var(--mono);font-size:.75rem;font-weight:700}
 .explore-group ul{list-style:none;margin:0;padding:0;display:grid;gap:.2rem}
 .explore-group a{display:flex;flex-direction:column;gap:.1rem;padding:.55rem .6rem;border-radius:.6rem;text-decoration:none;font-weight:700;font-size:.95rem}
-.explore-group a:hover{background:#1820270d;color:var(--teal)}
+.explore-group a:hover{background:#0017290d;color:var(--teal)}
 .explore-group a span{color:var(--muted);font-size:.8rem;font-weight:500}
 
 /* 底部 */
 .footer{background:var(--ink);color:#ffffffbf;padding:4rem 0 3rem}
 .footer h4{color:#fff;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;font-family:var(--mono);margin-bottom:1rem}
 .footer a{color:#fff;font-weight:700;text-decoration:none}
-.footer a:hover{color:#e0ab80}
+.footer a:hover{color:#d2dbed}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem}
 .footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;font-size:.92rem}
 .footer p{font-size:.92rem;line-height:1.75;max-width:460px}
 .footer-bottom{margin-top:3rem;padding-top:1.5rem;border-top:1px solid #ffffff1f;font-size:.8rem;line-height:1.7;color:#ffffff8f}
-.backtop{position:fixed;right:1.5rem;bottom:1.5rem;z-index:50;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font-size:1.1rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;box-shadow:0 8px 20px #1820271a}
+.backtop{position:fixed;right:1.5rem;bottom:1.5rem;z-index:50;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font-size:1.1rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;box-shadow:0 8px 20px #0017291a}
 .backtop.show{opacity:1;pointer-events:auto}
 .backtop:hover{transform:translateY(-3px)}
 
 /* 试纸三态判读示意 */
 .strip-demo{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.8rem 0 0}
 .strip-card{margin:0;padding:1.5rem;border:1px solid var(--line);border-radius:1rem;background:#fff;display:flex;gap:1.1rem;align-items:center}
-.strip{position:relative;flex:0 0 auto;width:54px;height:118px;border:1px solid var(--line);border-radius:.5rem;background:linear-gradient(#fff 0 78%,#f2e6de 78% 100%)}
-.strip .ln{position:absolute;left:8px;right:8px;height:5px;border-radius:2px;background:#e7e9e4}
+.strip{position:relative;flex:0 0 auto;width:54px;height:118px;border:1px solid var(--line);border-radius:.5rem;background:linear-gradient(#fff 0 78%,#d2dbed 78% 100%)}
+.strip .ln{position:absolute;left:8px;right:8px;height:5px;border-radius:2px;background:#dfe6f2}
 .strip .ln.c{top:26px}
 .strip .ln.t{top:52px}
-.strip .ln.on{background:#c0392b}
+.strip .ln.on{background:#8e6e85}
 .strip-card figcaption b{display:block;font-size:1.05rem;font-weight:800}
 .strip-card figcaption span{display:block;margin-top:.3rem;color:var(--muted);font-size:.88rem;line-height:1.55}
 
@@ -257,10 +262,10 @@ td.nowrap,th.nowrap{white-space:nowrap}
 .costbar span{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.72rem;font-weight:700;color:#fff}
 .costbar .s1{background:var(--deep)}
 .costbar .s2{background:var(--teal)}
-.costbar .s3{background:#4b9a92}
+.costbar .s3{background:#4d6b8c}
 .costbar .s4{background:var(--rust)}
-.costbar .s5{background:#d49a7f}
-.costbar .s6{background:#8a97a3}
+.costbar .s5{background:#6a90b4}
+.costbar .s6{background:#94a3bf}
 
 /* 技术路线步骤 */
 .route{list-style:none;max-width:860px;margin:1.8rem 0 0;padding:0;counter-reset:r;display:grid;gap:.8rem}
@@ -280,7 +285,7 @@ td.nowrap,th.nowrap{white-space:nowrap}
   .nav-toggle{display:inline-flex;align-items:center;gap:.4rem}
   .nav-links{
     position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:0;
-    margin:0;padding:.8rem 1.5rem 1.2rem;background:#fbfaf6;border-bottom:1px solid var(--line);
+    margin:0;padding:.8rem 1.5rem 1.2rem;background:#f4f7fc;border-bottom:1px solid var(--line);
   }
   .nav-links.open{display:flex}
   .nav-links a,.nav-links button{width:100%;justify-content:space-between;padding:.7rem .6rem}
@@ -314,9 +319,9 @@ td.nowrap,th.nowrap{white-space:nowrap}
 .hero-art{position:absolute;right:-4%;bottom:-8%;width:min(500px,42%);opacity:.18;pointer-events:none}
 .seq{font-family:var(--mono);font-size:.86rem;letter-spacing:.02em;color:var(--ink);word-break:break-all;line-height:1.6}
 .seq .mark{color:var(--rust);font-weight:700}
-.chip{display:inline-flex;align-items:center;padding:.1rem .5rem;border-radius:.4rem;background:#1c777014;color:var(--deep);font-family:var(--mono);font-size:.72rem;font-weight:700;white-space:nowrap}
-.chip.rust{background:#b96d5514;color:var(--rust)}
-.chip.gray{background:#66727f14;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;padding:.1rem .5rem;border-radius:.4rem;background:#6a90b41f;color:var(--deep);font-family:var(--mono);font-size:.72rem;font-weight:700;white-space:nowrap}
+.chip.rust{background:#8e6e8514;color:var(--rust)}
+.chip.gray{background:#4d6b8c14;color:var(--muted)}
 .fig-details{margin:1.2rem 0 0;border:1px solid var(--line);border-radius:1rem;background:#fff;overflow:hidden}
 .fig-details>summary{display:flex;gap:.8rem;align-items:baseline;padding:1rem 1.15rem;cursor:pointer;font-weight:700;font-size:.98rem;list-style:none}
 .fig-details>summary::-webkit-details-marker{display:none}
@@ -324,7 +329,7 @@ td.nowrap,th.nowrap{white-space:nowrap}
 .fig-details>summary em{margin-left:auto;font-style:normal;color:var(--muted);font-size:.8rem;font-weight:600;flex:0 0 auto}
 .fig-details>summary::after{content:"＋";color:var(--muted);font-weight:700;flex:0 0 auto}
 .fig-details[open]>summary::after{content:"－"}
-.fig-details[open]>summary{border-bottom:1px solid var(--line);background:#fbfaf6}
+.fig-details[open]>summary{border-bottom:1px solid var(--line);background:#f4f7fc}
 .fig-details .figure-media{margin:0;border:0;border-radius:0}
 .fig-details .note{margin:0;border-radius:0}
 .figgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.6rem 0 0}
@@ -339,20 +344,20 @@ td.nowrap,th.nowrap{white-space:nowrap}
 .score-card b{display:block;font-size:1rem;font-weight:750;letter-spacing:-.02em}
 .score-card span{display:block;margin-top:.3rem;color:var(--muted);font-size:.86rem;line-height:1.55}
 .score-card em{display:inline-block;margin-top:.6rem;padding:.12rem .55rem;border-radius:999px;font-style:normal;font-family:var(--mono);font-size:.68rem;font-weight:700}
-.st-ok{background:#1c777014;color:var(--teal)}
-.st-part{background:#123d4312;color:var(--deep)}
-.st-edge{background:#b96d5514;color:var(--rust)}
-.st-todo{background:#66727f14;color:var(--muted)}
-.st-no{background:#c0392b14;color:#a5352a}
+.st-ok{background:#00385814;color:#003858}
+.st-part{background:#00172912;color:#001729}
+.st-edge{background:#8e6e8514;color:#8e6e85}
+.st-todo{background:#4d6b8c14;color:#4d6b8c}
+.st-no{background:#7a4f6814;color:#7a4f68}
 .redline{list-style:none;max-width:860px;margin:1.4rem 0 0;padding:0;display:grid;gap:.6rem}
-.content-section .redline li{margin:0;padding:1rem 1.2rem;border-left:3px solid var(--rust);background:#b96d5510;border-radius:0 .8rem .8rem 0;color:var(--ink);font-size:.98rem;line-height:1.65}
+.content-section .redline li{margin:0;padding:1rem 1.2rem;border-left:3px solid var(--rust);background:#8e6e8510;border-radius:0 .8rem .8rem 0;color:var(--ink);font-size:.98rem;line-height:1.65}
 .qa{max-width:860px;margin:1.4rem 0 0;display:grid;gap:.8rem}
 .qa details{border:1px solid var(--line);border-radius:1rem;background:#fff;overflow:hidden}
 .qa summary{padding:1rem 1.2rem;font-weight:700;cursor:pointer;list-style:none;display:flex;gap:.7rem;align-items:baseline}
 .qa summary::-webkit-details-marker{display:none}
 .qa summary i{font-style:normal;color:var(--rust);font-family:var(--mono);font-size:.78rem;font-weight:700;flex:0 0 auto}
 .qa details p{margin:0;padding:0 1.2rem 1.1rem;color:var(--muted);font-size:.96rem;line-height:1.75}
-.qa details[open] summary{border-bottom:1px solid var(--line);background:#fbfaf6}
+.qa details[open] summary{border-bottom:1px solid var(--line);background:#f4f7fc}
 .kit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.7rem;margin:1.6rem 0 0}
 .kit-item{display:flex;gap:.75rem;align-items:flex-start;padding:.95rem 1.05rem;border:1px solid var(--line);border-radius:.8rem;background:#fff}
 .kit-item i{font-style:normal;flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--deep);color:#fff;font-family:var(--mono);font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center}
@@ -368,7 +373,7 @@ td.nowrap,th.nowrap{white-space:nowrap}
 .step-list ul{margin:.6rem 0 0;padding-left:1.2rem;max-width:none}
 .content-section .step-list ul li{margin:.35rem 0;padding:0;border:0;background:none}
 .step-list ul li::before{content:none}
-table .row-us td{background:#1c777012}
+table .row-us td{background:#6a90b41f}
 table .row-us td strong{color:var(--deep)}
 .diagram{margin:1.8rem 0 0;padding:1.2rem;border:1px solid var(--line);border-radius:1rem;background:#fff;overflow-x:auto}
 .diagram svg{display:block;width:100%;min-width:720px;height:auto;font-family:var(--sans)}
@@ -399,10 +404,10 @@ table .row-us td strong{color:var(--deep)}
   <div class="wrap nav-inner">
     <a class="brand" href="#/" aria-label="返回首页">
       <svg class="brand-mark" viewBox="0 0 38 38" aria-hidden="true">
-        <rect width="38" height="38" rx="9" fill="#123d43"/>
-        <rect x="11" y="7" width="16" height="24" rx="3.5" fill="#fbfaf6"/>
-        <rect x="14" y="14" width="10" height="2.8" rx="1.4" fill="#b96d55"/>
-        <rect x="14" y="20" width="10" height="2.8" rx="1.4" fill="#1c7770"/>
+        <rect width="38" height="38" rx="9" fill="#001729"/>
+        <rect x="11" y="7" width="16" height="24" rx="3.5" fill="#f4f7fc"/>
+        <rect x="14" y="14" width="10" height="2.8" rx="1.4" fill="#8e6e85"/>
+        <rect x="14" y="20" width="10" height="2.8" rx="1.4" fill="#003858"/>
       </svg>
       <span class="brand-text"><strong>SYPHU iGEM</strong><span>沙门氏菌现场快检 · 2026</span></span>
     </a>
@@ -948,53 +953,53 @@ table .row-us td strong{color:var(--deep)}
 
           <figure class="diagram">
             <svg viewBox="0 0 1000 400" role="img" aria-label="hilA 靶区与五引物识别位点示意图">
-              <text x="60" y="34" font-size="15" fill="#66727f">hilA 全基因（1–1679 bp）</text>
-              <line x1="60" y1="60" x2="940" y2="60" stroke="#d8ddd7" stroke-width="2"/>
-              <text x="60" y="82" font-size="13" fill="#66727f">1</text>
-              <text x="940" y="82" font-size="13" fill="#66727f" text-anchor="end">1679</text>
-              <rect x="188" y="50" width="95" height="20" rx="4" fill="#1c7770" opacity=".28" stroke="#1c7770"/>
-              <text x="196" y="104" font-size="14" fill="#1c7770">靶区 245–426 bp</text>
-              <path d="M188 70 L60 140" stroke="#d8ddd7" stroke-dasharray="4 4"/>
-              <path d="M283 70 L940 140" stroke="#d8ddd7" stroke-dasharray="4 4"/>
+              <text x="60" y="34" font-size="15" fill="#4d6b8c">hilA 全基因（1–1679 bp）</text>
+              <line x1="60" y1="60" x2="940" y2="60" stroke="#cdd6e6" stroke-width="2"/>
+              <text x="60" y="82" font-size="13" fill="#4d6b8c">1</text>
+              <text x="940" y="82" font-size="13" fill="#4d6b8c" text-anchor="end">1679</text>
+              <rect x="188" y="50" width="95" height="20" rx="4" fill="#003858" opacity=".28" stroke="#003858"/>
+              <text x="196" y="104" font-size="14" fill="#003858">靶区 245–426 bp</text>
+              <path d="M188 70 L60 140" stroke="#cdd6e6" stroke-dasharray="4 4"/>
+              <path d="M283 70 L940 140" stroke="#cdd6e6" stroke-dasharray="4 4"/>
 
-              <text x="60" y="128" font-size="15" fill="#66727f">靶区放大（182 bp，坐标取自 Primer-BLAST 结果）</text>
-              <line x1="60" y1="170" x2="940" y2="170" stroke="#182027" stroke-width="2"/>
-              <rect x="60" y="158" width="92" height="24" rx="5" fill="#123d43"/>
+              <text x="60" y="128" font-size="15" fill="#4d6b8c">靶区放大（182 bp，坐标取自 Primer-BLAST 结果）</text>
+              <line x1="60" y1="170" x2="940" y2="170" stroke="#001729" stroke-width="2"/>
+              <rect x="60" y="158" width="92" height="24" rx="5" fill="#001729"/>
               <text x="106" y="175" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">F3</text>
-              <rect x="157" y="158" width="87" height="24" rx="5" fill="#1c7770"/>
+              <rect x="157" y="158" width="87" height="24" rx="5" fill="#003858"/>
               <text x="200" y="175" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">F2</text>
-              <rect x="270" y="158" width="160" height="24" rx="5" fill="#fff" stroke="#66727f" stroke-dasharray="5 4"/>
-              <text x="350" y="175" font-size="13" fill="#66727f" text-anchor="middle">F1（示意）</text>
-              <rect x="520" y="158" width="180" height="24" rx="5" fill="#fff" stroke="#66727f" stroke-dasharray="5 4"/>
-              <text x="610" y="175" font-size="13" fill="#66727f" text-anchor="middle">B1（示意）</text>
-              <rect x="742" y="158" width="96" height="24" rx="5" fill="#1c7770"/>
+              <rect x="270" y="158" width="160" height="24" rx="5" fill="#fff" stroke="#4d6b8c" stroke-dasharray="5 4"/>
+              <text x="350" y="175" font-size="13" fill="#4d6b8c" text-anchor="middle">F1（示意）</text>
+              <rect x="520" y="158" width="180" height="24" rx="5" fill="#fff" stroke="#4d6b8c" stroke-dasharray="5 4"/>
+              <text x="610" y="175" font-size="13" fill="#4d6b8c" text-anchor="middle">B1（示意）</text>
+              <rect x="742" y="158" width="96" height="24" rx="5" fill="#003858"/>
               <text x="790" y="175" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">B2</text>
-              <rect x="853" y="158" width="82" height="24" rx="5" fill="#123d43"/>
+              <rect x="853" y="158" width="82" height="24" rx="5" fill="#001729"/>
               <text x="894" y="175" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">B3</text>
 
-              <path d="M60 196 V204 H935 V196" fill="none" stroke="#b96d55" stroke-width="1.6"/>
-              <text x="497" y="226" font-size="14" fill="#b96d55" text-anchor="middle">外引物产物 F3–B3：182 bp · 查跨物种风险</text>
-              <path d="M157 242 V250 H838 V242" fill="none" stroke="#123d43" stroke-width="1.6"/>
-              <text x="497" y="272" font-size="14" fill="#123d43" text-anchor="middle">内引物核心区 F2–B2：142 bp · 判属内保守</text>
+              <path d="M60 196 V204 H935 V196" fill="none" stroke="#8e6e85" stroke-width="1.6"/>
+              <text x="497" y="226" font-size="14" fill="#8e6e85" text-anchor="middle">外引物产物 F3–B3：182 bp · 查跨物种风险</text>
+              <path d="M157 242 V250 H838 V242" fill="none" stroke="#001729" stroke-width="1.6"/>
+              <text x="497" y="272" font-size="14" fill="#001729" text-anchor="middle">内引物核心区 F2–B2：142 bp · 判属内保守</text>
 
-              <text x="60" y="316" font-size="15" font-weight="700" fill="#182027">FIP</text>
-              <rect x="110" y="300" width="92" height="22" rx="5" fill="#123d43"/>
+              <text x="60" y="316" font-size="15" font-weight="700" fill="#001729">FIP</text>
+              <rect x="110" y="300" width="92" height="22" rx="5" fill="#001729"/>
               <text x="156" y="316" font-size="13" fill="#fff" text-anchor="middle">F1c</text>
-              <rect x="208" y="300" width="92" height="22" rx="5" fill="#1c7770"/>
+              <rect x="208" y="300" width="92" height="22" rx="5" fill="#003858"/>
               <text x="254" y="316" font-size="13" fill="#fff" text-anchor="middle">F2</text>
-              <text x="320" y="316" font-size="14" fill="#66727f">40 nt · 5′ 端 Biotin · 内引物（正向嵌合）</text>
+              <text x="320" y="316" font-size="14" fill="#4d6b8c">40 nt · 5′ 端 Biotin · 内引物（正向嵌合）</text>
 
-              <text x="60" y="346" font-size="15" font-weight="700" fill="#182027">BIP</text>
-              <rect x="110" y="330" width="92" height="22" rx="5" fill="#123d43"/>
+              <text x="60" y="346" font-size="15" font-weight="700" fill="#001729">BIP</text>
+              <rect x="110" y="330" width="92" height="22" rx="5" fill="#001729"/>
               <text x="156" y="346" font-size="13" fill="#fff" text-anchor="middle">B1c</text>
-              <rect x="208" y="330" width="92" height="22" rx="5" fill="#1c7770"/>
+              <rect x="208" y="330" width="92" height="22" rx="5" fill="#003858"/>
               <text x="254" y="346" font-size="13" fill="#fff" text-anchor="middle">B2</text>
-              <text x="320" y="346" font-size="14" fill="#66727f">41 nt · 无标记 · 内引物（反向嵌合）</text>
+              <text x="320" y="346" font-size="14" fill="#4d6b8c">41 nt · 无标记 · 内引物（反向嵌合）</text>
 
-              <text x="60" y="376" font-size="15" font-weight="700" fill="#182027">LB</text>
-              <rect x="110" y="360" width="190" height="22" rx="5" fill="#fff" stroke="#b96d55" stroke-dasharray="5 4"/>
-              <text x="205" y="376" font-size="13" fill="#b96d55" text-anchor="middle">环引物（位置示意）</text>
-              <text x="320" y="376" font-size="14" fill="#66727f">17 nt · 5′ 端 FAM · 加速茎环扩增</text>
+              <text x="60" y="376" font-size="15" font-weight="700" fill="#001729">LB</text>
+              <rect x="110" y="360" width="190" height="22" rx="5" fill="#fff" stroke="#8e6e85" stroke-dasharray="5 4"/>
+              <text x="205" y="376" font-size="13" fill="#8e6e85" text-anchor="middle">环引物（位置示意）</text>
+              <text x="320" y="376" font-size="14" fill="#4d6b8c">17 nt · 5′ 端 FAM · 加速茎环扩增</text>
             </svg>
             <figcaption><span>图 1 · 引物图谱</span>F3（245–264）、F2（265–283）、B2（386–406）、B3（409–426）的坐标取自 Primer-BLAST 结果页（图版 A-1、A-7）；F1、B1 与 LB 的位置为示意，不代表实测坐标。FIP 等于 F1c 加 F2，BIP 等于 B1c 加 B2，连字符前是与模板反义配对的 F1c／B1c 段。</figcaption>
           </figure>
@@ -1065,27 +1070,27 @@ table .row-us td strong{color:var(--deep)}
           <p>这一页讲清「两条线各抓谁」。载体是 LFD 试纸条，标记物是胶体金；判读规则只有三态。</p>
           <figure class="diagram">
             <svg viewBox="0 0 1000 310" role="img" aria-label="侧流试纸条结构与两条线捕获对象示意图">
-              <rect x="40" y="110" width="920" height="70" rx="12" fill="#fff" stroke="#d8ddd7" stroke-width="2"/>
-              <rect x="60" y="122" width="90" height="46" rx="8" fill="#f2e6de"/>
-              <text x="105" y="151" font-size="15" fill="#182027" text-anchor="middle">加样孔</text>
-              <rect x="165" y="122" width="135" height="46" rx="8" fill="#f6e2b8"/>
-              <text x="232" y="144" font-size="14" fill="#182027" text-anchor="middle">金标垫</text>
-              <text x="232" y="161" font-size="11" fill="#66727f" text-anchor="middle">胶体金–抗生物素抗体</text>
-              <rect x="480" y="118" width="16" height="54" rx="4" fill="#b96d55"/>
-              <text x="488" y="100" font-size="16" font-weight="700" fill="#b96d55" text-anchor="middle">T 线</text>
-              <text x="488" y="200" font-size="13" fill="#66727f" text-anchor="middle">抗 FAM 抗体</text>
-              <rect x="700" y="118" width="16" height="54" rx="4" fill="#1c7770"/>
-              <text x="708" y="100" font-size="16" font-weight="700" fill="#1c7770" text-anchor="middle">C 线</text>
-              <text x="708" y="200" font-size="13" fill="#66727f" text-anchor="middle">生物素</text>
-              <rect x="850" y="122" width="90" height="46" rx="8" fill="#edf1eb"/>
-              <text x="895" y="151" font-size="15" fill="#182027" text-anchor="middle">吸水垫</text>
-              <path d="M310 232 H820" stroke="#66727f" stroke-width="1.6"/>
-              <path d="M820 226 L832 232 L820 238 Z" fill="#66727f"/>
-              <text x="565" y="252" font-size="13" fill="#66727f" text-anchor="middle">层析方向</text>
-              <rect x="60" y="268" width="10" height="10" rx="2" fill="#b96d55"/>
-              <text x="80" y="278" font-size="13" fill="#182027">T 线：捕获「金标–产物」复合物的 FAM 端，金颗粒富集显色，说明检出了目标产物</text>
-              <rect x="60" y="290" width="10" height="10" rx="2" fill="#1c7770"/>
-              <text x="80" y="300" font-size="13" fill="#182027">C 线：捕获没和产物结合的多余金标，显色就证明试纸和金标都在正常工作</text>
+              <rect x="40" y="110" width="920" height="70" rx="12" fill="#fff" stroke="#cdd6e6" stroke-width="2"/>
+              <rect x="60" y="122" width="90" height="46" rx="8" fill="#d2dbed"/>
+              <text x="105" y="151" font-size="15" fill="#001729" text-anchor="middle">加样孔</text>
+              <rect x="165" y="122" width="135" height="46" rx="8" fill="#c6afbf"/>
+              <text x="232" y="144" font-size="14" fill="#001729" text-anchor="middle">金标垫</text>
+              <text x="232" y="161" font-size="11" fill="#4d6b8c" text-anchor="middle">胶体金–抗生物素抗体</text>
+              <rect x="480" y="118" width="16" height="54" rx="4" fill="#8e6e85"/>
+              <text x="488" y="100" font-size="16" font-weight="700" fill="#8e6e85" text-anchor="middle">T 线</text>
+              <text x="488" y="200" font-size="13" fill="#4d6b8c" text-anchor="middle">抗 FAM 抗体</text>
+              <rect x="700" y="118" width="16" height="54" rx="4" fill="#003858"/>
+              <text x="708" y="100" font-size="16" font-weight="700" fill="#003858" text-anchor="middle">C 线</text>
+              <text x="708" y="200" font-size="13" fill="#4d6b8c" text-anchor="middle">生物素</text>
+              <rect x="850" y="122" width="90" height="46" rx="8" fill="#e4eaf6"/>
+              <text x="895" y="151" font-size="15" fill="#001729" text-anchor="middle">吸水垫</text>
+              <path d="M310 232 H820" stroke="#4d6b8c" stroke-width="1.6"/>
+              <path d="M820 226 L832 232 L820 238 Z" fill="#4d6b8c"/>
+              <text x="565" y="252" font-size="13" fill="#4d6b8c" text-anchor="middle">层析方向</text>
+              <rect x="60" y="268" width="10" height="10" rx="2" fill="#8e6e85"/>
+              <text x="80" y="278" font-size="13" fill="#001729">T 线：捕获「金标–产物」复合物的 FAM 端，金颗粒富集显色，说明检出了目标产物</text>
+              <rect x="60" y="290" width="10" height="10" rx="2" fill="#003858"/>
+              <text x="80" y="300" font-size="13" fill="#001729">C 线：捕获没和产物结合的多余金标，显色就证明试纸和金标都在正常工作</text>
             </svg>
             <figcaption><span>图 2 · 试纸条结构</span>金标垫上的胶体金偶联抗生物素抗体，先与扩增产物的 Biotin 端结合形成「金标—产物」复合物；T 线固定抗 FAM 抗体，C 线固定生物素。结构示意，非实物照片。</figcaption>
           </figure>
@@ -1120,37 +1125,37 @@ table .row-us td strong{color:var(--deep)}
           <p>面向无稳定电源的现场（海关、基层、灾区），方案用「生石灰发热包 + 60–65 ℃ 相变材料锁温片 + 保温装置 + 温度指示卡」替代电加热恒温设备。相变材料升温至 60–65 ℃ 时熔化吸热、降温时凝固放热，可将温度被动锁定在 Bst 聚合酶的工作窗口，无需人工调温、无需插电。</p>
           <figure class="diagram">
             <svg viewBox="0 0 1000 340" role="img" aria-label="生石灰发热包加相变材料锁温的温度曲线示意图">
-              <g font-size="13" fill="#182027">
-                <rect x="60" y="58" width="16" height="12" rx="2" fill="#1c7770" opacity=".28" stroke="#1c7770"/>
+              <g font-size="13" fill="#001729">
+                <rect x="60" y="58" width="16" height="12" rx="2" fill="#003858" opacity=".28" stroke="#003858"/>
                 <text x="84" y="69">Bst 工作窗口 60–65 ℃</text>
-                <line x1="60" y1="92" x2="76" y2="92" stroke="#b96d55" stroke-width="1.6" stroke-dasharray="5 3"/>
+                <line x1="60" y1="92" x2="76" y2="92" stroke="#8e6e85" stroke-width="1.6" stroke-dasharray="5 3"/>
                 <text x="84" y="97">68 ℃：酶失活</text>
-                <line x1="60" y1="122" x2="76" y2="122" stroke="#66727f" stroke-width="1.6" stroke-dasharray="5 3"/>
+                <line x1="60" y1="122" x2="76" y2="122" stroke="#4d6b8c" stroke-width="1.6" stroke-dasharray="5 3"/>
                 <text x="84" y="127">60 ℃：扩增不足</text>
-                <line x1="60" y1="152" x2="76" y2="152" stroke="#123d43" stroke-width="3"/>
+                <line x1="60" y1="152" x2="76" y2="152" stroke="#001729" stroke-width="3"/>
                 <text x="84" y="157">生石灰放热 + 相变锁温（示意）</text>
-                <line x1="60" y1="182" x2="76" y2="182" stroke="#8a97a3" stroke-width="2" stroke-dasharray="4 4"/>
+                <line x1="60" y1="182" x2="76" y2="182" stroke="#94a3bf" stroke-width="2" stroke-dasharray="4 4"/>
                 <text x="84" y="187">仅发热包：易冲过 68 ℃（示意）</text>
               </g>
-              <line x1="340" y1="280" x2="940" y2="280" stroke="#182027" stroke-width="2"/>
-              <line x1="340" y1="280" x2="340" y2="40" stroke="#182027" stroke-width="2"/>
-              <rect x="340" y="100" width="600" height="20" fill="#1c7770" opacity=".18"/>
-              <line x1="340" y1="88" x2="940" y2="88" stroke="#b96d55" stroke-width="1.4" stroke-dasharray="6 4"/>
-              <line x1="340" y1="120" x2="940" y2="120" stroke="#66727f" stroke-width="1.4" stroke-dasharray="6 4"/>
-              <text x="328" y="284" font-size="13" fill="#66727f" text-anchor="end">20</text>
-              <text x="328" y="204" font-size="13" fill="#66727f" text-anchor="end">40</text>
-              <text x="328" y="124" font-size="13" fill="#66727f" text-anchor="end">60</text>
-              <text x="328" y="92" font-size="13" fill="#66727f" text-anchor="end">68</text>
-              <text x="328" y="48" font-size="13" fill="#66727f" text-anchor="end">80</text>
-              <text x="340" y="30" font-size="13" fill="#66727f">温度（℃）</text>
-              <text x="340" y="302" font-size="13" fill="#66727f" text-anchor="middle">0</text>
-              <text x="490" y="302" font-size="13" fill="#66727f" text-anchor="middle">10</text>
-              <text x="640" y="302" font-size="13" fill="#66727f" text-anchor="middle">20</text>
-              <text x="790" y="302" font-size="13" fill="#66727f" text-anchor="middle">30</text>
-              <text x="940" y="302" font-size="13" fill="#66727f" text-anchor="middle">40 min</text>
-              <path d="M340 280 C368 250 396 130 432 110 C470 104 508 112 545 108 C620 104 700 112 775 108 C820 106 855 110 885 112 L940 150" fill="none" stroke="#123d43" stroke-width="3"/>
-              <path d="M340 280 C368 240 400 120 450 66 C505 52 640 58 790 60 L940 66" fill="none" stroke="#8a97a3" stroke-width="2" stroke-dasharray="4 5"/>
-              <text x="940" y="330" font-size="13" fill="#66727f" text-anchor="end">示意图 · 非实测数据</text>
+              <line x1="340" y1="280" x2="940" y2="280" stroke="#001729" stroke-width="2"/>
+              <line x1="340" y1="280" x2="340" y2="40" stroke="#001729" stroke-width="2"/>
+              <rect x="340" y="100" width="600" height="20" fill="#003858" opacity=".18"/>
+              <line x1="340" y1="88" x2="940" y2="88" stroke="#8e6e85" stroke-width="1.4" stroke-dasharray="6 4"/>
+              <line x1="340" y1="120" x2="940" y2="120" stroke="#4d6b8c" stroke-width="1.4" stroke-dasharray="6 4"/>
+              <text x="328" y="284" font-size="13" fill="#4d6b8c" text-anchor="end">20</text>
+              <text x="328" y="204" font-size="13" fill="#4d6b8c" text-anchor="end">40</text>
+              <text x="328" y="124" font-size="13" fill="#4d6b8c" text-anchor="end">60</text>
+              <text x="328" y="92" font-size="13" fill="#4d6b8c" text-anchor="end">68</text>
+              <text x="328" y="48" font-size="13" fill="#4d6b8c" text-anchor="end">80</text>
+              <text x="340" y="30" font-size="13" fill="#4d6b8c">温度（℃）</text>
+              <text x="340" y="302" font-size="13" fill="#4d6b8c" text-anchor="middle">0</text>
+              <text x="490" y="302" font-size="13" fill="#4d6b8c" text-anchor="middle">10</text>
+              <text x="640" y="302" font-size="13" fill="#4d6b8c" text-anchor="middle">20</text>
+              <text x="790" y="302" font-size="13" fill="#4d6b8c" text-anchor="middle">30</text>
+              <text x="940" y="302" font-size="13" fill="#4d6b8c" text-anchor="middle">40 min</text>
+              <path d="M340 280 C368 250 396 130 432 110 C470 104 508 112 545 108 C620 104 700 112 775 108 C820 106 855 110 885 112 L940 150" fill="none" stroke="#001729" stroke-width="3"/>
+              <path d="M340 280 C368 240 400 120 450 66 C505 52 640 58 790 60 L940 66" fill="none" stroke="#94a3bf" stroke-width="2" stroke-dasharray="4 5"/>
+              <text x="940" y="330" font-size="13" fill="#4d6b8c" text-anchor="end">示意图 · 非实测数据</text>
             </svg>
             <figcaption><span>图 3 · 温度曲线示意</span>相变材料把温度被动锁在 60–65 ℃；高于 68 ℃ 酶失活、低于 60 ℃ 扩增不足，因此方案设定 60–65 ℃ 维持不少于 30 分钟的工程目标，并配温度指示卡现场确认。<strong>温度—扩增曲线为本方案拟定的验证指标，本阶段未开展实测</strong>，图中曲线仅为原理示意。</figcaption>
           </figure>
