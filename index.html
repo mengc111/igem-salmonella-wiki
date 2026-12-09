@@ -108,7 +108,7 @@ p:last-child{margin-bottom:0}
 
 /* ===== 视图与页头 ===== */
 .view{display:none}
-.view.active{display:block;animation:page-in .6s cubic-bezier(.22,.75,.25,1) both}
+.view.active{display:block}
 @keyframes page-in{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
 
 .page-hero{position:relative;overflow:hidden;padding:6rem 0 4.2rem;color:var(--ink)}
@@ -139,7 +139,7 @@ p:last-child{margin-bottom:0}
 
 /* ===== 首页 banner：全幅舞台 ===== */
 .home-banner{
-  position:relative;overflow:hidden;padding:5rem 0 4.4rem;min-height:calc(100vh - var(--nav-h) - 62px);
+  position:relative;overflow:hidden;padding:5rem 0 4.4rem;min-height:calc(100vh - var(--nav-h));
   display:flex;align-items:center;
 }
 .home-banner::before{
@@ -594,7 +594,6 @@ table .row-us td{background:#eaf1fb}
   display:flex;flex-direction:column;gap:1rem;
   transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease;
 }
-.quote-card:hover{transform:translateY(-5px);box-shadow:0 24px 46px #00172912}
 .quote-card i{font-style:normal;color:var(--steel);font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
 .quote-card blockquote{margin:0;padding-left:1rem;border-left:3px solid var(--cream);color:var(--ink);font-size:1.06rem;font-weight:700;line-height:1.75}
 .quote-card p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.8}
@@ -809,9 +808,7 @@ table .row-us td{background:#eaf1fb}
 .page-next i{grid-column:3;grid-row:1/3;font-style:normal;font-size:1.35rem;color:var(--ink)}
 .page-next:hover i{color:var(--teal);transform:translateX(4px);transition:transform .25s ease}
 
-/* ===== 滚动显隐 ===== */
-.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-.js .reveal.in{opacity:1;transform:none}
+/* ===== 滚动显隐：v4 已移除，页面切换由幕布承担 ===== */
 @media (prefers-reduced-motion:reduce){
   .js .reveal{opacity:1;transform:none;transition:none}
   .device-art *,.scroll-cue i{animation:none!important}
@@ -835,139 +832,96 @@ table .row-us td{background:#eaf1fb}
 }
 
 /* =====================================================================
-   v3 · 动效层 + 版式节奏
-   参考的语言：逐行标题揭示 / 滚动分层入场 / 视差与呼吸 / 卡片跟随
-   原则：只动 transform 与 opacity；prefers-reduced-motion 全关
+   v4 · 照抄 Stanford Kele Patch 的动效层
+   参考：https://2026.igem.wiki/stanford-university
+   keyframes：keleBob / rideStrain / pullStrain / dotPulse / keleGearR·L / keleMarq
+   转场：幕布 arm → pull 900ms → snap 620ms（cubic-bezier 原样）
+   适配：配色换成本站深蓝、装置换成本站试纸、文案换成本站页名
    ===================================================================== */
-:root{--ease:cubic-bezier(.16,1,.3,1);--ease-soft:cubic-bezier(.22,.75,.25,1)}
+:root{--ease:cubic-bezier(.16,1,.3,1);--ease-soft:cubic-bezier(.22,.75,.25,1);--curtain-fill:#003858}
 
-/* ---------- 视图切换：淡入 + 上浮 + 去模糊 ---------- */
-.view.active{animation:v3-page .72s var(--ease) both}
-@keyframes v3-page{from{opacity:0;transform:translateY(22px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+/* ---------- 参考站 keyframes（参数原样） ---------- */
+@keyframes keleBob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-14px) rotate(1.5deg)}}
+@keyframes rideStrain{0%,100%{transform:rotate(7deg) translateY(0)}50%{transform:rotate(11.5deg) translateY(6px)}}
+@keyframes pullStrain{0%,100%{transform:rotate(22deg) translateY(0)}50%{transform:rotate(28deg) translateY(-7px)}}
+@keyframes dotPulse{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
+@keyframes keleGearR{from{transform:translateX(-120px) rotate(-55deg);opacity:0}to{transform:translateX(0) rotate(0);opacity:1}}
+@keyframes keleGearL{from{transform:translateX(120px) rotate(55deg);opacity:0}to{transform:translateX(0) rotate(0);opacity:1}}
+@keyframes keleMarq{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 
-/* ---------- 大标题逐行揭示 ---------- */
-.home-banner h1 span.nb,.page-hero h1 span.nb{display:inline-block}
-.view.active .home-banner h1 span.nb,
-.view.active .page-hero h1 span.nb{animation:v3-line 1.05s var(--ease) both}
-.view.active .home-banner h1 span.nb:nth-of-type(2),
-.view.active .page-hero h1 span.nb:nth-of-type(2){animation-delay:.14s}
-.view.active .home-banner h1 span.nb:nth-of-type(3),
-.view.active .page-hero h1 span.nb:nth-of-type(3){animation-delay:.26s}
-@keyframes v3-line{from{opacity:0;transform:translateY(.52em);filter:blur(9px)}to{opacity:1;transform:none;filter:none}}
-.view.active .home-banner .eyebrow,.view.active .page-hero .eyebrow{animation:v3-line .9s .05s var(--ease) both}
-.view.active .home-banner .lead,.view.active .page-hero .lead{animation:v3-line 1.05s .32s var(--ease) both}
-.view.active .home-banner .button-row{animation:v3-line 1s .46s var(--ease) both}
-
-/* ---------- 首页装置：呼吸 + 鼠标跟随 + 滚动视差 ---------- */
-.hero-visual{
-  transform:translate3d(calc(var(--mx,0) * 1px),calc(var(--my,0) * 1px - var(--sy,0) * .028px),0);
-  transition:transform .22s var(--ease-soft);
+/* ---------- 幕布转场（全屏色块 + 撕边 + 三点 + 试纸装置） ---------- */
+.curtain{position:fixed;inset:0;z-index:300;overflow:hidden;visibility:hidden;pointer-events:none}
+.curtain.on{visibility:visible;pointer-events:auto}
+.curtain-blind{
+  position:absolute;left:0;right:0;top:0;height:100%;
+  background:var(--curtain-fill,#003858);color:#d2dbed;
+  transform:translate3d(0,-103%,0);will-change:transform;
 }
-.hero-visual svg{animation:v3-bob 7.4s ease-in-out infinite}
-@keyframes v3-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(-1.1deg)}}
-.page-hero .hero-blob{transform:translateY(calc(-50% + var(--sy,0) * .035px));transition:transform .18s linear}
-.page-hero .hero-wave{transform:translateY(calc(var(--sy,0) * .012px))}
-
-/* ---------- 滚动入场：分层上浮 + 去模糊 ---------- */
-.js .reveal{
-  opacity:0;transform:translateY(34px) scale(.986);filter:blur(7px);
-  transition:opacity .85s var(--ease),transform .85s var(--ease),filter .75s var(--ease);
-  transition-delay:var(--d,0ms);
+.curtain-waves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.curtain-label{
+  position:absolute;left:8%;bottom:21vh;display:flex;flex-direction:column;align-items:flex-start;
+  gap:10px;max-width:52%;color:currentColor;
 }
-.js .reveal.in{opacity:1;transform:none;filter:none}
+.curtain-kicker{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.24em;opacity:.6}
+.curtain-title{font-weight:900;font-size:clamp(30px,4vw,54px);letter-spacing:-.03em;line-height:1}
+.curtain-dots{display:flex;gap:8px;margin-top:6px}
+.curtain-dots i{display:block;width:9px;height:9px;border-radius:50%;background:currentColor;animation:dotPulse 1.1s ease-in-out infinite}
+.curtain-dots i:nth-child(2){animation-delay:.18s}
+.curtain-dots i:nth-child(3){animation-delay:.36s}
+.curtain-edge{position:absolute;left:0;width:100%;height:120px;overflow:visible;filter:drop-shadow(0 14px 22px rgba(0,10,25,.35))}
+.curtain-art{position:absolute;right:0;top:0;width:300px;z-index:2;will-change:transform}
+.curtain-art svg{display:block;width:100%;height:auto;transform-origin:50% 50%;filter:drop-shadow(0 16px 22px rgba(0,10,25,.3))}
 
-/* ---------- 章节标题线生长 ---------- */
-.content-section{position:relative}
-.js .content-section h2::before{transform:scaleX(0);transform-origin:left center;transition:transform 1.05s var(--ease) .1s}
-.js .content-section h2.in::before{transform:scaleX(1)}
-
-/* ---------- 卡片：跟随指针的微倾斜 ---------- */
-.info-card,.role-card,.quote-card,.kit-item,.score-card,.figure-media{
-  transition:transform .55s var(--ease),box-shadow .55s var(--ease);
+/* ---------- HP 引语：垂直跑马（48s / 62s 原样，hover 暂停） ---------- */
+.quote-marq{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:14px;
+  margin:2rem auto 0;max-width:1080px;height:520px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 88%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 88%,transparent 100%);
 }
-[data-tilt]{transform-style:preserve-3d}
-[data-tilt]:hover{
-  transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px);
-  box-shadow:0 32px 66px #00172916;
-}
+.quote-col{height:100%;overflow:hidden}
+.quote-track{display:flex;flex-direction:column;gap:14px;animation-name:keleMarq;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+.quote-track .quote-card{flex:0 0 auto;padding:1.45rem 1.6rem;gap:.72rem}
+.quote-track .quote-card blockquote{font-size:1rem;line-height:1.68}
+.quote-track .quote-card p{font-size:.87rem;line-height:1.72}
+.quote-track .quote-card i{font-size:.58rem}
+.quote-marq:hover .quote-track{animation-play-state:paused}
 
-/* ---------- 表格：整行聚光 ---------- */
-tbody td{transition:background .22s ease,box-shadow .22s ease}
-tbody tr:hover td{background:#f6faff}
-tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--steel)}
+/* ---------- 首页索引：齿轮从两侧滑入（.62s，左右交替） ---------- */
+.node-shape{overflow:hidden}
+.node-gear{position:absolute;right:-14%;top:-8%;width:62%;height:auto;color:#ffffff14;pointer-events:none;z-index:0}
+.node:hover .node-gear{animation:keleGearR .62s cubic-bezier(.22,.8,.3,1) both}
+.index-map-grid .node:nth-child(2n):hover .node-gear{animation-name:keleGearL}
 
-/* ---------- 图片：缓慢推近 ---------- */
-.figure-media{overflow:hidden}
-.figure-media img{transition:transform 1.5s var(--ease)}
-.figure-media:hover img{transform:scale(1.035)}
-
-/* ---------- 跑马灯（关键词胶卷） ---------- */
-.marquee-band{position:relative;overflow:hidden;padding:.95rem 0;background:rgba(255,255,255,.52);border-top:1px solid rgba(0,23,41,.08);border-bottom:1px solid rgba(0,23,41,.08)}
-.marquee-track{display:flex;align-items:center;width:max-content;animation:v3-marq 48s linear infinite;will-change:transform;backface-visibility:hidden}
-.marquee-band:hover .marquee-track{animation-play-state:paused}
-@keyframes v3-marq{to{transform:translateX(-50%)}}
-.marq-group{display:flex;align-items:center}
-.marq-group span{
-  display:inline-flex;align-items:center;gap:.6rem;padding:0 1.7rem;white-space:nowrap;
-  font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);
-}
-.marq-group span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--steel);opacity:.55}
-
-/* ---------- 导航：滚动后收紧 ---------- */
-.site-nav{transition:box-shadow .35s ease,background-color .35s ease}
-.site-nav.scrolled{box-shadow:0 16px 36px #00172914;background:rgba(255,255,255,.95)}
-
-/* ---------- 目录：当前点呼吸 ---------- */
-.toc a{transition:background .2s ease,color .2s ease,transform .25s var(--ease)}
-.toc a.on{transform:translateX(2px)}
-.toc a.on::before{box-shadow:0 0 0 5px rgba(0,23,41,.06);animation:v3-dot .45s var(--ease)}
-@keyframes v3-dot{from{transform:translateY(-50%) scale(.45)}to{transform:translateY(-50%) scale(1)}}
-
-/* ---------- 页脚巨字 ---------- */
+/* ---------- 保留的静态版式（非动画） ---------- */
+.read-guide{grid-template-columns:repeat(3,minmax(0,1fr));gap:.05rem 1.2rem;padding:1.35rem 1.5rem}
+.read-guide a{padding:.36rem .45rem;font-size:.85rem;gap:.55rem}
+.scroll-cue{bottom:2.9rem}
+#view-hp .page-hero{min-height:360px;display:flex;align-items:center}
+#view-hp .hero-blob{width:min(330px,30%)}
 .footer-word{
   position:absolute;left:50%;bottom:-.46em;transform:translateX(-50%);z-index:0;
   font-family:var(--display);font-size:clamp(3rem,9vw,8rem);font-weight:900;
   letter-spacing:-.05em;line-height:.82;color:#ffffff12;white-space:nowrap;pointer-events:none;
 }
-
-/* ---------- 阅读指引：收紧为三列 ---------- */
-.read-guide{grid-template-columns:repeat(3,minmax(0,1fr));gap:.05rem 1.2rem;padding:1.35rem 1.5rem}
-.read-guide a{padding:.36rem .45rem;font-size:.85rem;gap:.55rem}
-.scroll-cue{bottom:2.9rem}
-
-/* ---------- HP 页头：无导语，用高度与插画撑住封面感 ---------- */
-#view-hp .page-hero{min-height:360px;display:flex;align-items:center}
-#view-hp .hero-blob{width:min(330px,30%)}
-
-/* ---------- 移动端：角色卡横滑 ---------- */
 @media (max-width:991px){
-  .role-grid{
-    display:flex;grid-template-columns:none;gap:.9rem;overflow-x:auto;
-    scroll-snap-type:x mandatory;margin-right:-1.25rem;padding-right:1.25rem;padding-bottom:.5rem;
-    scrollbar-width:thin;
-  }
+  .role-grid{display:flex;grid-template-columns:none;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-1.25rem;padding-right:1.25rem;padding-bottom:.5rem;scrollbar-width:thin}
   .role-card{flex:0 0 82%;scroll-snap-align:start}
 }
 
 @media (max-width:600px){
-  .marq-group span{font-size:.62rem;padding:0 1.1rem;letter-spacing:.14em}
   .footer-word{font-size:clamp(3rem,16vw,5.2rem)}
   .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.4rem}
   #view-hp .page-hero{min-height:0;display:block}
+  .quote-marq{grid-template-columns:1fr;height:440px}
+  .curtain-label{left:7%;max-width:66%}
+  .curtain-title{font-size:clamp(26px,7vw,40px)}
+  .curtain-art{width:46vw;right:-3%}
 }
 
-/* ---------- 降级 ---------- */
 @media (prefers-reduced-motion:reduce){
-  .view.active,.view.active .home-banner h1 span.nb,.view.active .page-hero h1 span.nb,
-  .view.active .home-banner .lead,.view.active .page-hero .lead,
-  .view.active .home-banner .eyebrow,.view.active .page-hero .eyebrow,
-  .view.active .home-banner .button-row,.hero-visual svg,.marq-group,.toc a.on::before{animation:none!important}
-  .js .reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
-  .hero-visual{transform:none!important}
-  [data-tilt]:hover{transform:translateY(-4px)!important}
-}
-@media (hover:none){
-  [data-tilt]:hover{transform:translateY(-3px)}
+  .node-gear,.curtain-dots i,.quote-track{animation:none!important}
+  .curtain{display:none}
 }
 
 </style>
@@ -1065,17 +1019,6 @@ tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--steel)}
       </div>
     </div>
     <a class="scroll-cue" href="#hm-1" data-jump="hm-1" aria-label="向下阅读"><span>SCROLL</span><i>&#8595;</i></a>
-  </div>
-
-  <div class="marquee-band" aria-hidden="true">
-    <div class="marquee-track">
-      <div class="marq-group">
-        <span>hilA 靶标</span><span>LAMP 恒温扩增</span><span>43 分钟全流程</span><span>60–65 ℃ 锁温</span><span>0 仪器</span><span>182 bp 扩增子</span><span>LFD 双线判读</span><span>7–13 元 / 份</span><span>免提取</span><span>不开盖</span><span>筛查 ≠ 确诊</span>
-      </div>
-      <div class="marq-group">
-        <span>hilA 靶标</span><span>LAMP 恒温扩增</span><span>43 分钟全流程</span><span>60–65 ℃ 锁温</span><span>0 仪器</span><span>182 bp 扩增子</span><span>LFD 双线判读</span><span>7–13 元 / 份</span><span>免提取</span><span>不开盖</span><span>筛查 ≠ 确诊</span>
-      </div>
-    </div>
   </div>
 
   <div class="hero-metrics">
@@ -3282,6 +3225,44 @@ tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--steel)}
 
 <button class="backtop" id="backtop" type="button" aria-label="回到顶部"><span>↑</span></button>
 
+<!-- ===== 幕布转场（照抄 Stanford Kele Patch：arm → pull → snap） ===== -->
+<div class="curtain" id="curtain" aria-hidden="true">
+  <div class="curtain-blind" id="curtainBlind">
+    <svg class="curtain-waves" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="7" stroke-linecap="round" opacity=".3">
+        <path d="M-80 180 C 260 110, 520 248, 800 168 S 1240 86, 1520 204"/>
+        <path d="M-80 470 C 280 570, 540 380, 820 476 S 1250 570, 1520 450"/>
+        <path d="M-80 760 C 260 670, 520 826, 810 734 S 1250 636, 1520 766"/>
+      </g>
+    </svg>
+    <div class="curtain-label">
+      <div class="curtain-kicker">SYPHU iGEM 2026</div>
+      <div class="curtain-title" id="curtainTitle">沙门氏菌现场快检</div>
+      <div class="curtain-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <svg class="curtain-edge" id="curtainEdge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path id="curtainEdgeFill" d="M0 54 C 200 40, 380 68, 560 62 C 740 56, 900 40, 1080 48 C 1240 56, 1340 66, 1440 58 L 1440 0 L 0 0 Z" fill="#003858"/>
+      <path d="M0 54 C 200 40, 380 68, 560 62 C 740 56, 900 40, 1080 48 C 1240 56, 1340 66, 1440 58" stroke="#6a90b4" stroke-width="27" fill="none" stroke-linecap="round"/>
+      <path d="M0 54 C 200 40, 380 68, 560 62 C 740 56, 900 40, 1080 48 C 1240 56, 1340 66, 1440 58" stroke="#94a3bf" stroke-width="19" fill="none" stroke-linecap="round"/>
+      <path d="M0 54 C 200 40, 380 68, 560 62 C 740 56, 900 40, 1080 48 C 1240 56, 1340 66, 1440 58" stroke="#d2dbed" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="46 22"/>
+    </svg>
+  </div>
+  <div class="curtain-art" id="curtainArt" aria-hidden="true">
+    <svg viewBox="0 0 320 700" fill="none">
+      <rect x="56" y="52" width="208" height="596" rx="26" fill="#f4f7fc" stroke="#d2dbed" stroke-width="3"/>
+      <rect x="56" y="52" width="208" height="118" rx="26" fill="#e9eff8"/>
+      <text x="160" y="124" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="30" font-weight="700" fill="#6a90b4" letter-spacing="2">hilA</text>
+      <rect x="92" y="250" width="136" height="16" rx="8" fill="#6a90b4"/>
+      <rect x="92" y="308" width="136" height="16" rx="8" fill="#94a3bf"/>
+      <rect x="92" y="366" width="136" height="16" rx="8" fill="#d2dbed"/>
+      <text x="74" y="266" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="24" font-weight="700" fill="#6a90b4">C</text>
+      <text x="74" y="324" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="24" font-weight="700" fill="#94a3bf">T</text>
+      <path d="M88 466 L160 496 L232 466" stroke="#94a3bf" stroke-width="2" stroke-dasharray="6 8"/>
+      <rect x="56" y="560" width="208" height="88" rx="20" fill="#d2dbed"/>
+    </svg>
+  </div>
+</div>
+
 <script>
 (function(){
   var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
@@ -3301,107 +3282,7 @@ tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--steel)}
   };
   var activeView = null;
   var tocLinks = [];
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
-
-  /* ---------- 滚动入场 ---------- */
-  var revealIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if (en.isIntersecting) { en.target.classList.add('in'); revealIO.unobserve(en.target); }
-    });
-  }, {rootMargin: '0px 0px -10% 0px', threshold: 0.05}) : null;
-
-  var BLOCK = 'h2,h3,p,ul,ol,table,blockquote,.table-wrap,.figure-media,.note,.feature-panel,.two-col,.read-guide,.meta-line,.primer-map,.diagram,.refs,.qa,.badge-list,.costbar,.fig-details,.timeline,.source';
-  var GRID = '.card-grid,.flow,.stats,.kit-grid,.role-grid,.quote-grid,.score-grid,.kv,.mini-stats,.strip-demo,.explore,.index-map-grid,.figgrid,.route,.step-list';
-
-  function collectBlocks(sec, out){
-    Array.prototype.forEach.call(sec.children, function(el){
-      if (el.matches('.wrap,.page-grid,.content,.home-intro,.hero-grid,.index-map')) { collectBlocks(el, out); return; }
-      if (el.matches('script,style,.toc,.page-next,.read-guide')) { return; }
-      if (el.matches(GRID)) {
-        Array.prototype.forEach.call(el.children, function(c){
-          if (!c.matches('script,style')) { out.push(c); }
-        });
-        return;
-      }
-      if (el.matches(BLOCK)) { out.push(el); return; }
-    });
-  }
-
-  function setupReveal(view){
-    if (reduce) { return; }
-    var groups = Array.prototype.slice.call(view.querySelectorAll('.content-section, .home-section'));
-    groups.forEach(function(sec){
-      var blocks = [];
-      collectBlocks(sec, blocks);
-      if (!blocks.length) { blocks = [sec]; }
-      blocks.forEach(function(el, i){
-        if (el.classList.contains('in')) { return; }
-        el.classList.add('reveal');
-        el.style.setProperty('--d', (Math.min(i, 6) * 50) + 'ms');
-        if (revealIO) { revealIO.observe(el); } else { el.classList.add('in'); }
-      });
-    });
-    Array.prototype.forEach.call(view.querySelectorAll('.read-guide, .page-next, .hero-metrics'), function(el){
-      if (el.classList.contains('in')) { return; }
-      el.classList.add('reveal');
-      if (revealIO) { revealIO.observe(el); } else { el.classList.add('in'); }
-    });
-  }
-
-  /* ---------- 卡片跟随倾斜 ---------- */
-  function setupTilt(view){
-    if (reduce || !canHover) { return; }
-    Array.prototype.forEach.call(view.querySelectorAll('.info-card, .role-card, .quote-card, .kit-item, .score-card, .figure-media'), function(el){
-      if (el.__tilt) { return; }
-      el.__tilt = 1;
-      el.setAttribute('data-tilt', '');
-      el.addEventListener('pointermove', function(e){
-        var r = el.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - .5;
-        var y = (e.clientY - r.top) / r.height - .5;
-        el.style.setProperty('--ry', (x * 6).toFixed(2) + 'deg');
-        el.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg');
-      });
-      el.addEventListener('pointerleave', function(){
-        el.style.setProperty('--rx', '0deg');
-        el.style.setProperty('--ry', '0deg');
-      });
-    });
-  }
-
-  /* ---------- 首页指针视差 ---------- */
-  function setupHeroPointer(){
-    if (reduce || !canHover) { return; }
-    var banner = document.querySelector('.home-banner');
-    if (!banner || banner.__ptr) { return; }
-    banner.__ptr = 1;
-    var raf = false, mx = 0, my = 0;
-    banner.addEventListener('pointermove', function(e){
-      var r = banner.getBoundingClientRect();
-      mx = ((e.clientX - r.left) / r.width - .5) * 18;
-      my = ((e.clientY - r.top) / r.height - .5) * 14;
-      if (!raf) {
-        raf = true;
-        requestAnimationFrame(function(){
-          document.documentElement.style.setProperty('--mx', mx.toFixed(1));
-          document.documentElement.style.setProperty('--my', my.toFixed(1));
-          raf = false;
-        });
-      }
-    });
-  }
-
-  /* ---------- 页脚巨字 ---------- */
-  function addFooterWord(){
-    var f = document.querySelector('.footer');
-    if (!f || f.querySelector('.footer-word')) { return; }
-    var s = document.createElement('span');
-    s.className = 'footer-word';
-    s.textContent = 'THANK YOU';
-    s.setAttribute('aria-hidden', 'true');
-    f.appendChild(s);
-  }
+  function reduceNow(){ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
 
   function currentRoute(){
     var h = window.location.hash.replace(/^#/, '');
@@ -3456,8 +3337,6 @@ tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--steel)}
     buildToc(target);
     closeNav();
     window.scrollTo(0, 0);
-    setupReveal(target);
-    setupTilt(target);
     updateProgress();
   }
 
@@ -3485,26 +3364,186 @@ tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--steel)}
     backtop.classList.toggle('show', window.scrollY > 600);
   }
 
+  /* 跳转后条目闪一下（照抄参考站 jumpTo 的 1500ms 背景闪烁） */
   function jumpTo(id){
     var el = activeView ? activeView.querySelector('#' + id) : null;
     if (!el) { return; }
     var y = el.getBoundingClientRect().top + window.scrollY - 110;
     window.scrollTo({top: y, behavior: 'smooth'});
+    if (el.animate && !reduceNow()){
+      el.animate(
+        [{background: 'rgba(106,144,180,.22)'}, {background: 'rgba(106,144,180,0)'}],
+        {duration: 1500, easing: 'ease-out'}
+      );
+    }
   }
+
+  /* ============ 幕布转场：完整照抄参考站的 rig() 数学 ============ */
+  var curtain = document.getElementById('curtain');
+  var blind = document.getElementById('curtainBlind');
+  var art = document.getElementById('curtainArt');
+  var artSvg = art ? art.querySelector('svg') : null;
+  var cTitle = document.getElementById('curtainTitle');
+  var edgeSvg = document.getElementById('curtainEdge');
+  var edgeFill = document.getElementById('curtainEdgeFill');
+  var cLabel = curtain ? curtain.querySelector('.curtain-label') : null;
+  var copying = false;
+  var pendingJump = null;
+  var PULL_D = 900, PULL_S = 620;
+  var PAGE_TITLE = {
+    '/': '沙门氏菌现场快检',
+    '/drylab': '干实验',
+    '/wetlab': '湿实验',
+    '/product': '产品与说明书',
+    '/hp': 'Human Practices',
+    '/team': '团队与致谢'
+  };
+
+  function blindAt(by, ms, ease){
+    blind.style.transition = ms ? ('transform ' + ms + 'ms ' + ease) : 'none';
+    blind.style.transform = 'translate3d(0,' + by + '%,0)';
+  }
+
+  function artY(down, by, out){
+    if (out) { return down ? 'translate(0,116vh)' : 'translate(0,-46vh)'; }
+    var edge = down ? by + 100 : by;
+    return 'translate(0,calc(' + edge + 'vh ' + (down ? '- 100%' : '- 0%') + '))';
+  }
+
+  function artAt(down, by, ms, ease, out){
+    if (ms) { art.style.transition = 'transform ' + ms + 'ms ' + ease + ', opacity ' + Math.round(ms * .7) + 'ms linear'; }
+    else { art.style.transition = 'none'; }
+    art.style.transform = artY(down, by, out);
+    art.style.opacity = out ? '0' : '1';
+  }
+
+  function curtainGo(route, jump){
+    if (!curtain || !blind || !art || reduceNow()){
+      try { history.pushState(null, '', '#' + route); } catch (err) { window.location.hash = route; }
+      render();
+      if (jump) { setTimeout(function(){ jumpTo(jump); }, 60); }
+      return;
+    }
+    if (copying) { return; }
+    copying = true;
+    pendingJump = jump || null;
+    var down = route !== '/';
+    var fill = down ? '#003858' : '#001729';
+    blind.style.background = fill;
+    if (edgeFill) { edgeFill.setAttribute('fill', fill); }
+    cTitle.textContent = PAGE_TITLE[route] || PAGE_TITLE['/'];
+
+    /* arm：幕布与装置都放在屏幕外，无过渡 */
+    blindAt(down ? -103 : 103, 0);
+    artAt(down, down ? -103 : 103, 0, 'linear', false);
+    if (edgeSvg){
+      edgeSvg.style.bottom = down ? '-80px' : 'auto';
+      edgeSvg.style.top = down ? 'auto' : '-80px';
+      edgeSvg.style.transform = down ? 'none' : 'scaleY(-1)';
+    }
+    if (cLabel){
+      cLabel.style.top = down ? 'auto' : '21vh';
+      cLabel.style.bottom = down ? '21vh' : 'auto';
+    }
+    if (artSvg){
+      artSvg.style.animation = down ? 'rideStrain .62s ease-in-out infinite' : 'pullStrain .62s ease-in-out infinite';
+    }
+    curtain.classList.add('on');
+    void blind.getBoundingClientRect();
+
+    /* pull：900ms 拉满 */
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        blindAt(0, PULL_D, 'cubic-bezier(.5,.04,.34,1)');
+        artAt(down, 0, PULL_D, 'cubic-bezier(.5,.04,.34,1)', false);
+      });
+    });
+
+    /* 幕布盖满时换内容（原站 D+30ms） */
+    setTimeout(function(){
+      try { history.pushState(null, '', '#' + route); } catch (err) { window.location.hash = route; }
+      render();
+    }, PULL_D + 30);
+
+    /* snap：620ms 反向退出（原站 D+230ms） */
+    setTimeout(function(){
+      blindAt(down ? -103 : 103, PULL_S, 'cubic-bezier(.46,0,.86,.92)');
+      artAt(down, down ? -103 : 103, PULL_S, 'cubic-bezier(.46,0,.86,.92)', true);
+    }, PULL_D + 230);
+
+    setTimeout(function(){
+      curtain.classList.remove('on');
+      copying = false;
+      if (pendingJump){ var j = pendingJump; pendingJump = null; jumpTo(j); }
+    }, PULL_D + 230 + PULL_S + 140);
+  }
+
+  /* ============ 首页索引的齿轮（照抄 keleGearR/L 路径） ============ */
+  function setupGears(){
+    var NS = 'http://www.w3.org/2000/svg';
+    Array.prototype.forEach.call(document.querySelectorAll('.index-map-grid .node'), function(node){
+      var shape = node.querySelector('.node-shape');
+      if (!shape || shape.querySelector('.node-gear')) { return; }
+      var svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'node-gear');
+      svg.setAttribute('viewBox', '0 0 100 100');
+      svg.setAttribute('aria-hidden', 'true');
+      var p = document.createElementNS(NS, 'path');
+      p.setAttribute('fill-rule', 'evenodd');
+      p.setAttribute('clip-rule', 'evenodd');
+      p.setAttribute('d', 'M50 14a36 36 0 0 1 11.5 1.9l2.6 9.7a26.5 26.5 0 0 1 6.6 3.8l9.6-2.9a36 36 0 0 1 7.1 12.3l-7 7a26.5 26.5 0 0 1 0 7.6l7 7a36 36 0 0 1-7.1 12.3l-9.6-2.9a26.5 26.5 0 0 1-6.6 3.8l-2.6 9.7a36 36 0 0 1-23 0l-2.6-9.7a26.5 26.5 0 0 1-6.6-3.8l-9.6 2.9a36 36 0 0 1-7.1-12.3l7-7a26.5 26.5 0 0 1 0-7.6l-7-7a36 36 0 0 1 7.1-12.3l9.6 2.9a26.5 26.5 0 0 1 6.6-3.8l2.6-9.7A36 36 0 0 1 50 14Z M50 32a18 18 0 1 0 0 36a18 18 0 1 0 0-36Z');
+      p.setAttribute('fill', 'currentColor');
+      svg.appendChild(p);
+      shape.insertBefore(svg, shape.firstChild);
+    });
+  }
+
+  /* ============ HP 六条引语：两列垂直跑马（照抄 48s/62s + mask + hover 暂停） ============ */
+  function setupQuoteMarq(){
+    var grid = document.querySelector('#view-hp .quote-grid');
+    if (!grid || reduceNow()) { return; }
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.quote-card'));
+    if (cards.length < 4) { return; }
+    var wrap = document.createElement('div');
+    wrap.className = 'quote-marq';
+    var cols = [];
+    if (window.matchMedia && window.matchMedia('(max-width:600px)').matches){
+      cols = [cards];
+    } else {
+      cols = [[], []];
+      cards.forEach(function(c, i){ cols[i % 2].push(c); });
+    }
+    cols.forEach(function(list, ci){
+      var col = document.createElement('div');
+      col.className = 'quote-col';
+      var track = document.createElement('div');
+      track.className = 'quote-track';
+      track.style.animationDuration = (ci ? 62 : 48) + 's';
+      list.forEach(function(c){ track.appendChild(c.cloneNode(true)); });
+      list.forEach(function(c){ track.appendChild(c.cloneNode(true)); });
+      col.appendChild(track);
+      wrap.appendChild(col);
+    });
+    grid.parentNode.replaceChild(wrap, grid);
+  }
+
+  /* ============ 路由点击：拦下来先跑幕布 ============ */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#/"]') : null;
+    if (!a) { return; }
+    var route = a.getAttribute('href').replace(/^#/, '') || '/';
+    if (copying){ e.preventDefault(); e.stopPropagation(); return; }
+    if (route === currentRoute()){ return; }
+    e.preventDefault();
+    e.stopPropagation();
+    curtainGo(route, a.getAttribute('data-jump'));
+  }, true);
 
   document.addEventListener('click', function(e){
     var jumper = e.target.closest ? e.target.closest('[data-jump]') : null;
     if (jumper){
       e.preventDefault();
-      var href = jumper.getAttribute('href') || '';
-      var route = href.replace(/^#/, '');
-      var id = jumper.getAttribute('data-jump');
-      if (route && route !== currentRoute()){
-        window.location.hash = route;
-        setTimeout(function(){ jumpTo(id); }, 80);
-      } else {
-        jumpTo(id);
-      }
+      jumpTo(jumper.getAttribute('data-jump'));
       return;
     }
     var scroller = e.target.closest ? e.target.closest('[data-scroll]') : null;
@@ -3530,13 +3569,22 @@ tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--steel)}
     if (!e.target.closest('.site-nav')) { closeNav(); }
   });
 
+  function addFooterWord(){
+    var f = document.querySelector('.footer');
+    if (!f || f.querySelector('.footer-word')) { return; }
+    var s = document.createElement('span');
+    s.className = 'footer-word';
+    s.textContent = 'THANK YOU';
+    s.setAttribute('aria-hidden', 'true');
+    f.appendChild(s);
+  }
+
   var scrollTick = false;
   function onScroll(){
     if (scrollTick) { return; }
     scrollTick = true;
     requestAnimationFrame(function(){
       var y = window.scrollY || window.pageYOffset || 0;
-      document.documentElement.style.setProperty('--sy', y);
       if (siteNav) { siteNav.classList.toggle('scrolled', y > 24); }
       scrollTick = false;
     });
@@ -3548,7 +3596,8 @@ tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--steel)}
   window.addEventListener('resize', updateProgress);
   window.addEventListener('hashchange', render);
   addFooterWord();
-  setupHeroPointer();
+  setupGears();
+  setupQuoteMarq();
   render();
 })();
 </script>
