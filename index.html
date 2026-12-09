@@ -1274,7 +1274,7 @@ table .row-us td{background:#eaf1fb}
             <div class="feature-panel dark">
               <p class="eyebrow">自我评估</p>
               <h2 style="font-size:1.35rem">我们的不足，全部写在前面</h2>
-              <p>当前方案尚未补齐的不足项，连同后续验证计划一起列在 Human Practices 页末尾。</p>
+              <p>清单覆盖湿实验与干实验两份方案；其中「无内控线」在两份清单中各出现一次，实为同一项，合并后为独立的不足项，连同后续验证计划一起列在 Human Practices 页末尾。</p>
               <p style="margin-top:1.2rem"><a class="button-link light" href="#/hp" data-jump="hp-5"><span>看我们的不足</span></a></p>
             </div>
           </div>
@@ -1596,42 +1596,7 @@ table .row-us td{background:#eaf1fb}
         </div>
 
         <div class="content-section">
-          <h2 id="dl-5">5. 干实验不足</h2>
-          <p>生信干净不等于实验干净。下面按「证明力不足、覆盖不足、方法边界、数据缺口」的顺序逐项列出。</p>
-          <ol class="route">
-            <li>
-              <b>生信干净不等于实验干净</b>
-              <span>BLAST 只能证明序列可比对，证明不了扩增真的发生；C. braakii 41.1% 一致性是「未构成有效配对」的推断，不是实测阴性结果。</span>
-            </li>
-            <li>
-              <b>覆盖度是数据库口径</b>
-              <span>94/94 依赖当前 nt 库的版本和已收录血清型；hilA 在部分血清型里可能缺失，包容性 panel 必须主动避开这类菌株，否则会把漏检率算低。</span>
-            </li>
-            <li>
-              <b>复合引物无法整体比对</b>
-              <span>FIP／BIP 因为嵌合结构不能整体走 Primer-BLAST，只能拆成单条做同源筛查，这是间接证据，不能等同于「引物组已经验证」。</span>
-            </li>
-            <li>
-              <b>短引物存在同源噪声</b>
-              <span>F3／B3 全库检索会出现鱼类、昆虫这类短同源片段；人源 ARID1A（1542 bp）虽然判无风险，但说明非特异配对客观存在，只是长度不支持有效扩增。</span>
-            </li>
-            <li>
-              <b>二级结构只算不测</b>
-              <span>二聚体和发夹结构都是热力学预测值（Tm、ΔG 都是算出来的），没有做凝胶电泳或熔解曲线实测确认。</span>
-            </li>
-            <li>
-              <b>判读算法缺验收数据</b>
-              <span>移动端目前只有流程和阈值设计（0.50），数据集、光照条件、准确率、误判率、混淆矩阵、测试集划分全部待补。</span>
-            </li>
-          </ol>
-          <div class="note">
-            <p class="eyebrow">总结</p>
-            <p>干实验能给的是<strong>设计合理性</strong>，给不了<strong>性能达标</strong>。</p>
-          </div>
-        </div>
-
-        <div class="content-section">
-          <h2 id="dl-6">6. 移动端判读算法</h2>
+          <h2 id="dl-6">5. 移动端判读算法</h2>
           <p>算法只做一件事：把肉眼判断不了的「线有多深」变成一个可复核的比值，并且不改变判读档位。</p>
           <div class="flow">
             <div class="flow-step">
@@ -1661,12 +1626,12 @@ table .row-us td{background:#eaf1fb}
           </div>
           <div class="note warn">
             <p class="eyebrow">边界</p>
-            <p>T／C 强度比和 0.50 阈值<strong>只是复核提示，判定以肉眼线数为准</strong>；手机输出不进入用户可见判读档位。数据集、光照条件、准确率、误判率、混淆矩阵与测试集划分全部待补（见本节不足清单）。</p>
+            <p>T／C 强度比和 0.50 阈值<strong>只是复核提示，判定以肉眼线数为准</strong>；手机输出不进入用户可见判读档位。数据集、光照条件、准确率、误判率、混淆矩阵与测试集划分全部待补。</p>
           </div>
         </div>
 
         <div class="content-section">
-          <h2 id="dl-7">7. 附录 A · 生信验证图版</h2>
+          <h2 id="dl-7">6. 附录 A · 生信验证图版</h2>
           <p>本附录收录 7 张原始比对截图，全部取自 NCBI BLAST 与 Primer-BLAST 的结果页，未经裁剪与修饰。图号按「外引物组合、单条引物、内引物核心区」的验证次序编为 A-1 至 A-7。</p>
           <div class="note warn">
             <p class="eyebrow">读图三点注意</p>
@@ -1737,7 +1702,7 @@ table .row-us td{background:#eaf1fb}
               <tbody>
                 <tr>
                   <td class="nowrap"><strong>A-1</strong></td>
-                  <td>支撑「外引物产物 182 bp」，同时是不足第四条「短引物存在同源噪声」的直接证据：页面提示 Primers may not be specific，并在人源 ARID1A 上检出 1542 bp 的潜在产物，因长度远超 LAMP 有效扩增范围，判为不构成实际交叉风险。</td>
+                  <td>支撑「外引物产物 182 bp」，同时也是短引物同源噪声判断的直接证据：页面提示 Primers may not be specific，并在人源 ARID1A 上检出 1542 bp 的潜在产物，因长度远超 LAMP 有效扩增范围，判为不构成实际交叉风险。</td>
                 </tr>
                 <tr>
                   <td class="nowrap"><strong>A-2 / A-3</strong></td>
@@ -2174,29 +2139,6 @@ table .row-us td{background:#eaf1fb}
             <div><b>D4</b><span>浓度梯度标定。</span></div>
           </div>
           <p class="source">D1–D4 均为后续实施阶段的验证安排，本阶段未开展。</p>
-        </div>
-
-        <div class="content-section">
-          <h2 id="wl-4">7. 湿实验相关不足</h2>
-          <ol class="route">
-            <li>
-              <b>无内控线（IC）</b>
-              <span>方案靠每批独立对照管兜底。</span>
-            </li>
-            <li>
-              <b>未开展实际操作，灵敏度无实测数据</b>
-              <span>LoD 为文献值或设计目标。</span>
-            </li>
-            <li>
-              <b>冻干工艺未经实际验证</b>
-              <span>加速稳定性、常温货架期未测。</span>
-            </li>
-            <li>
-              <b>D2、D3、D4 等验证均为后续计划</b>
-              <span>温度窗口 D2、近缘菌 panel、开盖污染结构演示 D3、钩状效应标定 D4，本阶段未执行。</span>
-            </li>
-          </ol>
-          <p class="source">干实验不足见「干实验」页。</p>
         </div>
       </div>
       <aside class="toc" aria-label="本页目录">
@@ -2677,7 +2619,7 @@ table .row-us td{background:#eaf1fb}
         </div>
         <div class="content-section">
           <h2 id="hp-5">5. 我们的不足</h2>
-          <p>下面列出当前方案尚未补齐的不足项。</p>
+          <p>清单覆盖湿实验与干实验；其中「无内控线」在两份清单中各出现一次，实为同一项。</p>
           <div class="table-wrap">
             <table>
               <thead>
@@ -2690,6 +2632,60 @@ table .row-us td{background:#eaf1fb}
               </thead>
               <tbody>
                 <tr>
+                  <td class="nowrap"><strong>W1</strong></td>
+                  <td>无内控线（IC），方案靠每批独立对照管兜底。</td>
+                  <td class="nowrap">湿实验</td>
+                  <td class="nowrap"><span class="chip rust">设计约束</span></td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>W2</strong></td>
+                  <td>未开展实际操作，灵敏度无实测数据（LoD 为文献值 / 设计目标）。</td>
+                  <td class="nowrap">湿实验</td>
+                  <td class="nowrap"><span class="chip gray">待实测</span></td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>W3</strong></td>
+                  <td>冻干工艺未经实际验证（加速稳定性、常温货架期未测）。</td>
+                  <td class="nowrap">湿实验</td>
+                  <td class="nowrap"><span class="chip gray">待实测</span></td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>W4</strong></td>
+                  <td>温度窗口 D2、近缘菌 panel、开盖污染结构演示 D3、钩状效应标定 D4 等验证均为后续实施阶段的计划，本阶段未执行。</td>
+                  <td class="nowrap">湿实验</td>
+                  <td class="nowrap"><span class="chip gray">待实测</span></td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>D1</strong></td>
+                  <td>生信干净不等于实验干净：BLAST 只能证明序列可比对；C. braakii 41.1% 一致性是推断，不是实测阴性结果。</td>
+                  <td class="nowrap">干实验</td>
+                  <td class="nowrap"><span class="chip">证明力不足</span></td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>D2</strong></td>
+                  <td>覆盖度是数据库口径：94/94 依赖当前 nt 库版本与已收录血清型；hilA 在部分血清型里可能缺失，包容性 panel 必须主动避开。</td>
+                  <td class="nowrap">干实验</td>
+                  <td class="nowrap"><span class="chip">覆盖不足</span></td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>D3</strong></td>
+                  <td>复合引物无法整体比对：FIP／BIP 只能拆成单条做同源筛查，属间接证据。</td>
+                  <td class="nowrap">干实验</td>
+                  <td class="nowrap"><span class="chip">方法边界</span></td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>D4</strong></td>
+                  <td>短引物存在同源噪声：F3／B3 全库检索出现鱼类、昆虫等短同源片段；人源 ARID1A（1542 bp）虽判无风险，但说明非特异配对客观存在。</td>
+                  <td class="nowrap">干实验</td>
+                  <td class="nowrap"><span class="chip">方法边界</span></td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>D5</strong></td>
+                  <td>二级结构只算不测：Tm、ΔG 都是热力学预测值，未做凝胶电泳或熔解曲线实测确认。</td>
+                  <td class="nowrap">干实验</td>
+                  <td class="nowrap"><span class="chip">数据缺口</span></td>
+                </tr>
+                <tr>
                   <td class="nowrap"><strong>D6</strong></td>
                   <td>判读算法缺验收数据：只有流程与阈值设计（0.50），数据集、光照条件、准确率、误判率、混淆矩阵、测试集划分全部待补。</td>
                   <td class="nowrap">干实验</td>
@@ -2697,6 +2693,10 @@ table .row-us td{background:#eaf1fb}
                 </tr>
               </tbody>
             </table>
+          </div>
+          <div class="note warn">
+            <p class="eyebrow">无内控线：两份清单合并为同一项</p>
+            <p>「无内控线」在湿实验与干实验两份清单中各记一次，合并为同一项；下表按合并后的独立不足项列出。</p>
           </div>
         </div>
 
@@ -2860,7 +2860,6 @@ table .row-us td{background:#eaf1fb}
                   <li><i>P9</i><span>干实验做了什么</span></li>
                   <li><i>P10</i><span>引物与两套扩增子</span></li>
                   <li><i>P11</i><span>特异性证据</span></li>
-                  <li><i>P12</i><span>干实验不足</span></li>
                   <li><i>P13</i><span>预测性能</span></li>
                   <li><i>P19</i><span>成果与现有技术对比</span></li>
                 </ul>
