@@ -111,7 +111,7 @@ p:last-child{margin-bottom:0}
 .view.active{display:block;animation:page-in .6s cubic-bezier(.22,.75,.25,1) both}
 @keyframes page-in{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
 
-.page-hero{position:relative;overflow:hidden;padding:6.5rem 0 5.5rem;color:var(--ink)}
+.page-hero{position:relative;overflow:hidden;padding:6rem 0 4.2rem;color:var(--ink)}
 .page-hero::before{
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.16) 58%,rgba(255,255,255,0) 100%);
@@ -120,8 +120,8 @@ p:last-child{margin-bottom:0}
 .hero-wave{position:absolute;left:0;right:0;bottom:-1px;z-index:1;width:100%;height:auto;pointer-events:none;opacity:.55}
 .page-hero .wrap{position:relative;z-index:2}
 .page-hero h1{
-  position:relative;z-index:1;max-width:min(780px,62%);
-  font-size:clamp(2.5rem,5.6vw,4.7rem);font-weight:900;letter-spacing:-.03em;line-height:1.04;
+  position:relative;z-index:1;max-width:min(860px,66%);
+  font-size:clamp(2.3rem,5vw,4.05rem);font-weight:900;letter-spacing:-.03em;line-height:1.08;
 }
 .page-hero .eyebrow{display:flex;align-items:center;gap:.9rem}
 .page-hero .eyebrow::before{content:"";width:42px;height:1px;background:var(--steel);opacity:.85;flex:0 0 auto}
@@ -132,14 +132,14 @@ p:last-child{margin-bottom:0}
 }
 
 /* 页头插画：柔光形状 */
-.hero-blob{position:absolute;z-index:0;right:-8%;top:50%;transform:translateY(-50%);width:min(520px,46%);opacity:.9;pointer-events:none}
+.hero-blob{position:absolute;z-index:0;right:-4%;top:50%;transform:translateY(-50%);width:min(470px,41%);opacity:.9;pointer-events:none}
 .hero-blob svg{width:100%;height:auto;display:block}
 .hero-dots{position:absolute;z-index:0;right:6%;top:14%;width:10px;height:10px;border-radius:50%;background:var(--peri);opacity:.7}
 .hero-dots.two{right:44%;top:auto;bottom:13%;width:7px;height:7px;background:var(--steel)}
 
 /* ===== 首页 banner：全幅舞台 ===== */
 .home-banner{
-  position:relative;overflow:hidden;padding:5.5rem 0 5rem;min-height:calc(100vh - var(--nav-h));
+  position:relative;overflow:hidden;padding:5rem 0 4.4rem;min-height:calc(100vh - var(--nav-h) - 62px);
   display:flex;align-items:center;
 }
 .home-banner::before{
@@ -362,7 +362,7 @@ table .row-us td{background:#eaf1fb}
   margin:2rem 0 0;padding:1.4rem 1.6rem;border:0;border-left:3px solid var(--steel);
   background:#ffffff;border-radius:0 var(--radius) var(--radius) 0;
 }
-.note.warn{border-left-color:var(--ink);background:#0017290a}
+.note.warn{border-left-color:var(--ink);background:#ffffff}
 .note p{color:var(--ink);font-size:.94rem;line-height:1.8;max-width:none}
 .note p+p{margin-top:.7rem}
 .note .eyebrow{margin-bottom:.5rem;color:var(--steel);font-size:.62rem}
@@ -681,7 +681,7 @@ table .row-us td{background:#eaf1fb}
 .diagram figcaption span{display:block;margin-bottom:.4rem;color:var(--steel);font-family:var(--mono);font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
 
 /* ===== 键值卡 ===== */
-.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.9rem;margin:2rem 0 0}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.9rem;margin:2rem 0 0}
 .kv div{padding:1.3rem 1.5rem;border:0;border-radius:18px;background:#ffffff}
 .kv b{display:block;font-size:.62rem;font-family:var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--steel)}
 .kv span{display:block;margin-top:.45rem;color:var(--ink);font-size:.94rem;line-height:1.8}
@@ -834,6 +834,142 @@ table .row-us td{background:#eaf1fb}
   .role-avatar{width:50px;height:50px;border-radius:16px;font-size:1.05rem}
 }
 
+/* =====================================================================
+   v3 · 动效层 + 版式节奏
+   参考的语言：逐行标题揭示 / 滚动分层入场 / 视差与呼吸 / 卡片跟随
+   原则：只动 transform 与 opacity；prefers-reduced-motion 全关
+   ===================================================================== */
+:root{--ease:cubic-bezier(.16,1,.3,1);--ease-soft:cubic-bezier(.22,.75,.25,1)}
+
+/* ---------- 视图切换：淡入 + 上浮 + 去模糊 ---------- */
+.view.active{animation:v3-page .72s var(--ease) both}
+@keyframes v3-page{from{opacity:0;transform:translateY(22px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+
+/* ---------- 大标题逐行揭示 ---------- */
+.home-banner h1 span.nb,.page-hero h1 span.nb{display:inline-block}
+.view.active .home-banner h1 span.nb,
+.view.active .page-hero h1 span.nb{animation:v3-line 1.05s var(--ease) both}
+.view.active .home-banner h1 span.nb:nth-of-type(2),
+.view.active .page-hero h1 span.nb:nth-of-type(2){animation-delay:.14s}
+.view.active .home-banner h1 span.nb:nth-of-type(3),
+.view.active .page-hero h1 span.nb:nth-of-type(3){animation-delay:.26s}
+@keyframes v3-line{from{opacity:0;transform:translateY(.52em);filter:blur(9px)}to{opacity:1;transform:none;filter:none}}
+.view.active .home-banner .eyebrow,.view.active .page-hero .eyebrow{animation:v3-line .9s .05s var(--ease) both}
+.view.active .home-banner .lead,.view.active .page-hero .lead{animation:v3-line 1.05s .32s var(--ease) both}
+.view.active .home-banner .button-row{animation:v3-line 1s .46s var(--ease) both}
+
+/* ---------- 首页装置：呼吸 + 鼠标跟随 + 滚动视差 ---------- */
+.hero-visual{
+  transform:translate3d(calc(var(--mx,0) * 1px),calc(var(--my,0) * 1px - var(--sy,0) * .028px),0);
+  transition:transform .22s var(--ease-soft);
+}
+.hero-visual svg{animation:v3-bob 7.4s ease-in-out infinite}
+@keyframes v3-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(-1.1deg)}}
+.page-hero .hero-blob{transform:translateY(calc(-50% + var(--sy,0) * .035px));transition:transform .18s linear}
+.page-hero .hero-wave{transform:translateY(calc(var(--sy,0) * .012px))}
+
+/* ---------- 滚动入场：分层上浮 + 去模糊 ---------- */
+.js .reveal{
+  opacity:0;transform:translateY(34px) scale(.986);filter:blur(7px);
+  transition:opacity .85s var(--ease),transform .85s var(--ease),filter .75s var(--ease);
+  transition-delay:var(--d,0ms);
+}
+.js .reveal.in{opacity:1;transform:none;filter:none}
+
+/* ---------- 章节标题线生长 ---------- */
+.content-section{position:relative}
+.js .content-section h2::before{transform:scaleX(0);transform-origin:left center;transition:transform 1.05s var(--ease) .1s}
+.js .content-section h2.in::before{transform:scaleX(1)}
+
+/* ---------- 卡片：跟随指针的微倾斜 ---------- */
+.info-card,.role-card,.quote-card,.kit-item,.score-card,.figure-media{
+  transition:transform .55s var(--ease),box-shadow .55s var(--ease);
+}
+[data-tilt]{transform-style:preserve-3d}
+[data-tilt]:hover{
+  transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px);
+  box-shadow:0 32px 66px #00172916;
+}
+
+/* ---------- 表格：整行聚光 ---------- */
+tbody td{transition:background .22s ease,box-shadow .22s ease}
+tbody tr:hover td{background:#f6faff}
+tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--steel)}
+
+/* ---------- 图片：缓慢推近 ---------- */
+.figure-media{overflow:hidden}
+.figure-media img{transition:transform 1.5s var(--ease)}
+.figure-media:hover img{transform:scale(1.035)}
+
+/* ---------- 跑马灯（关键词胶卷） ---------- */
+.marquee-band{position:relative;overflow:hidden;padding:.95rem 0;background:rgba(255,255,255,.52);border-top:1px solid rgba(0,23,41,.08);border-bottom:1px solid rgba(0,23,41,.08)}
+.marquee-track{display:flex;align-items:center;width:max-content;animation:v3-marq 48s linear infinite;will-change:transform;backface-visibility:hidden}
+.marquee-band:hover .marquee-track{animation-play-state:paused}
+@keyframes v3-marq{to{transform:translateX(-50%)}}
+.marq-group{display:flex;align-items:center}
+.marq-group span{
+  display:inline-flex;align-items:center;gap:.6rem;padding:0 1.7rem;white-space:nowrap;
+  font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);
+}
+.marq-group span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--steel);opacity:.55}
+
+/* ---------- 导航：滚动后收紧 ---------- */
+.site-nav{transition:box-shadow .35s ease,background-color .35s ease}
+.site-nav.scrolled{box-shadow:0 16px 36px #00172914;background:rgba(255,255,255,.95)}
+
+/* ---------- 目录：当前点呼吸 ---------- */
+.toc a{transition:background .2s ease,color .2s ease,transform .25s var(--ease)}
+.toc a.on{transform:translateX(2px)}
+.toc a.on::before{box-shadow:0 0 0 5px rgba(0,23,41,.06);animation:v3-dot .45s var(--ease)}
+@keyframes v3-dot{from{transform:translateY(-50%) scale(.45)}to{transform:translateY(-50%) scale(1)}}
+
+/* ---------- 页脚巨字 ---------- */
+.footer-word{
+  position:absolute;left:50%;bottom:-.46em;transform:translateX(-50%);z-index:0;
+  font-family:var(--display);font-size:clamp(3rem,9vw,8rem);font-weight:900;
+  letter-spacing:-.05em;line-height:.82;color:#ffffff12;white-space:nowrap;pointer-events:none;
+}
+
+/* ---------- 阅读指引：收紧为三列 ---------- */
+.read-guide{grid-template-columns:repeat(3,minmax(0,1fr));gap:.05rem 1.2rem;padding:1.35rem 1.5rem}
+.read-guide a{padding:.36rem .45rem;font-size:.85rem;gap:.55rem}
+.scroll-cue{bottom:2.9rem}
+
+/* ---------- HP 页头：无导语，用高度与插画撑住封面感 ---------- */
+#view-hp .page-hero{min-height:360px;display:flex;align-items:center}
+#view-hp .hero-blob{width:min(330px,30%)}
+
+/* ---------- 移动端：角色卡横滑 ---------- */
+@media (max-width:991px){
+  .role-grid{
+    display:flex;grid-template-columns:none;gap:.9rem;overflow-x:auto;
+    scroll-snap-type:x mandatory;margin-right:-1.25rem;padding-right:1.25rem;padding-bottom:.5rem;
+    scrollbar-width:thin;
+  }
+  .role-card{flex:0 0 82%;scroll-snap-align:start}
+}
+
+@media (max-width:600px){
+  .marq-group span{font-size:.62rem;padding:0 1.1rem;letter-spacing:.14em}
+  .footer-word{font-size:clamp(3rem,16vw,5.2rem)}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.4rem}
+  #view-hp .page-hero{min-height:0;display:block}
+}
+
+/* ---------- 降级 ---------- */
+@media (prefers-reduced-motion:reduce){
+  .view.active,.view.active .home-banner h1 span.nb,.view.active .page-hero h1 span.nb,
+  .view.active .home-banner .lead,.view.active .page-hero .lead,
+  .view.active .home-banner .eyebrow,.view.active .page-hero .eyebrow,
+  .view.active .home-banner .button-row,.hero-visual svg,.marq-group,.toc a.on::before{animation:none!important}
+  .js .reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+  .hero-visual{transform:none!important}
+  [data-tilt]:hover{transform:translateY(-4px)!important}
+}
+@media (hover:none){
+  [data-tilt]:hover{transform:translateY(-3px)}
+}
+
 </style>
 </head>
 <body>
@@ -929,6 +1065,17 @@ table .row-us td{background:#eaf1fb}
       </div>
     </div>
     <a class="scroll-cue" href="#hm-1" data-jump="hm-1" aria-label="向下阅读"><span>SCROLL</span><i>&#8595;</i></a>
+  </div>
+
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marq-group">
+        <span>hilA 靶标</span><span>LAMP 恒温扩增</span><span>43 分钟全流程</span><span>60–65 ℃ 锁温</span><span>0 仪器</span><span>182 bp 扩增子</span><span>LFD 双线判读</span><span>7–13 元 / 份</span><span>免提取</span><span>不开盖</span><span>筛查 ≠ 确诊</span>
+      </div>
+      <div class="marq-group">
+        <span>hilA 靶标</span><span>LAMP 恒温扩增</span><span>43 分钟全流程</span><span>60–65 ℃ 锁温</span><span>0 仪器</span><span>182 bp 扩增子</span><span>LFD 双线判读</span><span>7–13 元 / 份</span><span>免提取</span><span>不开盖</span><span>筛查 ≠ 确诊</span>
+      </div>
+    </div>
   </div>
 
   <div class="hero-metrics">
@@ -1546,7 +1693,7 @@ table .row-us td{background:#eaf1fb}
   <div class="page-hero">
     <div class="wrap">
       <p class="eyebrow">02 · 干实验 · Dry Lab</p>
-      <h1><span class="nb">靶标—引物—交叉—</span><span class="nb">结构—判读：</span><span class="nb">五级生信闭环</span></h1>
+      <h1><span class="nb">靶标—引物—交叉—结构—判读：</span><span class="nb">五级生信闭环</span></h1>
       <p class="lead">干实验完成的是「特异潜力」和「设计依据」，不是实测性能；这五件事里没有一件能替代湿实验。</p>
     </div>
     <svg class="hero-blob" viewBox="0 0 600 600" fill="none" aria-hidden="true">
@@ -2515,7 +2662,7 @@ table .row-us td{background:#eaf1fb}
 <section class="view" id="view-hp" data-route="/hp">
   <div class="page-hero">
     <div class="wrap">
-      <h1>Human Practices</h1>
+      <h1><span class="nb">Human Practices</span></h1>
     </div>
     <svg class="hero-blob" viewBox="0 0 600 600" fill="none" aria-hidden="true">
       <defs><radialGradient id="hbhp" cx="50%" cy="46%" r="52%"><stop offset="0" stop-color="#94a3bf" stop-opacity=".42"/><stop offset=".62" stop-color="#6a90b4" stop-opacity=".14"/><stop offset="1" stop-color="#6a90b4" stop-opacity="0"/></radialGradient></defs>
@@ -2904,7 +3051,7 @@ table .row-us td{background:#eaf1fb}
   <div class="page-hero">
     <div class="wrap">
       <p class="eyebrow">06 · 团队与致谢 · Team</p>
-      <h1><span class="nb">四个角色，二十二页答辩，</span><span class="nb">一条证据链</span></h1>
+      <h1><span class="nb">四个角色，</span><span class="nb">二十二页答辩，</span><span class="nb">一条证据链</span></h1>
       <p class="lead">本页汇总团队分工、参考文献与致谢。</p>
       <div class="hero-stats">
         <div><b>4</b><span>个角色</span></div>
@@ -3143,6 +3290,7 @@ table .row-us td{background:#eaf1fb}
   var navToggle = document.getElementById('navToggle');
   var readbar = document.getElementById('readbar');
   var backtop = document.getElementById('backtop');
+  var siteNav = document.querySelector('.site-nav');
   var titles = {
     '/': '沙门氏菌现场快检 | SYPHU iGEM 2026',
     '/drylab': '干实验 | SYPHU iGEM 2026',
@@ -3153,22 +3301,106 @@ table .row-us td{background:#eaf1fb}
   };
   var activeView = null;
   var tocLinks = [];
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+
+  /* ---------- 滚动入场 ---------- */
   var revealIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
     entries.forEach(function(en){
       if (en.isIntersecting) { en.target.classList.add('in'); revealIO.unobserve(en.target); }
     });
-  }, {rootMargin: '0px 0px -8% 0px', threshold: 0.04}) : null;
+  }, {rootMargin: '0px 0px -10% 0px', threshold: 0.05}) : null;
+
+  var BLOCK = 'h2,h3,p,ul,ol,table,blockquote,.table-wrap,.figure-media,.note,.feature-panel,.two-col,.read-guide,.meta-line,.primer-map,.diagram,.refs,.qa,.badge-list,.costbar,.fig-details,.timeline,.source';
+  var GRID = '.card-grid,.flow,.stats,.kit-grid,.role-grid,.quote-grid,.score-grid,.kv,.mini-stats,.strip-demo,.explore,.index-map-grid,.figgrid,.route,.step-list';
+
+  function collectBlocks(sec, out){
+    Array.prototype.forEach.call(sec.children, function(el){
+      if (el.matches('.wrap,.page-grid,.content,.home-intro,.hero-grid,.index-map')) { collectBlocks(el, out); return; }
+      if (el.matches('script,style,.toc,.page-next,.read-guide')) { return; }
+      if (el.matches(GRID)) {
+        Array.prototype.forEach.call(el.children, function(c){
+          if (!c.matches('script,style')) { out.push(c); }
+        });
+        return;
+      }
+      if (el.matches(BLOCK)) { out.push(el); return; }
+    });
+  }
 
   function setupReveal(view){
-    var nodes = Array.prototype.slice.call(view.querySelectorAll(
-      '.content-section, .home-section, .hero-metrics, .index-map-grid, .explore-group, .role-card, .card-grid > *, .flow-step, .strip-card, .kv > div, .quote-card'
-    ));
-    nodes.forEach(function(el, i){
+    if (reduce) { return; }
+    var groups = Array.prototype.slice.call(view.querySelectorAll('.content-section, .home-section'));
+    groups.forEach(function(sec){
+      var blocks = [];
+      collectBlocks(sec, blocks);
+      if (!blocks.length) { blocks = [sec]; }
+      blocks.forEach(function(el, i){
+        if (el.classList.contains('in')) { return; }
+        el.classList.add('reveal');
+        el.style.setProperty('--d', (Math.min(i, 6) * 50) + 'ms');
+        if (revealIO) { revealIO.observe(el); } else { el.classList.add('in'); }
+      });
+    });
+    Array.prototype.forEach.call(view.querySelectorAll('.read-guide, .page-next, .hero-metrics'), function(el){
       if (el.classList.contains('in')) { return; }
       el.classList.add('reveal');
-      el.style.transitionDelay = ((i % 6) * 45) + 'ms';
       if (revealIO) { revealIO.observe(el); } else { el.classList.add('in'); }
     });
+  }
+
+  /* ---------- 卡片跟随倾斜 ---------- */
+  function setupTilt(view){
+    if (reduce || !canHover) { return; }
+    Array.prototype.forEach.call(view.querySelectorAll('.info-card, .role-card, .quote-card, .kit-item, .score-card, .figure-media'), function(el){
+      if (el.__tilt) { return; }
+      el.__tilt = 1;
+      el.setAttribute('data-tilt', '');
+      el.addEventListener('pointermove', function(e){
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - .5;
+        var y = (e.clientY - r.top) / r.height - .5;
+        el.style.setProperty('--ry', (x * 6).toFixed(2) + 'deg');
+        el.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg');
+      });
+      el.addEventListener('pointerleave', function(){
+        el.style.setProperty('--rx', '0deg');
+        el.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+
+  /* ---------- 首页指针视差 ---------- */
+  function setupHeroPointer(){
+    if (reduce || !canHover) { return; }
+    var banner = document.querySelector('.home-banner');
+    if (!banner || banner.__ptr) { return; }
+    banner.__ptr = 1;
+    var raf = false, mx = 0, my = 0;
+    banner.addEventListener('pointermove', function(e){
+      var r = banner.getBoundingClientRect();
+      mx = ((e.clientX - r.left) / r.width - .5) * 18;
+      my = ((e.clientY - r.top) / r.height - .5) * 14;
+      if (!raf) {
+        raf = true;
+        requestAnimationFrame(function(){
+          document.documentElement.style.setProperty('--mx', mx.toFixed(1));
+          document.documentElement.style.setProperty('--my', my.toFixed(1));
+          raf = false;
+        });
+      }
+    });
+  }
+
+  /* ---------- 页脚巨字 ---------- */
+  function addFooterWord(){
+    var f = document.querySelector('.footer');
+    if (!f || f.querySelector('.footer-word')) { return; }
+    var s = document.createElement('span');
+    s.className = 'footer-word';
+    s.textContent = 'THANK YOU';
+    s.setAttribute('aria-hidden', 'true');
+    f.appendChild(s);
   }
 
   function currentRoute(){
@@ -3225,6 +3457,7 @@ table .row-us td{background:#eaf1fb}
     closeNav();
     window.scrollTo(0, 0);
     setupReveal(target);
+    setupTilt(target);
     updateProgress();
   }
 
@@ -3297,10 +3530,25 @@ table .row-us td{background:#eaf1fb}
     if (!e.target.closest('.site-nav')) { closeNav(); }
   });
 
+  var scrollTick = false;
+  function onScroll(){
+    if (scrollTick) { return; }
+    scrollTick = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || window.pageYOffset || 0;
+      document.documentElement.style.setProperty('--sy', y);
+      if (siteNav) { siteNav.classList.toggle('scrolled', y > 24); }
+      scrollTick = false;
+    });
+    updateProgress();
+  }
+
   backtop.addEventListener('click', function(){ window.scrollTo({top: 0, behavior: 'smooth'}); });
-  window.addEventListener('scroll', updateProgress, {passive: true});
+  window.addEventListener('scroll', onScroll, {passive: true});
   window.addEventListener('resize', updateProgress);
   window.addEventListener('hashchange', render);
+  addFooterWord();
+  setupHeroPointer();
   render();
 })();
 </script>
