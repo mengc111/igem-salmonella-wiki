@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>沙门氏菌现场快检 | SYPHU iGEM 2026</title>
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Poppins:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Poppins:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap">
 <meta name="theme-color" content="#001729">
 <meta name="description" content="免提取 · 恒温扩增 · 试纸可视化：43 分钟、不用电、不开盖的沙门氏菌现场初筛方案（SYPHU iGEM 2026 面试模拟考核课题）。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23001729'/%3E%3Crect x='9' y='5' width='14' height='22' rx='3.5' fill='%23f4f7fc'/%3E%3Crect x='12' y='10.5' width='8' height='2.4' rx='1.2' fill='%236a90b4'/%3E%3Crect x='12' y='15.5' width='8' height='2.4' rx='1.2' fill='%23003858'/%3E%3Ccircle cx='16' cy='21.5' r='2' fill='%23003858'/%3E%3C/svg%3E">
@@ -22,7 +22,7 @@
   --wash:#e9eff8; --wash2:#dbe5f4; --mist:#ffffffcc;
   --sans:"Poppins","Noto Sans SC","Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   --display:"Poppins","Noto Sans SC","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
-  --serif:Georgia,"Times New Roman","Songti SC","STZhongsong","SimSun","Noto Serif SC",serif;
+  --serif:"Noto Serif SC",Georgia,"Songti SC","STZhongsong","SimSun",serif;
   --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Courier New",monospace;
   --nav-h:76px; --radius:26px; --radius-lg:34px;
 }
@@ -33,17 +33,18 @@ body{
   font-family:var(--sans);font-size:16px;line-height:1.9;font-weight:400;
   -webkit-font-smoothing:antialiased;overflow-x:clip;
 }
-/* 背景：保留参考图原配色，压一层白蒙版保证正文清晰 */
+/* 背景：保留参考图原配色，仅压一层薄白蒙版保证正文清晰 */
 body::before{
   content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
-    linear-gradient(180deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.20) 42%,rgba(255,255,255,.32) 100%),
+    linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.08) 42%,rgba(255,255,255,.16) 100%),
     url(assets/ref-bg.jpg) center/cover no-repeat;
 }
 img{max-width:100%;display:block}
 a{color:inherit}
 .wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 2rem}
-h1,h2,h3,h4,h5{margin:0;font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.14}
+h1,h4,h5{margin:0;font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.14}
+h2,h3{margin:0;font-family:var(--serif);font-weight:700;letter-spacing:-.01em;line-height:1.2}
 p{margin:0 0 1rem}
 p:last-child{margin-bottom:0}
 
@@ -149,6 +150,7 @@ p:last-child{margin-bottom:0}
     linear-gradient(105deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,.06) 62%,rgba(255,255,255,0) 100%);
 }
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:2rem;align-items:center;width:100%}
+.home-banner .wrap{flex:1 1 auto;max-width:1240px}
 .hero-copy{
   position:relative;z-index:2;padding:1rem 0;
   background:radial-gradient(120% 130% at 28% 34%,rgba(255,255,255,.34),rgba(255,255,255,0) 62%);
@@ -410,43 +412,168 @@ table .row-us td{background:#eaf1fb}
 .read-guide a:hover{background:rgba(0,23,41,.05);color:var(--teal)}
 .read-guide a i{font-style:normal;color:var(--steel);font-family:var(--mono);font-size:.64rem;font-weight:700;letter-spacing:.1em}
 
-/* ===== 目录：时间轴式 ===== */
+/* ===== 目录：编号索引卡 ===== */
 .toc{
-  position:sticky;top:calc(var(--nav-h) + 26px);padding:1.25rem 1rem 1.1rem;
-  border:1px solid rgba(255,255,255,.72);border-radius:20px;
-  background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.48));
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  position:sticky;top:calc(var(--nav-h) + 26px);padding:1.4rem 1.2rem 1.2rem;
+  border:1px solid var(--line);border-radius:22px;background:#fff;
   box-shadow:0 18px 38px #0017290a;
 }
 .toc h4{
-  margin:0 0 1.4rem;font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;
+  margin:0 0 1.1rem;font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;
   color:var(--steel);font-family:var(--mono);font-weight:700;
 }
 .toc ol{
-  margin:0;padding:0 0 0 1.5rem;list-style:none;display:grid;gap:.05rem;position:relative;
+  margin:0;padding:0;list-style:none;display:grid;gap:.2rem;
   max-height:64vh;overflow:auto;scrollbar-width:thin;
 }
-.toc ol::before{
-  content:"";position:absolute;left:.42rem;top:.7rem;bottom:.7rem;width:1px;
-  background:linear-gradient(180deg,rgba(106,144,180,.5),rgba(106,144,180,.08));
-}
 .toc a{
-  position:relative;display:flex;gap:.65rem;align-items:baseline;
-  padding:.5rem .7rem .5rem .1rem;border-radius:.7rem;color:var(--muted);
-  font-size:.83rem;font-weight:600;text-decoration:none;line-height:1.5;transition:background .2s ease,color .2s ease;
+  position:relative;display:flex;gap:.75rem;align-items:baseline;
+  padding:.55rem .7rem;border-radius:.8rem;color:var(--muted);
+  font-size:.85rem;font-weight:600;text-decoration:none;line-height:1.5;
+  transition:background .2s ease,color .2s ease;
 }
-.toc a::before{
-  content:"";position:absolute;left:-1.5rem;top:50%;transform:translateY(-50%);
-  width:9px;height:9px;border-radius:50%;background:#fff;border:1.5px solid var(--peri);
+.toc a i{
+  flex:0 0 auto;min-width:1.4rem;color:var(--steel);font-style:normal;
+  font-family:var(--mono);font-size:.64rem;font-weight:700;letter-spacing:.06em;
 }
-.toc a:hover{background:rgba(0,23,41,.045);color:var(--ink)}
-.toc a.on{color:var(--ink);background:rgba(0,23,41,.06)}
-.toc a.on::before{background:var(--ink);border-color:var(--ink)}
-.toc a i{font-style:normal;flex:0 0 auto;color:var(--steel);font-family:var(--mono);font-size:.66rem;font-weight:700;letter-spacing:.06em}
-.toc a.on i{color:var(--teal)}
-.toc a.lv3{padding-left:1.2rem;font-weight:500;font-size:.78rem}
-.toc a.lv3::before{width:7px;height:7px}
-.toc .pct{margin-top:1.2rem;padding-top:.9rem;border-top:1px solid rgba(0,23,41,.1);color:var(--muted);font-family:var(--mono);font-size:.68rem;letter-spacing:.08em}
+.toc a:hover{background:var(--wash);color:var(--ink)}
+.toc a.on{background:var(--ink);color:#fff}
+.toc a.on i{color:var(--peri)}
+.toc a.lv3{padding-left:2.1rem;font-weight:500;font-size:.8rem}
+.toc .pct{margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:.68rem;letter-spacing:.08em}
+
+/* ===== 极致华丽滚动动效体系（兜底：未进入视口的元素保持可见，不会空白） ===== */
+:root{--ease-exp:cubic-bezier(.16,1,.3,1);--ease-smooth:cubic-bezier(.22,.61,.36,1);--ease-back:cubic-bezier(.34,1.35,.44,1)}
+
+@keyframes rvUp{
+  0%{opacity:0;transform:translateY(44px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+@keyframes rvZoom{
+  0%{opacity:0;transform:scale(.9)}
+  100%{opacity:1;transform:scale(1)}
+}
+@keyframes rvLeft{
+  0%{opacity:0;transform:translateX(-50px)}
+  100%{opacity:1;transform:translateX(0)}
+}
+@keyframes rvRight{
+  0%{opacity:0;transform:translateX(50px)}
+  100%{opacity:1;transform:translateX(0)}
+}
+@keyframes rvFlip{
+  0%{opacity:0;transform:perspective(900px) rotateX(16deg) translateY(28px)}
+  100%{opacity:1;transform:perspective(900px) rotateX(0) translateY(0)}
+}
+@keyframes rvCard{
+  0%{opacity:0;transform:translateY(28px) rotate(-1.2deg) scale(.96)}
+  100%{opacity:1;transform:translateY(0) rotate(0) scale(1)}
+}
+@keyframes rvFig{
+  0%{opacity:0;transform:scale(.93) translateY(26px)}
+  100%{opacity:1;transform:scale(1) translateY(0)}
+}
+@keyframes heroFloat{
+  0%,100%{transform:translateY(-50%) translate(0,0)}
+  50%{transform:translateY(-50%) translate(0,-18px)}
+}
+@keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes shine{from{transform:translateX(-120%) skewX(-18deg)}to{transform:translateX(230%) skewX(-18deg)}}
+@keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes dotDrift{0%,100%{transform:translate(0,0)}50%{transform:translate(0,-14px)}}
+
+/* 进入视口后由 JS 加 .rv-on 触发；基础状态可见 */
+.rv-on{animation:rvUp .9s var(--ease-exp) both}
+.rv-zoom.rv-on{animation:rvZoom .85s var(--ease-exp) both}
+.rv-left.rv-on{animation:rvLeft .9s var(--ease-exp) both}
+.rv-right.rv-on{animation:rvRight .9s var(--ease-exp) both}
+.rv-flip.rv-on{animation:rvFlip .9s var(--ease-exp) both}
+.rv-fig.rv-on{animation:rvFig .9s var(--ease-exp) both}
+
+/* 网格子项：卡片式错峰入场（平滑上浮，无生硬回弹） */
+.rv-grid.rv-on > *{animation:rvCard .7s var(--ease-smooth) both}
+.rv-grid.rv-on > *:nth-child(1){animation-delay:.05s}
+.rv-grid.rv-on > *:nth-child(2){animation-delay:.11s}
+.rv-grid.rv-on > *:nth-child(3){animation-delay:.17s}
+.rv-grid.rv-on > *:nth-child(4){animation-delay:.23s}
+.rv-grid.rv-on > *:nth-child(5){animation-delay:.29s}
+.rv-grid.rv-on > *:nth-child(6){animation-delay:.35s}
+.rv-grid.rv-on > *:nth-child(7){animation-delay:.41s}
+.rv-grid.rv-on > *:nth-child(8){animation-delay:.47s}
+
+/* 表格行逐行浮现 */
+.table-wrap.rv-on tbody tr{animation:rvUp .6s var(--ease-exp) both}
+.table-wrap.rv-on tbody tr:nth-child(1){animation-delay:.05s}
+.table-wrap.rv-on tbody tr:nth-child(2){animation-delay:.11s}
+.table-wrap.rv-on tbody tr:nth-child(3){animation-delay:.17s}
+.table-wrap.rv-on tbody tr:nth-child(4){animation-delay:.23s}
+.table-wrap.rv-on tbody tr:nth-child(5){animation-delay:.29s}
+.table-wrap.rv-on tbody tr:nth-child(6){animation-delay:.35s}
+.table-wrap.rv-on tbody tr:nth-child(7){animation-delay:.41s}
+.table-wrap.rv-on tbody tr:nth-child(8){animation-delay:.47s}
+
+/* 标题逐字遮罩上浮（字符默认可见，仅在进入视口后播放上浮） */
+.ch{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.chi{display:inline-block;transform:translateY(0);will-change:transform}
+@keyframes rvCharUp{0%{opacity:0;transform:translateY(110%) rotate(3deg)}100%{opacity:1;transform:translateY(0) rotate(0)}}
+.rv-on .chi{animation:rvCharUp .75s var(--ease-exp) both}
+.home-banner h1.rv-on,.page-hero h1.rv-on,.content-section>h2.rv-on{animation:none}
+
+/* 标题色条生长 */
+.content-section>h2::before{transform-origin:left center}
+.rv-on>h2::before{animation:barGrow .8s .2s var(--ease-exp) both}
+
+/* Hero 分段入场节奏 */
+.home-banner .eyebrow.rv-on{animation-delay:.05s}
+.home-banner .lead.rv-on{animation-delay:.28s}
+.home-banner .button-row.rv-on{animation-delay:.38s}
+.page-hero .eyebrow.rv-on{animation-delay:.05s}
+.page-hero .lead.rv-on{animation-delay:.28s}
+
+/* 背景光晕与圆点缓慢漂浮 */
+.hero-blob{animation:heroFloat 7s ease-in-out infinite}
+.hero-dots{animation:dotDrift 6s ease-in-out infinite}
+.hero-dots.two{animation-delay:1.6s}
+
+/* 关键词跑马灯 */
+.ticker{position:absolute;left:0;right:0;bottom:0;z-index:2;overflow:hidden;padding:.9rem 0;border-top:1px solid rgba(0,23,41,.08);border-bottom:1px solid rgba(0,23,41,.08);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker-track{display:flex;gap:3rem;width:max-content;animation:tickerMove 26s linear infinite}
+.ticker-track span{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--steel);white-space:nowrap}
+.ticker-track span::before{content:"◆";margin-right:3rem;color:var(--peri);font-size:.55em;vertical-align:middle}
+
+/* 卡片鼠标追光 + 光泽扫过 */
+.spot{position:relative;overflow:hidden;transform-style:preserve-3d}
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(106,144,180,.20),transparent 62%)}
+.spot:hover::before{opacity:1}
+.spot::after{content:"";position:absolute;top:0;left:0;width:42%;height:100%;pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.34),transparent);transform:translateX(-120%) skewX(-18deg)}
+.spot:hover::after{animation:shine .9s var(--ease-exp)}
+
+/* ===== 动效点缀：卡片悬停上浮 + 发光描边 ===== */
+.flow-step,.feature-panel,.strip-card,.info-card,.kit-item,.quote-card,.role-card{
+  transition:transform .34s var(--ease-exp),box-shadow .34s ease,border-color .34s ease,background .34s ease;
+}
+.flow-step:hover,.feature-panel:hover,.strip-card:hover{transform:translateY(-6px);box-shadow:0 30px 56px #00172922;border-color:#6a90b455}
+.info-card:hover,.kit-item:hover,.quote-card:hover,.role-card:hover{transform:translateY(-5px);box-shadow:0 22px 44px #00172918;border-color:#6a90b455}
+
+/* 卡片跟随指针：位移用快缓动，避免拖拽感滞后 */
+.spot{transition:transform .18s ease-out,box-shadow .3s ease,border-color .3s ease,background .3s ease}
+.ticker-track{will-change:transform}
+
+/* 导航链接下划线扫入 */
+.nav-links a{position:relative}
+.nav-links a::after{content:"";position:absolute;left:1.1rem;right:1.1rem;bottom:.45rem;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left center;transition:transform .32s var(--ease-exp)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-links a[aria-current="page"]::after{transform:scaleX(0)}
+
+@media (prefers-reduced-motion:reduce){
+  .rv-on,.rv-grid.rv-on > *,.table-wrap.rv-on tbody tr,.rv-fig.rv-on,.hero-blob,.hero-dots,.ticker-track{animation:none !important}
+  .chi{transform:none !important;transition:none !important}
+  .flow-step,.feature-panel,.strip-card,.info-card,.kit-item,.quote-card,.role-card{transition:none !important}
+  .spot::after{display:none}
+}
 
 /* ===== 页脚 ===== */
 .footer{position:relative;overflow:hidden;background:linear-gradient(180deg,#001729 0%,#000e19 100%);color:#ffffffbf;padding:5rem 0 3rem}
@@ -493,15 +620,11 @@ table .row-us td{background:#eaf1fb}
   .has-drop:hover>.dropdown{display:none}
   .has-drop.open>.dropdown{display:block}
   .page-grid{grid-template-columns:minmax(0,1fr)}
-  .toc{position:static;margin:0 0 2.2rem;order:-1;padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .toc{position:static;margin:0 0 2.2rem;order:-1;padding:1.1rem 1rem;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:none}
   .toc h4{margin:0 0 .7rem}
-  .toc ol{display:flex;gap:.45rem;max-height:none;overflow-x:auto;padding:.1rem 0 .7rem;margin:0}
-  .toc ol::before{display:none}
-  .toc a{
-    flex:0 0 auto;padding:.42rem .85rem;border:1px solid rgba(0,23,41,.13);
-    background:rgba(255,255,255,.78);border-radius:999px;font-size:.78rem;white-space:nowrap;
-  }
-  .toc a::before{display:none}
+  .toc ol{display:grid;gap:.2rem;max-height:none;overflow:visible;padding:0;margin:0}
+  .toc a{padding:.5rem .6rem;border:0;background:none;border-radius:.7rem}
+  .toc a.lv3{padding-left:1.7rem}
   .toc a i{font-size:.6rem}
   .toc a.on{background:var(--ink);color:#fff}
   .toc a.on i{color:var(--peri)}
@@ -965,7 +1088,7 @@ table .row-us td{background:#eaf1fb}
         <h1><span class="nb">沙门氏菌</span><br><span class="nb">现场快检</span></h1>
         <p class="lead">免提取 · 恒温扩增 · 试纸可视化。在没有<span class="nb">冷链</span>、没有稳定<span class="nb">电源</span>、没有专业<span class="nb">人员</span>的<span class="nb">现场</span>，43 分钟完成从<span class="nb">样本</span>到<span class="nb">判读</span>；筛查 ≠ <span class="nb">确诊</span>，阳性必须送实验室<span class="nb">复核</span>。</p>
         <div class="button-row">
-          <a class="button-link light" href="#/" data-jump="p-1"><span>三大原理</span></a>
+          <a class="button-link light" href="#/wetlab" data-jump="p-1"><span>三大原理</span></a>
           <a class="button-link ghost" href="#/product"><span>产品与说明书</span></a>
           <a class="button-link ghost" href="#/drylab" data-jump="dl-7"><span>生信证据</span></a>
         </div>
@@ -1020,30 +1143,6 @@ table .row-us td{background:#eaf1fb}
     <a class="scroll-cue" href="#hm-1" data-jump="hm-1" aria-label="向下阅读"><span>SCROLL</span><i>&#8595;</i></a>
   </div>
 
-  <div class="hero-metrics">
-    <div class="wrap">
-      <div class="metric">
-        <b>43<small>分钟</small></b>
-        <span>采样到判读全流程</span>
-        <em>设计目标</em>
-      </div>
-      <div class="metric">
-        <b>60–65<small>℃</small></b>
-        <span>发热包被动锁温 ≥ 30 分钟</span>
-        <em>工程目标</em>
-      </div>
-      <div class="metric">
-        <b>0<small>仪器</small></b>
-        <span>不插电 · 不开盖 · 肉眼读线</span>
-        <em>方案设计</em>
-      </div>
-      <div class="metric">
-        <b>7–13<small>元</small></b>
-        <span>单份物料，中位约 9.6 元</span>
-        <em>成本估算</em>
-      </div>
-    </div>
-  </div>
 
   <div class="page-shell">
     <div class="wrap page-grid">
@@ -1052,19 +1151,6 @@ table .row-us td{background:#eaf1fb}
           <span>最后更新：2026-12-08</span>
           <span>证据口径：文献 L1 / in silico / 设计目标 / 待实测</span>
         </div>
-        <nav class="read-guide" aria-label="阅读指引">
-          <p>阅读指引</p>
-          <a data-scroll="hm-1"><i>01</i><span>项目定义</span></a>
-          <a data-scroll="b-1"><i>02</i><span>为什么是沙门氏菌</span></a>
-          <a data-scroll="b-2"><i>03</i><span>现有方法的缺陷</span></a>
-          <a data-scroll="b-3"><i>04</i><span>产品定义与流程</span></a>
-          <a data-scroll="b-4"><i>05</i><span>适用范围与边界</span></a>
-          <a data-scroll="p-1"><i>06</i><span>原理一 · LAMP</span></a>
-          <a data-scroll="p-2"><i>07</i><span>原理二 · 试纸条</span></a>
-          <a data-scroll="p-3"><i>08</i><span>原理三 · 用电</span></a>
-          <a data-scroll="hm-2"><i>09</i><span>证据口径</span></a>
-          <a data-scroll="hm-3"><i>10</i><span>全站导航</span></a>
-        </nav>
 
         <div class="content-section">
           <h2 id="hm-1">1. 项目定义</h2>
@@ -1092,68 +1178,8 @@ table .row-us td{background:#eaf1fb}
             </div>
           </div>
         </div>
-
         <div class="content-section">
-          <h2 id="b-1">2. 为什么是沙门氏菌</h2>
-          <p>答案只有三句：<strong>病人最多、暴发最集中、一个保守靶标就能覆盖全属</strong>。第一句是公共卫生理由，第二句是场景理由，第三句才是技术理由——顺序不能倒过来讲。</p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th class="nowrap">层面</th>
-                  <th>数据</th>
-                  <th class="nowrap">口径与年份</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="nowrap"><strong>全球 · 食源性疾病</strong></td>
-                  <td>每年近十分之一的人因吃污染食物患病；42 万人死亡。</td>
-                  <td class="nowrap">WHO 首次全球估算（2015）</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>全球 · 腹泻病</strong></td>
-                  <td>每年 5.5 亿例，其中五岁以下儿童 2.2 亿例；沙门氏菌是腹泻病四大全球病因之一。</td>
-                  <td class="nowrap">WHO 首次全球估算（2015）</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>全球 · 非伤寒沙门氏菌</strong></td>
-                  <td>胃肠炎病例 2,350 万例/年、死亡 5.51 万例。</td>
-                  <td class="nowrap">WHO 2026 更新值</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>中国 · 哨点医院</strong></td>
-                  <td>主动监测的 5 种病原中，沙门氏菌检出率居首（约 6%）。</td>
-                  <td class="nowrap">哨点医院主动监测</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>中国 · 暴发</strong></td>
-                  <td>2022 年网络报告暴发 153 起、发病 2,048 人；暴发监测中它长期与副溶血性弧菌争前两位。</td>
-                  <td class="nowrap">说「居前列」比「绝对第一」稳</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="card-grid">
-            <div class="info-card">
-              <i>场景理由</i>
-              <h3>暴发最集中</h3>
-              <p>餐馆、学校食堂、家庭聚餐是主要暴发场景；干预点明确——鸡蛋与禽肉、生熟交叉污染。</p>
-            </div>
-            <div class="info-card">
-              <i>技术理由</i>
-              <h3>一个靶标够用</h3>
-              <p>沙门氏菌血清型 2,500 种以上，但 hilA 这类核心调控基因在各血清型间高度保守，属内一个靶标就能覆盖。</p>
-            </div>
-            <div class="info-card">
-              <i>结论</i>
-              <h3>早一天发现就少一批人</h3>
-              <p>所以方案定位现场初筛：43 分钟、7–13 元、不需要仪器；阳性结果必须送 PCR 或培养法复核。</p>
-            </div>
-          </div>
-        </div>
-        <div class="content-section">
-          <h2 id="b-2">3. 现有方法的缺陷</h2>
+          <h2 id="b-2">2. 现有方法的缺陷</h2>
           <h3>流程层面：慢、贵、离不开设备和专业人员</h3>
           <div class="table-wrap">
             <table class="wide">
@@ -1213,62 +1239,8 @@ table .row-us td{background:#eaf1fb}
           <p>现有沙门 LAMP 与抗原方法多用 <strong>invA</strong> 等靶点。文献已经报道，<strong>Citrobacter braakii</strong> 在 invA 靶点上会被误判成沙门氏菌（Pławińska-Czarnak J 等，<em>Foods</em> 2021;10(9):2177）——也就是「反应能做出来，但结论是错的」。这正是本项目改用 <strong>hilA</strong> 的直接理由，也是后面特异性讨论的伏笔。</p>
           <p class="source">竞品参数为公开标准与行业通例量级，非本团队逐项实测。</p>
         </div>
-
         <div class="content-section">
-          <h2 id="b-3">4. 产品定义与操作流程</h2>
-          <p>一句话：<strong>用于现场初步判断粪便、肛拭子等样本中是否含有沙门氏菌</strong>，供口岸检疫、基层卫生、疫情应急等场景使用；无需冷链、无需电源、无需实验室。</p>
-          <div class="kv">
-            <div><b>规格</b><span>1 人份/包，每盒 10 人份；全程约 43 分钟。</span></div>
-            <div><b>样本</b><span>人粪便、肛拭子。</span></div>
-            <div><b>输出</b><span>试纸条 C/T 双线三态判读，可选手机半定量复核。</span></div>
-            <div><b>定位</b><span>现场初筛；阳性送上级实验室复核。</span></div>
-          </div>
-          <h3>四步操作</h3>
-          <div class="flow">
-            <div class="flow-step">
-              <i>1</i>
-              <b>摇一摇</b>
-              <span>拭子在粪便表面或肛拭子上擦拭数次，放入裂解管，盖紧后摇动 20 次至混匀。</span>
-              <em>约 5 分钟</em>
-            </div>
-            <div class="flow-step">
-              <i>2</i>
-              <b>热一热</b>
-              <span>裂解液倒入反应管溶解冻干试剂；发热包 + 相变锁温片放入保温装置，60–65 ℃ 恒温反应。</span>
-              <em>30 分钟</em>
-            </div>
-            <div class="flow-step">
-              <i>3</i>
-              <b>滴一滴</b>
-              <span>掰断反应管底座，液体自动流入试纸条加样孔。严禁打开反应管盖。</span>
-              <em>约 5 分钟</em>
-            </div>
-            <div class="flow-step">
-              <i>4</i>
-              <b>看一眼</b>
-              <span>试纸条平放，在加样后 5–10 分钟内读结果，对照判读卡确认；超过 15 分钟结果无效。</span>
-              <em>1 分钟</em>
-            </div>
-          </div>
-          <div class="timeline">
-            <span>时间轴</span>
-            <span><b>5 min</b> 采样混匀</span>
-            <span>→</span>
-            <span><b>30 min</b> 恒温反应</span>
-            <span>→</span>
-            <span><b>5 min</b> 上样显色</span>
-            <span>→</span>
-            <span><b>1 min</b> 判读</span>
-          </div>
-          <figure class="figure-media">
-            <img src="assets/flow-43min.png" alt="沙门氏菌现场快检操作流程与三态判读示意图">
-            <figcaption><span>图 1 · 说明书流程图</span>从样本到结果的完整流程与结果判读示意：约 43 分钟、无仪器、无电源、全程不开盖；先看 C、再看 T。</figcaption>
-          </figure>
-          <p class="source">包装清单十件见「产品与说明书」页。</p>
-        </div>
-
-        <div class="content-section">
-          <h2 id="b-4">5. 适用范围与边界</h2>
+          <h2 id="b-4">3. 适用范围与边界</h2>
           <div class="two-col">
             <div class="feature-panel">
               <p class="eyebrow">适用范围 · 写死</p>
@@ -1285,242 +1257,8 @@ table .row-us td{background:#eaf1fb}
             <p class="eyebrow">没有内控线（IC）</p>
             <p>试纸只有 C、T 两条线，反应被抑制时条上看不出来。方案用<strong>每批独立 PTC / NTC / NC 反应管对照</strong>加「阴性但有症状仍复核」兜底；手机「建议复核」只是辅助提示，不进入用户可见判读档位。</p>
           </div>
-        </div>
-        <div class="content-section">
-          <h2 id="p-1">6. 原理一：LAMP 恒温扩增</h2>
-          <p>在恒温条件下，五条引物把 hilA 的一小段序列放大成带双标签的产物。Bst DNA 聚合酶在 60–65 ℃ 恒温下做链置换扩增，不需要反复升降温，因此不需要精密 PCR 仪。</p>
-          <div class="card-grid">
-            <div class="info-card">
-              <i>靶标</i>
-              <h3>hilA（1–1679 bp）</h3>
-              <p>沙门氏菌核心调控基因，引物特异识别它的保守区；全库比对 94 条显著命中全部是 Salmonella enterica。</p>
-            </div>
-            <div class="info-card">
-              <i>五引物 · 6 个区域</i>
-              <h3>F3 / B3 / FIP / BIP / LB</h3>
-              <p>F3、B3 是外引物；FIP、BIP 是内引物（分别含 F1c–F2 与 B1c–B2 两段）；LB 是环引物。五条合计识别靶基因 6 个区域。</p>
-            </div>
-            <div class="info-card">
-              <i>放大机制</i>
-              <h3>茎环 + 环引物</h3>
-              <p>内引物形成茎环结构，环引物 LB 再提供一个合成起始位点加速反应，产物反复形成茎环状多拷贝，信号指数放大。</p>
-            </div>
-          </div>
-
-          <figure class="diagram">
-            <svg viewBox="0 0 1000 400" role="img" aria-label="hilA 靶区与五引物识别位点示意图">
-              <text x="60" y="34" font-size="15" fill="#4d6b8c">hilA 全基因（1–1679 bp）</text>
-              <line x1="60" y1="60" x2="940" y2="60" stroke="#cdd6e6" stroke-width="2"/>
-              <text x="60" y="82" font-size="13" fill="#4d6b8c">1</text>
-              <text x="940" y="82" font-size="13" fill="#4d6b8c" text-anchor="end">1679</text>
-              <rect x="188" y="50" width="95" height="20" rx="4" fill="#003858" opacity=".28" stroke="#003858"/>
-              <text x="196" y="104" font-size="14" fill="#003858">靶区 245–426 bp</text>
-              <path d="M188 70 L60 140" stroke="#cdd6e6" stroke-dasharray="4 4"/>
-              <path d="M283 70 L940 140" stroke="#cdd6e6" stroke-dasharray="4 4"/>
-
-              <text x="60" y="128" font-size="15" fill="#4d6b8c">靶区放大（182 bp，坐标取自 Primer-BLAST 结果）</text>
-              <line x1="60" y1="170" x2="940" y2="170" stroke="#001729" stroke-width="2"/>
-              <rect x="60" y="158" width="92" height="24" rx="5" fill="#001729"/>
-              <text x="106" y="175" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">F3</text>
-              <rect x="157" y="158" width="87" height="24" rx="5" fill="#003858"/>
-              <text x="200" y="175" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">F2</text>
-              <rect x="270" y="158" width="160" height="24" rx="5" fill="#fff" stroke="#4d6b8c" stroke-dasharray="5 4"/>
-              <text x="350" y="175" font-size="13" fill="#4d6b8c" text-anchor="middle">F1（示意）</text>
-              <rect x="520" y="158" width="180" height="24" rx="5" fill="#fff" stroke="#4d6b8c" stroke-dasharray="5 4"/>
-              <text x="610" y="175" font-size="13" fill="#4d6b8c" text-anchor="middle">B1（示意）</text>
-              <rect x="742" y="158" width="96" height="24" rx="5" fill="#003858"/>
-              <text x="790" y="175" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">B2</text>
-              <rect x="853" y="158" width="82" height="24" rx="5" fill="#001729"/>
-              <text x="894" y="175" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">B3</text>
-
-              <path d="M60 196 V204 H935 V196" fill="none" stroke="#6a90b4" stroke-width="1.6"/>
-              <text x="497" y="226" font-size="14" fill="#6a90b4" text-anchor="middle">外引物产物 F3–B3：182 bp · 查跨物种风险</text>
-              <path d="M157 242 V250 H838 V242" fill="none" stroke="#001729" stroke-width="1.6"/>
-              <text x="497" y="272" font-size="14" fill="#001729" text-anchor="middle">内引物核心区 F2–B2：142 bp · 判属内保守</text>
-
-              <text x="60" y="316" font-size="15" font-weight="700" fill="#001729">FIP</text>
-              <rect x="110" y="300" width="92" height="22" rx="5" fill="#001729"/>
-              <text x="156" y="316" font-size="13" fill="#fff" text-anchor="middle">F1c</text>
-              <rect x="208" y="300" width="92" height="22" rx="5" fill="#003858"/>
-              <text x="254" y="316" font-size="13" fill="#fff" text-anchor="middle">F2</text>
-              <text x="320" y="316" font-size="14" fill="#4d6b8c">40 nt · 5′ 端 Biotin · 内引物（正向嵌合）</text>
-
-              <text x="60" y="346" font-size="15" font-weight="700" fill="#001729">BIP</text>
-              <rect x="110" y="330" width="92" height="22" rx="5" fill="#001729"/>
-              <text x="156" y="346" font-size="13" fill="#fff" text-anchor="middle">B1c</text>
-              <rect x="208" y="330" width="92" height="22" rx="5" fill="#003858"/>
-              <text x="254" y="346" font-size="13" fill="#fff" text-anchor="middle">B2</text>
-              <text x="320" y="346" font-size="14" fill="#4d6b8c">41 nt · 无标记 · 内引物（反向嵌合）</text>
-
-              <text x="60" y="376" font-size="15" font-weight="700" fill="#001729">LB</text>
-              <rect x="110" y="360" width="190" height="22" rx="5" fill="#fff" stroke="#6a90b4" stroke-dasharray="5 4"/>
-              <text x="205" y="376" font-size="13" fill="#6a90b4" text-anchor="middle">环引物（位置示意）</text>
-              <text x="320" y="376" font-size="14" fill="#4d6b8c">17 nt · 5′ 端 FAM · 加速茎环扩增</text>
-            </svg>
-            <figcaption><span>图 2 · 引物图谱</span>F3（245–264）、F2（265–283）、B2（386–406）、B3（409–426）的坐标取自 Primer-BLAST 结果页（图版 A-1、A-7）；F1、B1 与 LB 的位置为示意，不代表实测坐标。FIP 等于 F1c 加 F2，BIP 等于 B1c 加 B2，连字符前是与模板反义配对的 F1c／B1c 段。</figcaption>
-          </figure>
-
-          <h3>反应体系（25 μL）</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th class="nowrap">项目</th>
-                  <th class="nowrap">取值</th>
-                  <th>说明</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="nowrap"><strong>引物配比</strong></td>
-                  <td class="nowrap">16 : 16 : 2 : 2 : 4</td>
-                  <td>FIP : BIP : F3 : B3 : LB</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>内引物终浓度</strong></td>
-                  <td class="nowrap">FIP、BIP 各 1.6 μM</td>
-                  <td>嵌合结构，负责茎环起始与双标掺入</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>外引物终浓度</strong></td>
-                  <td class="nowrap">F3、B3 各 0.2 μM</td>
-                  <td>只负责起始扩增和界定产物长度，不带标记</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>环引物终浓度</strong></td>
-                  <td class="nowrap">LB 0.4 μM</td>
-                  <td>5′ 端标 FAM</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>Bst DNA 聚合酶</strong></td>
-                  <td class="nowrap">0.5 μL</td>
-                  <td>按 CoA 比活折算为 8 U；酶活以该批 CoA 为准</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>温控</strong></td>
-                  <td class="nowrap">60–65 ℃ ≥ 30 分钟</td>
-                  <td>终版验收指标；落地方案按 63 ℃ × 30 分钟执行，文献 65 ℃ × 40 分钟仅作对照</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>双标掺入</strong></td>
-                  <td class="nowrap">Biotin + FAM</td>
-                  <td>FIP 的 5′ 端标 Biotin，环引物 LB 的 5′ 端标 FAM，双标在同一管内一步掺入</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>对照</strong></td>
-                  <td class="nowrap">NTC</td>
-                  <td>方案设阴性对照；防污染靠 UNG / dUTP 加免开盖封闭体系</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="note">
-            <p class="eyebrow">这一页的收口</p>
-            <p>LAMP 负责放大，把现场样本里极少的 hilA 拷贝放大到试纸能识别的量；<strong>它解决的是灵敏度，不是特异性</strong>。特异性要由引物比对来讲。</p>
-          </div>
-        </div>
-        <div class="content-section">
-          <h2 id="p-2">7. 原理二：试纸条</h2>
-          <p>这一页讲清「两条线各抓谁」。载体是 LFD 试纸条，标记物是胶体金；判读规则只有三态。</p>
-          <figure class="diagram">
-            <svg viewBox="0 0 1000 310" role="img" aria-label="侧流试纸条结构与两条线捕获对象示意图">
-              <rect x="40" y="110" width="920" height="70" rx="12" fill="#fff" stroke="#cdd6e6" stroke-width="2"/>
-              <rect x="60" y="122" width="90" height="46" rx="8" fill="#d2dbed"/>
-              <text x="105" y="151" font-size="15" fill="#001729" text-anchor="middle">加样孔</text>
-              <rect x="165" y="122" width="135" height="46" rx="8" fill="#94a3bf"/>
-              <text x="232" y="144" font-size="14" fill="#001729" text-anchor="middle">金标垫</text>
-              <text x="232" y="161" font-size="11" fill="#4d6b8c" text-anchor="middle">胶体金–抗生物素抗体</text>
-              <rect x="480" y="118" width="16" height="54" rx="4" fill="#6a90b4"/>
-              <text x="488" y="100" font-size="16" font-weight="700" fill="#6a90b4" text-anchor="middle">T 线</text>
-              <text x="488" y="200" font-size="13" fill="#4d6b8c" text-anchor="middle">抗 FAM 抗体</text>
-              <rect x="700" y="118" width="16" height="54" rx="4" fill="#003858"/>
-              <text x="708" y="100" font-size="16" font-weight="700" fill="#003858" text-anchor="middle">C 线</text>
-              <text x="708" y="200" font-size="13" fill="#4d6b8c" text-anchor="middle">生物素</text>
-              <rect x="850" y="122" width="90" height="46" rx="8" fill="#d2dbed"/>
-              <text x="895" y="151" font-size="15" fill="#001729" text-anchor="middle">吸水垫</text>
-              <path d="M310 232 H820" stroke="#4d6b8c" stroke-width="1.6"/>
-              <path d="M820 226 L832 232 L820 238 Z" fill="#4d6b8c"/>
-              <text x="565" y="252" font-size="13" fill="#4d6b8c" text-anchor="middle">层析方向</text>
-              <rect x="60" y="268" width="10" height="10" rx="2" fill="#6a90b4"/>
-              <text x="80" y="278" font-size="13" fill="#001729">T 线：捕获「金标–产物」复合物的 FAM 端，金颗粒富集显色，说明检出了目标产物</text>
-              <rect x="60" y="290" width="10" height="10" rx="2" fill="#003858"/>
-              <text x="80" y="300" font-size="13" fill="#001729">C 线：捕获没和产物结合的多余金标，显色就证明试纸和金标都在正常工作</text>
-            </svg>
-            <figcaption><span>图 3 · 试纸条结构</span>金标垫上的胶体金偶联抗生物素抗体，先与扩增产物的 Biotin 端结合形成「金标—产物」复合物；T 线固定抗 FAM 抗体，C 线固定生物素。结构示意，非实物照片。</figcaption>
-          </figure>
-          <h3>三态判读</h3>
-          <div class="strip-demo">
-            <figure class="strip-card">
-              <div class="strip"><span class="ln c on"></span><span class="ln t on"></span></div>
-              <figcaption><b>阳性</b><span>C 加 T 双线；登记，送上级实验室复核。</span></figcaption>
-            </figure>
-            <figure class="strip-card">
-              <div class="strip"><span class="ln c on"></span><span class="ln t"></span></div>
-              <figcaption><b>阴性</b><span>只有 C 线；记录结果，症状明显者仍需送复核。</span></figcaption>
-            </figure>
-            <figure class="strip-card">
-              <div class="strip"><span class="ln c"></span><span class="ln t on"></span></div>
-              <figcaption><b>无效</b><span>没有 C 线（或只有 T 线）；本次作废，换条重测。</span></figcaption>
-            </figure>
-          </div>
-          <div class="note warn">
-            <p class="eyebrow">边界</p>
-            <p>试纸只有 T、C 两条线，<strong>没有 IC 线</strong>，反应被抑制时条上看不出来，只能靠每批独立的 PTC／NTC／NC 反应管对照兜底。</p>
-          </div>
-          <div class="note">
-            <p class="eyebrow">这一页的收口</p>
-            <p>LAMP 把信号放大，LFD 把信号变成肉眼能看见的一条线；<strong>双标签产物是两者唯一的连接点</strong>，标记位置一错，整条链路就失效。</p>
-          </div>
-        </div>
-        <div class="content-section">
-          <h2 id="p-3">8. 原理三：用电</h2>
-          <p>面向无稳定电源的现场（海关、基层、灾区），方案用「生石灰发热包 + 60–65 ℃ 相变材料锁温片 + 保温装置 + 温度指示卡」替代电加热恒温设备。相变材料升温至 60–65 ℃ 时熔化吸热、降温时凝固放热，可将温度被动锁定在 Bst 聚合酶的工作窗口，无需人工调温、无需插电。</p>
-          <figure class="diagram">
-            <svg viewBox="0 0 1000 340" role="img" aria-label="生石灰发热包加相变材料锁温的温度曲线示意图">
-              <g font-size="13" fill="#001729">
-                <rect x="60" y="58" width="16" height="12" rx="2" fill="#003858" opacity=".28" stroke="#003858"/>
-                <text x="84" y="69">Bst 工作窗口 60–65 ℃</text>
-                <line x1="60" y1="92" x2="76" y2="92" stroke="#6a90b4" stroke-width="1.6" stroke-dasharray="5 3"/>
-                <text x="84" y="97">68 ℃：酶失活</text>
-                <line x1="60" y1="122" x2="76" y2="122" stroke="#4d6b8c" stroke-width="1.6" stroke-dasharray="5 3"/>
-                <text x="84" y="127">60 ℃：扩增不足</text>
-                <line x1="60" y1="152" x2="76" y2="152" stroke="#001729" stroke-width="3"/>
-                <text x="84" y="157">生石灰放热 + 相变锁温（示意）</text>
-                <line x1="60" y1="182" x2="76" y2="182" stroke="#94a3bf" stroke-width="2" stroke-dasharray="4 4"/>
-                <text x="84" y="187">仅发热包：易冲过 68 ℃（示意）</text>
-              </g>
-              <line x1="340" y1="280" x2="940" y2="280" stroke="#001729" stroke-width="2"/>
-              <line x1="340" y1="280" x2="340" y2="40" stroke="#001729" stroke-width="2"/>
-              <rect x="340" y="100" width="600" height="20" fill="#003858" opacity=".18"/>
-              <line x1="340" y1="88" x2="940" y2="88" stroke="#6a90b4" stroke-width="1.4" stroke-dasharray="6 4"/>
-              <line x1="340" y1="120" x2="940" y2="120" stroke="#4d6b8c" stroke-width="1.4" stroke-dasharray="6 4"/>
-              <text x="328" y="284" font-size="13" fill="#4d6b8c" text-anchor="end">20</text>
-              <text x="328" y="204" font-size="13" fill="#4d6b8c" text-anchor="end">40</text>
-              <text x="328" y="124" font-size="13" fill="#4d6b8c" text-anchor="end">60</text>
-              <text x="328" y="92" font-size="13" fill="#4d6b8c" text-anchor="end">68</text>
-              <text x="328" y="48" font-size="13" fill="#4d6b8c" text-anchor="end">80</text>
-              <text x="340" y="30" font-size="13" fill="#4d6b8c">温度（℃）</text>
-              <text x="340" y="302" font-size="13" fill="#4d6b8c" text-anchor="middle">0</text>
-              <text x="490" y="302" font-size="13" fill="#4d6b8c" text-anchor="middle">10</text>
-              <text x="640" y="302" font-size="13" fill="#4d6b8c" text-anchor="middle">20</text>
-              <text x="790" y="302" font-size="13" fill="#4d6b8c" text-anchor="middle">30</text>
-              <text x="940" y="302" font-size="13" fill="#4d6b8c" text-anchor="middle">40 min</text>
-              <path d="M340 280 C368 250 396 130 432 110 C470 104 508 112 545 108 C620 104 700 112 775 108 C820 106 855 110 885 112 L940 150" fill="none" stroke="#001729" stroke-width="3"/>
-              <path d="M340 280 C368 240 400 120 450 66 C505 52 640 58 790 60 L940 66" fill="none" stroke="#94a3bf" stroke-width="2" stroke-dasharray="4 5"/>
-              <text x="940" y="330" font-size="13" fill="#4d6b8c" text-anchor="end">示意图 · 非实测数据</text>
-            </svg>
-            <figcaption><span>图 4 · 温度曲线示意</span>相变材料把温度被动锁在 60–65 ℃；高于 68 ℃ 酶失活、低于 60 ℃ 扩增不足，因此方案设定 60–65 ℃ 维持不少于 30 分钟的工程目标，并配温度指示卡现场确认。<strong>温度—扩增曲线为本方案拟定的验证指标，本阶段未开展实测</strong>，图中曲线仅为原理示意。</figcaption>
-          </figure>
-          <div class="kv">
-            <div><b>热源</b><span>生石灰发热包：放热提供热源，替代电加热。</span></div>
-            <div><b>锁温</b><span>60–65 ℃ 相变材料锁温片：熔化吸热、凝固放热，自带恒温。</span></div>
-            <div><b>保温</b><span>保温装置维持恒温环境；反应期间不得开盖、不得取出。</span></div>
-            <div><b>确认</b><span>温度指示卡现场确认；没有温度计时，手背贴外壁可承受 2–3 秒即为约 60–65 ℃，烫得贴不住就垫一层纸巾。</span></div>
-          </div>
-        </div>
-
-        <div class="content-section">
-          <h2 id="hm-2">9. 证据口径</h2>
+        </div>        <div class="content-section">
+          <h2 id="hm-2">4. 证据口径</h2>
           <p>本项目处于设计阶段：湿实验尚未开展，所有性能数值均引自公开文献或为本方案的设计目标。全文每个数字都带等级，跨等级不得合并引用。</p>
           <div class="two-col">
             <div class="feature-panel">
@@ -1550,77 +1288,6 @@ table .row-us td{background:#eaf1fb}
     </div>
   </div>
 
-  <section class="home-section dark">
-    <div class="wrap">
-      <p class="eyebrow">INDEX · 全站索引</p>
-      <h2 id="hm-3">按答辩逻辑读一遍</h2>
-      <div class="index-map">
-        <div class="index-map-grid">
-          <a class="node node-1" href="#/">
-            <span class="node-shape"><b>项目</b><em>Project</em></span>
-            <span class="node-label"><b>项目定义</b><span>9 节 · 三大原理</span></span>
-          </a>
-          <a class="node node-2" href="#/drylab">
-            <span class="node-shape"><b>干实验</b><em>Dry Lab</em></span>
-            <span class="node-label"><b>生信闭环</b><span>靶标—引物—结构</span></span>
-          </a>
-          <a class="node node-3" href="#/wetlab">
-            <span class="node-shape"><b>湿实验</b><em>Wet Lab</em></span>
-            <span class="node-label"><b>验证设计</b><span>五步闭环</span></span>
-          </a>
-          <a class="node node-4" href="#/product">
-            <span class="node-shape"><b>产品</b><em>Product</em></span>
-            <span class="node-label"><b>说明书</b><span>十件清单 · 三态判读</span></span>
-          </a>
-          <a class="node node-5" href="#/hp">
-            <span class="node-shape"><b>HP</b><em>Human Practices</em></span>
-            <span class="node-label"><b>面向用户</b><span>六类用户 · 缺陷</span></span>
-          </a>
-          <a class="node node-6" href="#/team">
-            <span class="node-shape"><b>团队</b><em>Team</em></span>
-            <span class="node-label"><b>四个角色</b><span>分工与致谢</span></span>
-          </a>
-        </div>
-      </div>
-      <div class="explore">
-        <div class="explore-group">
-          <h3><i>01</i><span>项目</span></h3>
-          <ul>
-            <li><a href="#/" data-jump="b-1"><span>为什么是沙门氏菌</span><span>全球与中国负担、三句答案</span></a></li>
-            <li><a href="#/" data-jump="b-2"><span>现有方法的缺陷</span><span>流程层面与分子层面</span></a></li>
-            <li><a href="#/" data-jump="b-3"><span>产品定义与流程</span><span>预期用途、规格与四步操作</span></a></li>
-            <li><a href="#/" data-jump="p-1"><span>三大原理</span><span>LAMP · 试纸条 · 用电</span></a></li>
-          </ul>
-        </div>
-        <div class="explore-group">
-          <h3><i>02</i><span>实验</span></h3>
-          <ul>
-            <li><a href="#/drylab" data-jump="dl-1"><span>干实验做了什么</span><span>靶标—引物—交叉—结构—判读</span></a></li>
-            <li><a href="#/drylab" data-jump="dl-2"><span>引物与两套扩增子</span><span>五条引物序列与标记逻辑</span></a></li>
-            <li><a href="#/drylab" data-jump="dl-4"><span>扩增策略与灵敏度</span><span>设计选择、数字口径与来源</span></a></li>
-            <li><a href="#/wetlab" data-jump="wl-1"><span>湿实验如何设计</span><span>五步闭环与三层结果</span></a></li>
-          </ul>
-        </div>
-        <div class="explore-group">
-          <h3><i>03</i><span>证据与产品</span></h3>
-          <ul>
-            <li><a href="#/drylab" data-jump="dl-3"><span>特异性证据</span><span>BLAST 与交叉反应排查</span></a></li>
-            <li><a href="#/drylab" data-jump="dl-7"><span>附录 A · 生信图版</span><span>七张原始结果页</span></a></li>
-            <li><a href="#/product" data-jump="pr-5"><span>产品与说明书</span><span>十件清单、四步操作、三态判读</span></a></li>
-          </ul>
-        </div>
-        <div class="explore-group">
-          <h3><i>04</i><span>人与展望</span></h3>
-          <ul>
-            <li><a href="#/hp" data-jump="hp-1"><span>六类用户</span><span>每句原话换成一个设计</span></a></li>
-            <li><a href="#/hp" data-jump="hp-4"><span>可及性与商业化前提</span><span>成本曲线与三条路径</span></a></li>
-            <li><a href="#/hp" data-jump="hp-5"><span>我们的缺陷</span><span>湿实验四条 + 干实验七条</span></a></li>
-            <li><a href="#/team" data-jump="tm-1"><span>团队与致谢</span><span>分工、参考文献与致谢</span></a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
   <a class="page-next" href="#/drylab">
     <div class="wrap page-next-inner">
       <span class="page-next-label">Next · 下一篇</span>
@@ -1664,16 +1331,6 @@ table .row-us td{background:#eaf1fb}
           <span>最后更新：2026-12-08</span>
           <span>证据口径：in silico 为主，性能数字均为文献值或设计目标</span>
         </div>
-                <nav class="read-guide" aria-label="阅读指引">
-          <p>阅读指引</p>
-          <a data-scroll="dl-1"><i>01</i><span>干实验做了什么</span></a>
-          <a data-scroll="dl-2"><i>02</i><span>引物与两套扩增子</span></a>
-          <a data-scroll="dl-3"><i>03</i><span>特异性证据</span></a>
-          <a data-scroll="dl-4"><i>04</i><span>扩增策略与灵敏度</span></a>
-          <a data-scroll="dl-5"><i>05</i><span>干实验缺陷</span></a>
-          <a data-scroll="dl-6"><i>06</i><span>移动端判读算法</span></a>
-          <a data-scroll="dl-7"><i>07</i><span>附录 A · 生信验证图版</span></a>
-        </nav>
 
         <div class="content-section">
           <h2 id="dl-1">1. 干实验做了什么</h2>
@@ -1933,7 +1590,6 @@ table .row-us td{background:#eaf1fb}
             <p class="eyebrow">来源说明</p>
             <p>上表七行里，<strong>只有「文献检出限」一行是已发表的实测结果</strong>：Lu 2025 用 DNA 十倍系列稀释（1.5×10⁸ → 1.5×10¹ CFU/mL）测得 LAMP-AGE 与 LAMP-LFD 的 LoD 同为 1.5×10² CFU/mL，PCR 为 1.5×10⁴ CFU/mL，LAMP 灵敏约 100 倍；同批 10 株非沙门菌全阴，11 例感染粪便 + 5 例非感染粪便与电泳／荧光显色一致。本方案也是 LFD 判读，<strong>口径一致但体系不同</strong>，这行数字不能当成我们自己的 LoD。</p>
             <p>「分析灵敏度 20 copies/反应」是按 Chu 2021（<em>Genomics Inform</em> 2021;19(3):e30）的文献基准折算到本体系的设计目标——该体系为 6 引物（含 LF），本方案为 5 条不含 LF，折算值<strong>待实测</strong>。</p>
-            <p>「设计 LoD 10³–10⁴ CFU/g」与「急性期粪便菌量约 10⁵–10⁹ CFU/g」是文献量级引用，<strong>未标具体出处</strong>，正式引用前需补齐；两者相差 2 到 5 个数量级是文献量级加设计目标的推算，不是实测。</p>
             <p>其余各行（特异性 52/37、全程约 43 分钟、T/C 批内 CV &lt; 10%、NTC 全阴）都是设计目标或待实测项：湿实验 panel 尚未执行，冻干稳定性、温度窗口、钩状效应与手机阈值标定一律标「待实测」。</p>
           </div>
           <p class="source">表中数字不得跨等级合并引用。</p>
@@ -2158,13 +1814,6 @@ table .row-us td{background:#eaf1fb}
           <span>最后更新：2026-12-08</span>
           <span>阶段：理论方案设计，未开展实际操作</span>
         </div>
-        <nav class="read-guide" aria-label="阅读指引">
-          <p>阅读指引</p>
-          <a data-scroll="wl-1"><i>01</i><span>湿实验如何设计</span></a>
-          <a data-scroll="wl-2"><i>02</i><span>湿实验结果（三层）</span></a>
-          <a data-scroll="wl-3"><i>03</i><span>从实验室到便携包</span></a>
-          <a data-scroll="wl-4"><i>04</i><span>湿实验相关缺陷</span></a>
-        </nav>
 
         <div class="note warn">
           <p class="eyebrow">口径说明</p>
@@ -2199,8 +1848,241 @@ table .row-us td{background:#eaf1fb}
           <p class="source">以上为理论设计的验证路径，尚未执行；D1–D4 为后续实施阶段的验证计划。</p>
         </div>
 
+        
         <div class="content-section">
-          <h2 id="wl-2">2. 湿实验结果：按证据来源分三层</h2>
+          <h2 id="p-1">2. 原理一：LAMP 恒温扩增</h2>
+          <p>在恒温条件下，五条引物把 hilA 的一小段序列放大成带双标签的产物。Bst DNA 聚合酶在 60–65 ℃ 恒温下做链置换扩增，不需要反复升降温，因此不需要精密 PCR 仪。</p>
+          <div class="card-grid">
+            <div class="info-card">
+              <i>靶标</i>
+              <h3>hilA（1–1679 bp）</h3>
+              <p>沙门氏菌核心调控基因，引物特异识别它的保守区；全库比对 94 条显著命中全部是 Salmonella enterica。</p>
+            </div>
+            <div class="info-card">
+              <i>五引物 · 6 个区域</i>
+              <h3>F3 / B3 / FIP / BIP / LB</h3>
+              <p>F3、B3 是外引物；FIP、BIP 是内引物（分别含 F1c–F2 与 B1c–B2 两段）；LB 是环引物。五条合计识别靶基因 6 个区域。</p>
+            </div>
+            <div class="info-card">
+              <i>放大机制</i>
+              <h3>茎环 + 环引物</h3>
+              <p>内引物形成茎环结构，环引物 LB 再提供一个合成起始位点加速反应，产物反复形成茎环状多拷贝，信号指数放大。</p>
+            </div>
+          </div>
+
+          <figure class="diagram">
+            <svg viewBox="0 0 1000 400" role="img" aria-label="hilA 靶区与五引物识别位点示意图">
+              <text x="60" y="34" font-size="15" fill="#4d6b8c">hilA 全基因（1–1679 bp）</text>
+              <line x1="60" y1="60" x2="940" y2="60" stroke="#cdd6e6" stroke-width="2"/>
+              <text x="60" y="82" font-size="13" fill="#4d6b8c">1</text>
+              <text x="940" y="82" font-size="13" fill="#4d6b8c" text-anchor="end">1679</text>
+              <rect x="188" y="50" width="95" height="20" rx="4" fill="#003858" opacity=".28" stroke="#003858"/>
+              <text x="196" y="104" font-size="14" fill="#003858">靶区 245–426 bp</text>
+              <path d="M188 70 L60 140" stroke="#cdd6e6" stroke-dasharray="4 4"/>
+              <path d="M283 70 L940 140" stroke="#cdd6e6" stroke-dasharray="4 4"/>
+
+              <text x="60" y="128" font-size="15" fill="#4d6b8c">靶区放大（182 bp，坐标取自 Primer-BLAST 结果）</text>
+              <line x1="60" y1="170" x2="940" y2="170" stroke="#001729" stroke-width="2"/>
+              <rect x="60" y="158" width="92" height="24" rx="5" fill="#001729"/>
+              <text x="106" y="175" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">F3</text>
+              <rect x="157" y="158" width="87" height="24" rx="5" fill="#003858"/>
+              <text x="200" y="175" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">F2</text>
+              <rect x="270" y="158" width="160" height="24" rx="5" fill="#fff" stroke="#4d6b8c" stroke-dasharray="5 4"/>
+              <text x="350" y="175" font-size="13" fill="#4d6b8c" text-anchor="middle">F1（示意）</text>
+              <rect x="520" y="158" width="180" height="24" rx="5" fill="#fff" stroke="#4d6b8c" stroke-dasharray="5 4"/>
+              <text x="610" y="175" font-size="13" fill="#4d6b8c" text-anchor="middle">B1（示意）</text>
+              <rect x="742" y="158" width="96" height="24" rx="5" fill="#003858"/>
+              <text x="790" y="175" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">B2</text>
+              <rect x="853" y="158" width="82" height="24" rx="5" fill="#001729"/>
+              <text x="894" y="175" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">B3</text>
+
+              <path d="M60 196 V204 H935 V196" fill="none" stroke="#6a90b4" stroke-width="1.6"/>
+              <text x="497" y="226" font-size="14" fill="#6a90b4" text-anchor="middle">外引物产物 F3–B3：182 bp · 查跨物种风险</text>
+              <path d="M157 242 V250 H838 V242" fill="none" stroke="#001729" stroke-width="1.6"/>
+              <text x="497" y="272" font-size="14" fill="#001729" text-anchor="middle">内引物核心区 F2–B2：142 bp · 判属内保守</text>
+
+              <text x="60" y="316" font-size="15" font-weight="700" fill="#001729">FIP</text>
+              <rect x="110" y="300" width="92" height="22" rx="5" fill="#001729"/>
+              <text x="156" y="316" font-size="13" fill="#fff" text-anchor="middle">F1c</text>
+              <rect x="208" y="300" width="92" height="22" rx="5" fill="#003858"/>
+              <text x="254" y="316" font-size="13" fill="#fff" text-anchor="middle">F2</text>
+              <text x="320" y="316" font-size="14" fill="#4d6b8c">40 nt · 5′ 端 Biotin · 内引物（正向嵌合）</text>
+
+              <text x="60" y="346" font-size="15" font-weight="700" fill="#001729">BIP</text>
+              <rect x="110" y="330" width="92" height="22" rx="5" fill="#001729"/>
+              <text x="156" y="346" font-size="13" fill="#fff" text-anchor="middle">B1c</text>
+              <rect x="208" y="330" width="92" height="22" rx="5" fill="#003858"/>
+              <text x="254" y="346" font-size="13" fill="#fff" text-anchor="middle">B2</text>
+              <text x="320" y="346" font-size="14" fill="#4d6b8c">41 nt · 无标记 · 内引物（反向嵌合）</text>
+
+              <text x="60" y="376" font-size="15" font-weight="700" fill="#001729">LB</text>
+              <rect x="110" y="360" width="190" height="22" rx="5" fill="#fff" stroke="#6a90b4" stroke-dasharray="5 4"/>
+              <text x="205" y="376" font-size="13" fill="#6a90b4" text-anchor="middle">环引物（位置示意）</text>
+              <text x="320" y="376" font-size="14" fill="#4d6b8c">17 nt · 5′ 端 FAM · 加速茎环扩增</text>
+            </svg>
+            <figcaption><span>图 2 · 引物图谱</span>F3（245–264）、F2（265–283）、B2（386–406）、B3（409–426）的坐标取自 Primer-BLAST 结果页（图版 A-1、A-7）；F1、B1 与 LB 的位置为示意，不代表实测坐标。FIP 等于 F1c 加 F2，BIP 等于 B1c 加 B2，连字符前是与模板反义配对的 F1c／B1c 段。</figcaption>
+          </figure>
+
+          <h3>反应体系（25 μL）</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="nowrap">项目</th>
+                  <th class="nowrap">取值</th>
+                  <th>说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="nowrap"><strong>引物配比</strong></td>
+                  <td class="nowrap">16 : 16 : 2 : 2 : 4</td>
+                  <td>FIP : BIP : F3 : B3 : LB</td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>内引物终浓度</strong></td>
+                  <td class="nowrap">FIP、BIP 各 1.6 μM</td>
+                  <td>嵌合结构，负责茎环起始与双标掺入</td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>外引物终浓度</strong></td>
+                  <td class="nowrap">F3、B3 各 0.2 μM</td>
+                  <td>只负责起始扩增和界定产物长度，不带标记</td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>环引物终浓度</strong></td>
+                  <td class="nowrap">LB 0.4 μM</td>
+                  <td>5′ 端标 FAM</td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>Bst DNA 聚合酶</strong></td>
+                  <td class="nowrap">0.5 μL</td>
+                  <td>按 CoA 比活折算为 8 U；酶活以该批 CoA 为准</td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>温控</strong></td>
+                  <td class="nowrap">60–65 ℃ ≥ 30 分钟</td>
+                  <td>终版验收指标；落地方案按 63 ℃ × 30 分钟执行，文献 65 ℃ × 40 分钟仅作对照</td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>双标掺入</strong></td>
+                  <td class="nowrap">Biotin + FAM</td>
+                  <td>FIP 的 5′ 端标 Biotin，环引物 LB 的 5′ 端标 FAM，双标在同一管内一步掺入</td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>对照</strong></td>
+                  <td class="nowrap">NTC</td>
+                  <td>方案设阴性对照；防污染靠 UNG / dUTP 加免开盖封闭体系</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note">
+            <p class="eyebrow">这一页的收口</p>
+            <p>LAMP 负责放大，把现场样本里极少的 hilA 拷贝放大到试纸能识别的量；<strong>它解决的是灵敏度，不是特异性</strong>。特异性要由引物比对来讲。</p>
+          </div>
+        </div>
+        <div class="content-section">
+          <h2 id="p-2">3. 原理二：试纸条</h2>
+          <p>这一页讲清「两条线各抓谁」。载体是 LFD 试纸条，标记物是胶体金；判读规则只有三态。</p>
+          <figure class="diagram">
+            <svg viewBox="0 0 1000 310" role="img" aria-label="侧流试纸条结构与两条线捕获对象示意图">
+              <rect x="40" y="110" width="920" height="70" rx="12" fill="#fff" stroke="#cdd6e6" stroke-width="2"/>
+              <rect x="60" y="122" width="90" height="46" rx="8" fill="#d2dbed"/>
+              <text x="105" y="151" font-size="15" fill="#001729" text-anchor="middle">加样孔</text>
+              <rect x="165" y="122" width="135" height="46" rx="8" fill="#94a3bf"/>
+              <text x="232" y="144" font-size="14" fill="#001729" text-anchor="middle">金标垫</text>
+              <text x="232" y="161" font-size="11" fill="#4d6b8c" text-anchor="middle">胶体金–抗生物素抗体</text>
+              <rect x="480" y="118" width="16" height="54" rx="4" fill="#6a90b4"/>
+              <text x="488" y="100" font-size="16" font-weight="700" fill="#6a90b4" text-anchor="middle">T 线</text>
+              <text x="488" y="200" font-size="13" fill="#4d6b8c" text-anchor="middle">抗 FAM 抗体</text>
+              <rect x="700" y="118" width="16" height="54" rx="4" fill="#003858"/>
+              <text x="708" y="100" font-size="16" font-weight="700" fill="#003858" text-anchor="middle">C 线</text>
+              <text x="708" y="200" font-size="13" fill="#4d6b8c" text-anchor="middle">生物素</text>
+              <rect x="850" y="122" width="90" height="46" rx="8" fill="#d2dbed"/>
+              <text x="895" y="151" font-size="15" fill="#001729" text-anchor="middle">吸水垫</text>
+              <path d="M310 232 H820" stroke="#4d6b8c" stroke-width="1.6"/>
+              <path d="M820 226 L832 232 L820 238 Z" fill="#4d6b8c"/>
+              <text x="565" y="252" font-size="13" fill="#4d6b8c" text-anchor="middle">层析方向</text>
+              <rect x="60" y="268" width="10" height="10" rx="2" fill="#6a90b4"/>
+              <text x="80" y="278" font-size="13" fill="#001729">T 线：捕获「金标–产物」复合物的 FAM 端，金颗粒富集显色，说明检出了目标产物</text>
+              <rect x="60" y="290" width="10" height="10" rx="2" fill="#003858"/>
+              <text x="80" y="300" font-size="13" fill="#001729">C 线：捕获没和产物结合的多余金标，显色就证明试纸和金标都在正常工作</text>
+            </svg>
+            <figcaption><span>图 3 · 试纸条结构</span>金标垫上的胶体金偶联抗生物素抗体，先与扩增产物的 Biotin 端结合形成「金标—产物」复合物；T 线固定抗 FAM 抗体，C 线固定生物素。结构示意，非实物照片。</figcaption>
+          </figure>
+          <h3>三态判读</h3>
+          <div class="strip-demo">
+            <figure class="strip-card">
+              <div class="strip"><span class="ln c on"></span><span class="ln t on"></span></div>
+              <figcaption><b>阳性</b><span>C 加 T 双线；登记，送上级实验室复核。</span></figcaption>
+            </figure>
+            <figure class="strip-card">
+              <div class="strip"><span class="ln c on"></span><span class="ln t"></span></div>
+              <figcaption><b>阴性</b><span>只有 C 线；记录结果，症状明显者仍需送复核。</span></figcaption>
+            </figure>
+            <figure class="strip-card">
+              <div class="strip"><span class="ln c"></span><span class="ln t on"></span></div>
+              <figcaption><b>无效</b><span>没有 C 线（或只有 T 线）；本次作废，换条重测。</span></figcaption>
+            </figure>
+          </div>
+          <div class="note warn">
+            <p class="eyebrow">边界</p>
+            <p>试纸只有 T、C 两条线，<strong>没有 IC 线</strong>，反应被抑制时条上看不出来，只能靠每批独立的 PTC／NTC／NC 反应管对照兜底。</p>
+          </div>
+          <div class="note">
+            <p class="eyebrow">这一页的收口</p>
+            <p>LAMP 把信号放大，LFD 把信号变成肉眼能看见的一条线；<strong>双标签产物是两者唯一的连接点</strong>，标记位置一错，整条链路就失效。</p>
+          </div>
+        </div>
+        <div class="content-section">
+          <h2 id="p-3">4. 原理三：用电</h2>
+          <p>面向无稳定电源的现场（海关、基层、灾区），方案用「生石灰发热包 + 60–65 ℃ 相变材料锁温片 + 保温装置 + 温度指示卡」替代电加热恒温设备。相变材料升温至 60–65 ℃ 时熔化吸热、降温时凝固放热，可将温度被动锁定在 Bst 聚合酶的工作窗口，无需人工调温、无需插电。</p>
+          <figure class="diagram">
+            <svg viewBox="0 0 1000 340" role="img" aria-label="生石灰发热包加相变材料锁温的温度曲线示意图">
+              <g font-size="13" fill="#001729">
+                <rect x="60" y="58" width="16" height="12" rx="2" fill="#003858" opacity=".28" stroke="#003858"/>
+                <text x="84" y="69">Bst 工作窗口 60–65 ℃</text>
+                <line x1="60" y1="92" x2="76" y2="92" stroke="#6a90b4" stroke-width="1.6" stroke-dasharray="5 3"/>
+                <text x="84" y="97">68 ℃：酶失活</text>
+                <line x1="60" y1="122" x2="76" y2="122" stroke="#4d6b8c" stroke-width="1.6" stroke-dasharray="5 3"/>
+                <text x="84" y="127">60 ℃：扩增不足</text>
+                <line x1="60" y1="152" x2="76" y2="152" stroke="#001729" stroke-width="3"/>
+                <text x="84" y="157">生石灰放热 + 相变锁温（示意）</text>
+                <line x1="60" y1="182" x2="76" y2="182" stroke="#94a3bf" stroke-width="2" stroke-dasharray="4 4"/>
+                <text x="84" y="187">仅发热包：易冲过 68 ℃（示意）</text>
+              </g>
+              <line x1="340" y1="280" x2="940" y2="280" stroke="#001729" stroke-width="2"/>
+              <line x1="340" y1="280" x2="340" y2="40" stroke="#001729" stroke-width="2"/>
+              <rect x="340" y="100" width="600" height="20" fill="#003858" opacity=".18"/>
+              <line x1="340" y1="88" x2="940" y2="88" stroke="#6a90b4" stroke-width="1.4" stroke-dasharray="6 4"/>
+              <line x1="340" y1="120" x2="940" y2="120" stroke="#4d6b8c" stroke-width="1.4" stroke-dasharray="6 4"/>
+              <text x="328" y="284" font-size="13" fill="#4d6b8c" text-anchor="end">20</text>
+              <text x="328" y="204" font-size="13" fill="#4d6b8c" text-anchor="end">40</text>
+              <text x="328" y="124" font-size="13" fill="#4d6b8c" text-anchor="end">60</text>
+              <text x="328" y="92" font-size="13" fill="#4d6b8c" text-anchor="end">68</text>
+              <text x="328" y="48" font-size="13" fill="#4d6b8c" text-anchor="end">80</text>
+              <text x="340" y="30" font-size="13" fill="#4d6b8c">温度（℃）</text>
+              <text x="340" y="302" font-size="13" fill="#4d6b8c" text-anchor="middle">0</text>
+              <text x="490" y="302" font-size="13" fill="#4d6b8c" text-anchor="middle">10</text>
+              <text x="640" y="302" font-size="13" fill="#4d6b8c" text-anchor="middle">20</text>
+              <text x="790" y="302" font-size="13" fill="#4d6b8c" text-anchor="middle">30</text>
+              <text x="940" y="302" font-size="13" fill="#4d6b8c" text-anchor="middle">40 min</text>
+              <path d="M340 280 C368 250 396 130 432 110 C470 104 508 112 545 108 C620 104 700 112 775 108 C820 106 855 110 885 112 L940 150" fill="none" stroke="#001729" stroke-width="3"/>
+              <path d="M340 280 C368 240 400 120 450 66 C505 52 640 58 790 60 L940 66" fill="none" stroke="#94a3bf" stroke-width="2" stroke-dasharray="4 5"/>
+              <text x="940" y="330" font-size="13" fill="#4d6b8c" text-anchor="end">示意图 · 非实测数据</text>
+            </svg>
+            <figcaption><span>图 4 · 温度曲线示意</span>相变材料把温度被动锁在 60–65 ℃；高于 68 ℃ 酶失活、低于 60 ℃ 扩增不足，因此方案设定 60–65 ℃ 维持不少于 30 分钟的工程目标，并配温度指示卡现场确认。<strong>温度—扩增曲线为本方案拟定的验证指标，本阶段未开展实测</strong>，图中曲线仅为原理示意。</figcaption>
+          </figure>
+          <div class="kv">
+            <div><b>热源</b><span>生石灰发热包：放热提供热源，替代电加热。</span></div>
+            <div><b>锁温</b><span>60–65 ℃ 相变材料锁温片：熔化吸热、凝固放热，自带恒温。</span></div>
+            <div><b>保温</b><span>保温装置维持恒温环境；反应期间不得开盖、不得取出。</span></div>
+            <div><b>确认</b><span>温度指示卡现场确认；没有温度计时，手背贴外壁可承受 2–3 秒即为约 60–65 ℃，烫得贴不住就垫一层纸巾。</span></div>
+          </div>
+        </div>
+<div class="content-section">
+          <h2 id="wl-2">5. 湿实验结果：按证据来源分三层</h2>
           <p>本阶段未进行湿实验操作，以下为文献依据与设计预期，均非本团队实测结果。</p>
           <div class="table-wrap">
             <table>
@@ -2237,7 +2119,7 @@ table .row-us td{background:#eaf1fb}
         </div>
 
         <div class="content-section">
-          <h2 id="wl-3">3. 从实验室到便携包</h2>
+          <h2 id="wl-3">6. 从实验室到便携包</h2>
           <p>方案将实验室流程逐项转化为现场可用的便携包设计，重点展示从实验室方法到现场适配的改进过程。以下均为理论设计，尚未实际制作或验证。</p>
           <div class="table-wrap">
             <table>
@@ -2299,7 +2181,7 @@ table .row-us td{background:#eaf1fb}
         </div>
 
         <div class="content-section">
-          <h2 id="wl-4">4. 湿实验相关缺陷</h2>
+          <h2 id="wl-4">7. 湿实验相关缺陷</h2>
           <ol class="route">
             <li>
               <b>无内控线（IC）</b>
@@ -2370,15 +2252,6 @@ table .row-us td{background:#eaf1fb}
         <div class="meta-line">
           <span>最后更新：2026-12-08</span>
         </div>
-        <nav class="read-guide" aria-label="阅读指引">
-          <p>阅读指引</p>
-          <a data-scroll="pr-1"><i>01</i><span>规格与预期用途</span></a>
-          <a data-scroll="pr-2"><i>02</i><span>包装清单十件</span></a>
-          <a data-scroll="pr-3"><i>03</i><span>储存条件</span></a>
-          <a data-scroll="pr-4"><i>04</i><span>四步操作</span></a>
-          <a data-scroll="pr-5"><i>05</i><span>结果判定</span></a>
-          <a data-scroll="pr-6"><i>06</i><span>红线、手机判读与常见问题</span></a>
-        </nav>
 
         <div class="content-section">
           <h2 id="pr-1">1. 规格、预期用途与开始前须知</h2>
@@ -2631,15 +2504,6 @@ table .row-us td{background:#eaf1fb}
         <div class="meta-line">
           <span>最后更新：2026-12-08</span>
         </div>
-        <nav class="read-guide" aria-label="阅读指引">
-          <p>阅读指引</p>
-          <a data-scroll="hp-1"><i>01</i><span>六类用户与设计转化</span></a>
-          <a data-scroll="hp-2"><i>02</i><span>判读与边界</span></a>
-          <a data-scroll="hp-3"><i>03</i><span>说明书防错清单</span></a>
-          <a data-scroll="hp-4"><i>04</i><span>可及性与商业化前提</span></a>
-          <a data-scroll="hp-5"><i>05</i><span>我们的缺陷</span></a>
-          <a data-scroll="hp-6"><i>06</i><span>后续验证计划</span></a>
-        </nav>
 
         <div class="content-section">
           <h2 id="hp-1">1. 面向用户</h2>
@@ -3027,12 +2891,6 @@ table .row-us td{background:#eaf1fb}
         <div class="meta-line">
           <span>最后更新：2026-12-08</span>
         </div>
-        <nav class="read-guide" aria-label="阅读指引">
-          <p>阅读指引</p>
-          <a data-scroll="tm-1"><i>01</i><span>团队分工</span></a>
-          <a data-scroll="tm-3"><i>02</i><span>参考文献</span></a>
-          <a data-scroll="tm-4"><i>03</i><span>说明与致谢</span></a>
-        </nav>
 
         <div class="content-section">
           <h2 id="tm-1">1. 团队分工</h2>
@@ -3138,10 +2996,6 @@ table .row-us td{background:#eaf1fb}
             <li><i>NCBI BLAST / Primer-BLAST。</i>附录 A 图版 A-1 至 A-7 的原始结果页（未经裁剪与修饰）。</li>
             <li><i>REASSURED 框架（WHO/TDR）。</i>本页八项自评所用的评估框架。</li>
           </ol>
-          <div class="note warn">
-            <p class="eyebrow">出处待补</p>
-            <p>「急性期粪便菌量约 10⁵–10⁹ CFU/g」与「设计 LoD 10³–10⁴ CFU/g」为文献量级引用，未标具体出处；正式引用前需补齐。</p>
-          </div>
         </div>
 
         <div class="content-section">
@@ -3169,7 +3023,7 @@ table .row-us td{background:#eaf1fb}
     <div class="wrap page-next-inner">
       <span class="page-next-label">Next · 下一篇</span>
       <strong>回到首页：项目定义</strong>
-      <em>九节正文、三大原理与证据口径</em>
+      <em>六节正文、两条原理与证据口径</em>
       <i>&#8594;</i>
     </div>
   </a>
@@ -3319,6 +3173,152 @@ table .row-us td{background:#eaf1fb}
     });
   }
 
+  var revealObserver=null;
+  var TICKER_WORDS=['LAMP 恒温扩增','hilA 靶标','胶体金试纸条','60–65 ℃ 锁温','43 分钟现场快检','免提取不开盖','无仪器肉眼判读','筛查 ≠ 确诊'];
+
+  /* 标题逐字拆分为遮罩上浮结构 */
+  function splitHeadings(root){
+    var heads=root.querySelectorAll('.home-banner h1,.page-hero h1,.content-section>h2');
+    Array.prototype.forEach.call(heads,function(h){
+      if(h.dataset.split) return;
+      h.dataset.split='1';
+      var walker=document.createTreeWalker(h,NodeFilter.TEXT_NODE);
+      var nodes=[];
+      while(walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function(n){
+        var text=n.textContent;
+        if(!text) return;
+        var frag=document.createDocumentFragment();
+        Array.prototype.forEach.call(text,function(ch){
+          if(ch===' '){ frag.appendChild(document.createTextNode('\u00A0')); return; }
+          var c=document.createElement('span');c.className='ch';
+          var i=document.createElement('span');i.className='chi';i.textContent=ch;
+          c.appendChild(i);frag.appendChild(c);
+        });
+        n.parentNode.replaceChild(frag,n);
+      });
+      h.querySelectorAll('.chi').forEach(function(chi,i){chi.style.animationDelay=(i*0.035)+'s';});
+    });
+  }
+
+  /* Hero 底部关键词跑马灯 */
+  function buildTicker(root){
+    var hero=root.querySelector('.home-banner,.page-hero');
+    if(!hero||hero.querySelector('.ticker')) return;
+    var t=document.createElement('div');t.className='ticker';
+    var track=document.createElement('div');track.className='ticker-track';
+    var words=TICKER_WORDS.concat(TICKER_WORDS);
+    words.forEach(function(w){var s=document.createElement('span');s.textContent=w;track.appendChild(s);});
+    t.appendChild(track);hero.appendChild(t);
+  }
+
+  function setupReveal(){
+    var v=activeView||views[0];
+    if(revealObserver){revealObserver.disconnect();revealObserver=null;}
+    splitHeadings(v);
+    buildTicker(v);
+    v.querySelectorAll('.rv-on,.rv-grid,.rv-left,.rv-right,.rv-zoom,.rv-flip,.rv-fig').forEach(function(el){
+      el.classList.remove('rv-on','rv-grid','rv-left','rv-right','rv-zoom','rv-flip','rv-fig');
+    });
+    var targets=[];
+    var variants=['rv-left','rv-right','rv-zoom','rv-flip'];
+    var secs=v.querySelectorAll('.content-section');
+    secs.forEach(function(sec,si){
+      var v=variants[si%variants.length];
+      if(v){sec.classList.add(v);}
+      targets.push(sec);
+      sec.querySelectorAll('.card-grid,.stats,.flow,.strip-demo,.kv,.role-grid,.figgrid').forEach(function(g){
+        g.classList.add('rv-grid');
+      });
+    });
+    v.querySelectorAll('.note,.table-wrap,.figure-media,.diagram,.route li').forEach(function(el){
+      targets.push(el);
+    });
+    v.querySelectorAll('.figure-media img,.diagram img,.figgrid img,.figure-media,.diagram').forEach(function(el){
+      el.classList.add('rv-fig');
+      targets.push(el);
+    });
+    v.querySelectorAll('.two-col > *').forEach(function(p,i){
+      p.classList.add(i%2?'rv-right':'rv-left');
+      targets.push(p);
+    });
+    var hero=v.querySelector('.home-banner,.page-hero');
+    if(hero){
+      if(!hero.querySelector('.hero-dots')){
+        var d1=document.createElement('span'); d1.className='hero-dots';
+        var d2=document.createElement('span'); d2.className='hero-dots two';
+        hero.appendChild(d1); hero.appendChild(d2);
+      }
+      hero.querySelectorAll('.eyebrow,h1,.lead,.button-row,.hero-visual').forEach(function(el){
+        targets.push(el);
+      });
+    }
+    if(reduceNow()){
+      targets.forEach(function(t){t.classList.add('rv-on');});
+      return;
+    }
+    revealObserver=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('rv-on');
+          revealObserver.unobserve(e.target);
+        }
+      });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.12});
+    targets.forEach(function(t){revealObserver.observe(t);});
+  }
+
+  /* 卡片：鼠标追光 + 轻微 3D 倾斜 */
+  function initSpotlight(){
+    if(reduceNow()) return;
+    var cards=document.querySelectorAll('.info-card,.feature-panel,.strip-card,.kit-item,.role-card');
+    Array.prototype.forEach.call(cards,function(card){
+      card.classList.add('spot');
+      var raf=0;
+      card.addEventListener('pointermove',function(e){
+        var r=card.getBoundingClientRect();
+        var x=e.clientX-r.left,y=e.clientY-r.top;
+        card.style.setProperty('--mx',x+'px');
+        card.style.setProperty('--my',y+'px');
+        if(raf) return;
+        raf=requestAnimationFrame(function(){
+          var rx=((y/r.height)-.5)*-2.5, ry=((x/r.width)-.5)*2.5;
+          card.style.transform='perspective(900px) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) translateY(-4px)';
+          raf=0;
+        });
+      });
+      card.addEventListener('pointerleave',function(){card.style.transform='';});
+    });
+  }
+
+  /* Hero 背景光晕随滚动轻微视差 */
+  function initParallax(){
+    if(reduceNow()) return;
+    var blobs=Array.prototype.slice.call(document.querySelectorAll('.hero-blob'));
+    function onP(){
+      var y=window.scrollY||0;
+      blobs.forEach(function(b){ b.style.translate='0 '+(y*0.06)+'px'; });
+    }
+    window.addEventListener('scroll',onP,{passive:true});
+    onP();
+  }
+
+  /* 按钮磁吸：跟随指针轻微位移 */
+  function initMagnetic(){
+    if(reduceNow()) return;
+    var btns=Array.prototype.slice.call(document.querySelectorAll('.button-row a,.nav-cta'));
+    btns.forEach(function(btn){
+      btn.style.transition='transform .28s var(--ease-exp)';
+      btn.addEventListener('pointermove',function(e){
+        var r=btn.getBoundingClientRect();
+        var x=(e.clientX-r.left-r.width/2)*.18;
+        var y=(e.clientY-r.top-r.height/2)*.28;
+        btn.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
+      });
+      btn.addEventListener('pointerleave',function(){btn.style.transform='';});
+    });
+  }
+
   function render(){
     var route = currentRoute();
     var target = null;
@@ -3334,6 +3334,7 @@ table .row-us td{background:#eaf1fb}
     });
     document.title = titles[route] || titles['/'];
     buildToc(target);
+    setupReveal();
     closeNav();
     window.scrollTo(0, 0);
     updateProgress();
@@ -3618,7 +3619,10 @@ table .row-us td{background:#eaf1fb}
   addFooterWord();
   setupGears();
   setupQuoteMarq();
+  initSpotlight();
   render();
+  initParallax();
+  initMagnetic();
 })();
 </script>
 </body>
