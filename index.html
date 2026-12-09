@@ -357,6 +357,8 @@ table .row-us td{background:#eaf1fb}
 .figure-media img{width:100%;height:auto;background:#fff}
 .figure-media figcaption{padding:1.2rem 1.6rem 1.4rem;color:var(--muted);font-size:.9rem;line-height:1.8}
 .figure-media figcaption span{display:block;margin-bottom:.4rem;color:var(--steel);font-family:var(--mono);font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.figure-media figcaption p.fig-ref{margin-top:.55rem;padding-top:.55rem;border-top:1px dashed var(--line);color:var(--ink);font-size:.85rem;line-height:1.75}
+.figure-media figcaption p.fig-ref::before{content:"对应正文 · ";color:var(--steel);font-weight:700}
 .figure-media.narrow{max-width:780px}
 
 /* ===== 提示条 ===== */
@@ -1630,85 +1632,51 @@ table .row-us td{background:#eaf1fb}
             <summary><i>图 A-1</i><span>F3/B3 引物 Primer-BLAST 特异性预测结果（外引物对，预期产物 182 bp）</span><em>点击展开原图</em></summary>
             <figure class="figure-media">
               <img src="assets/a1-f3b3-primerblast.jpg" alt="F3/B3 引物 Primer-BLAST 特异性预测结果页截图">
-              <figcaption><span>图 A-1 · 外引物对</span>模板为 Salmonella enterica serovar Typhimurium str. LT2（range 1–1679）。页面提示「Primers may not be specific…」，并在人源 ARID1A 上检出 1542 bp 的潜在产物；F3／B3 自身产物 182 bp，Tm 54.27 / 53.30 ℃。</figcaption>
+              <figcaption><span>图 A-1 · 外引物对</span>模板为 Salmonella enterica serovar Typhimurium str. LT2（range 1–1679）。页面提示「Primers may not be specific…」，并在人源 ARID1A 上检出 1542 bp 的潜在产物；F3／B3 自身产物 182 bp，Tm 54.27 / 53.30 ℃。<p class="fig-ref">支撑「外引物产物 182 bp」的判断；ARID1A 1542 bp 潜在产物因长度远超 LAMP 有效扩增范围，判为不构成实际交叉风险，是短引物同源噪声判断的直接证据。</p></figcaption>
             </figure>
           </details>
           <details class="fig-details">
             <summary><i>图 A-2</i><span>F3 引物 BLAST 比对结果</span><em>点击展开原图</em></summary>
             <figure class="figure-media">
               <img src="assets/a2-f3-blastn.jpg" alt="F3 引物 blastn 比对结果页截图">
-              <figcaption><span>图 A-2 · 单条引物</span>Query Length 20，命中以 Salmonella enterica 各血清型为主。</figcaption>
+              <figcaption><span>图 A-2 · 单条引物</span>Query Length 20，命中以 Salmonella enterica 各血清型为主。<p class="fig-ref">支撑 F3 单条引物的比对结论，命中以沙门氏菌各血清型为主。</p></figcaption>
             </figure>
           </details>
           <details class="fig-details">
             <summary><i>图 A-3</i><span>B3 引物 BLAST 比对结果</span><em>点击展开原图</em></summary>
             <figure class="figure-media">
               <img src="assets/a3-b3-blastn.jpg" alt="B3 引物 blastn 比对结果页截图">
-              <figcaption><span>图 A-3 · 单条引物</span>Query Length 18，顶部出现鱼类（Tinca tinca、Pimephales promelas）、昆虫（Oxybelus uniglumis）与 Pseudomonas 等非靶同源，随后为沙门氏菌——属短引物比对的常见噪声。</figcaption>
+              <figcaption><span>图 A-3 · 单条引物</span>Query Length 18，顶部出现鱼类（Tinca tinca、Pimephales promelas）、昆虫（Oxybelus uniglumis）与 Pseudomonas 等非靶同源，随后为沙门氏菌——属短引物比对的常见噪声。<p class="fig-ref">支撑 B3 单条引物的比对结论；鱼类、昆虫等非靶物种同源属短引物比对的常见噪声。</p></figcaption>
             </figure>
           </details>
           <details class="fig-details">
             <summary><i>图 A-4</i><span>hilA-BIP 引物 BLAST 比对结果</span><em>点击展开原图</em></summary>
             <figure class="figure-media">
               <img src="assets/a4-hilA-BIP-blastn.jpg" alt="hilA-BIP 引物 BLAST 比对结果页截图">
-              <figcaption><span>图 A-4 · 复合引物</span>Query Length 41，数据库中未检出显著同源序列（No significant similarity found）。</figcaption>
+              <figcaption><span>图 A-4 · 复合引物</span>Query Length 41，数据库中未检出显著同源序列（No significant similarity found）。<p class="fig-ref">支撑 BIP 复合引物在数据库中未检出显著同源序列的结论。</p></figcaption>
             </figure>
           </details>
           <details class="fig-details">
             <summary><i>图 A-5</i><span>hilA-FIP 引物 BLAST 比对结果</span><em>点击展开原图</em></summary>
             <figure class="figure-media">
               <img src="assets/a5-hilA-FIP-blastn.jpg" alt="hilA-FIP 引物 BLAST 比对结果页截图">
-              <figcaption><span>图 A-5 · 复合引物</span>Query Length 40，数据库中未检出显著同源序列（No significant similarity found）。</figcaption>
+              <figcaption><span>图 A-5 · 复合引物</span>Query Length 40，数据库中未检出显著同源序列（No significant similarity found）。<p class="fig-ref">支撑 FIP 复合引物在数据库中未检出显著同源序列的结论。</p></figcaption>
             </figure>
           </details>
           <details class="fig-details">
             <summary><i>图 A-6</i><span>hilA-LB 引物 BLAST 比对结果</span><em>点击展开原图</em></summary>
             <figure class="figure-media">
               <img src="assets/a6-hilA-LB-blastn.jpg" alt="hilA-LB 环引物 BLAST 比对结果页截图">
-              <figcaption><span>图 A-6 · 环引物</span>Query Length 17，靶标匹配良好，同时存在其他物种同源。</figcaption>
+              <figcaption><span>图 A-6 · 环引物</span>Query Length 17，靶标匹配良好，同时存在其他物种同源。<p class="fig-ref">支撑 LB 环引物靶标匹配良好、同时存在其他物种同源的判断。</p></figcaption>
             </figure>
           </details>
           <details class="fig-details">
             <summary><i>图 A-7</i><span>Primer-BLAST 特异性验证结果（内引物核心区 F2/B2，预期产物 142 bp）</span><em>点击展开原图</em></summary>
             <figure class="figure-media">
               <img src="assets/a7-f2b2-primerblast.jpg" alt="内引物核心区 F2/B2 的 Primer-BLAST 结果页截图">
-              <figcaption><span>图 A-7 · 内引物核心区</span>产物 142 bp，命中序列为沙门氏菌多个血清型（Dublin L-6034、L-6113、L-6098 等）；F2 Tm 54.08 ℃、B2 Tm 55.57 ℃。</figcaption>
+              <figcaption><span>图 A-7 · 内引物核心区</span>产物 142 bp，命中序列为沙门氏菌多个血清型（Dublin L-6034、L-6113、L-6098 等）；F2 Tm 54.08 ℃、B2 Tm 55.57 ℃。<p class="fig-ref">支撑「内引物产物 142 bp」与特异性第一层「属内保守」的判断，命中序列为沙门氏菌多个血清型。</p></figcaption>
             </figure>
           </details>
-
-          <h3>图版与正文的对应关系</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th class="nowrap">图号</th>
-                  <th>支撑的正文判断</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="nowrap"><strong>A-1</strong></td>
-                  <td>支撑「外引物产物 182 bp」，同时也是短引物同源噪声判断的直接证据：页面提示 Primers may not be specific，并在人源 ARID1A 上检出 1542 bp 的潜在产物，因长度远超 LAMP 有效扩增范围，判为不构成实际交叉风险。</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>A-2 / A-3</strong></td>
-                  <td>分别支撑 F3、B3 的单条比对结论：F3 命中以 Salmonella enterica 各血清型为主；B3 出现鱼类、昆虫等非靶物种同源，属短引物比对的常见噪声。</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>A-4 / A-5</strong></td>
-                  <td>BIP、FIP 两条复合引物，数据库中未检出显著同源序列。</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>A-6</strong></td>
-                  <td>LB 环引物，靶标匹配良好，同时存在其他物种同源。</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>A-7</strong></td>
-                  <td>支撑「内引物产物 142 bp」与特异性第一层「属内保守」的判断，命中序列为沙门氏菌多个血清型。</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
         </div>
       </div>
       <aside class="toc" aria-label="本页目录">
